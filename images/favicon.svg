@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="书签收藏">
+  <defs>
+    <linearGradient id="bmBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6aa6f8"/>
+      <stop offset="1" stop-color="#2f6fe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bmBg)"/>
+  <path d="M20 13h24a2 2 0 0 1 2 2v36.5a1 1 0 0 1-1.53.85L32 42.6l-12.47 9.75A1 1 0 0 1 18 51.5V15a2 2 0 0 1 2-2z" fill="#ffffff"/>
+  <path d="M32 42.6V24.5" stroke="#2f6fe0" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+</svg>

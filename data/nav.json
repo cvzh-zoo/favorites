@@ -1,0 +1,264 @@
+{
+  "categories": [
+    {
+      "id": "wodeshoucang",
+      "name": "我的收藏",
+      "icon": "⭐",
+      "description": "一个置顶的符号，什么都没有哈！",
+      "children": [
+        {
+          "id": "wodeshoucang-all",
+          "name": "我的收藏",
+          "file": "00我的收藏.json"
+        }
+      ]
+    },
+    {
+      "id": "meitigongju",
+      "name": "媒体工具",
+      "icon": "🎬",
+      "description": "音视频处理、剪辑与格式转换",
+      "children": [
+        {
+          "id": "meitigongju-all",
+          "name": "媒体工具",
+          "file": "01媒体工具.json"
+        }
+      ]
+    },
+    {
+      "id": "xiaolvgongju",
+      "name": "效率工具",
+      "icon": "⚡",
+      "description": "提升日常效率的实用工具",
+      "children": [
+        {
+          "id": "xiaolvgongju-all",
+          "name": "效率工具",
+          "file": "02效率工具.json"
+        }
+      ]
+    },
+    {
+      "id": "cunchugongju",
+      "name": "存储工具",
+      "icon": "💾",
+      "description": "网盘、对象存储与文件传输",
+      "children": [
+        {
+          "id": "cunchugongju-all",
+          "name": "存储工具",
+          "file": "03存储工具.json"
+        }
+      ]
+    },
+    {
+      "id": "jiansuogongju",
+      "name": "检索工具",
+      "icon": "🔍",
+      "description": "搜索、查找与信息检索",
+      "children": [
+        {
+          "id": "jiansuogongju-all",
+          "name": "检索工具",
+          "file": "04检索工具.json"
+        }
+      ]
+    },
+    {
+      "id": "zhetenggongju",
+      "name": "折腾工具",
+      "icon": "🛠️",
+      "description": "开发者折腾与自建服务",
+      "children": [
+        {
+          "id": "zhetenggongju-all",
+          "name": "折腾工具",
+          "file": "05折腾工具.json"
+        }
+      ]
+    },
+    {
+      "id": "zonghegongju",
+      "name": "综合工具",
+      "icon": "🧰",
+      "description": "日常综合小工具集合",
+      "children": [
+        {
+          "id": "zonghegongju-all",
+          "name": "综合工具",
+          "file": "06综合工具.json"
+        }
+      ]
+    },
+    {
+      "id": "shijueziyuan",
+      "name": "视觉资源",
+      "icon": "🎨",
+      "description": "配色、图标、字体与素材",
+      "children": [
+        {
+          "id": "shijueziyuan-all",
+          "name": "视觉资源",
+          "file": "07视觉资源.json"
+        }
+      ]
+    },
+    {
+      "id": "ruanjianziyuan",
+      "name": "软件资源",
+      "icon": "💻",
+      "description": "优质软件与开源项目",
+      "children": [
+        {
+          "id": "ruanjianziyuan-all",
+          "name": "软件资源",
+          "file": "08软件资源.json"
+        }
+      ]
+    },
+    {
+      "id": "youxiziyuan",
+      "name": "游戏资源",
+      "icon": "🎮",
+      "description": "游戏工具、模组与攻略",
+      "children": [
+        {
+          "id": "youxiziyuan-all",
+          "name": "游戏资源",
+          "file": "09游戏资源.json"
+        }
+      ]
+    },
+    {
+      "id": "wanjiziyuan",
+      "name": "玩机资源",
+      "icon": "📱",
+      "description": "手机刷机、Root 与装机",
+      "children": [
+        {
+          "id": "wanjiziyuan-all",
+          "name": "玩机资源",
+          "file": "10玩机资源.json"
+        }
+      ]
+    },
+    {
+      "id": "jingxiangziyuan",
+      "name": "镜像资源",
+      "icon": "🪞",
+      "description": "软件源、镜像与加速站",
+      "children": [
+        {
+          "id": "jingxiangziyuan-all",
+          "name": "镜像资源",
+          "file": "11镜像资源.json"
+        }
+      ]
+    },
+    {
+      "id": "webziyuan",
+      "name": "WEB资源",
+      "icon": "🌐",
+      "description": "网站开发、调试与前端资源",
+      "children": [
+        {
+          "id": "webziyuan-all",
+          "name": "WEB资源",
+          "file": "12WEB资源.json"
+        }
+      ]
+    },
+    {
+      "id": "dailiziyuan",
+      "name": "代理资源",
+      "icon": "🛡️",
+      "description": "代理、节点与网络工具",
+      "children": [
+        {
+          "id": "dailiziyuan-all",
+          "name": "代理资源",
+          "file": "13代理资源.json"
+        }
+      ]
+    },
+    {
+      "id": "yingshiziyuan",
+      "name": "影视资源",
+      "icon": "🎞️",
+      "description": "影视、动漫与字幕资源",
+      "children": [
+        {
+          "id": "yingshiziyuan-all",
+          "name": "影视资源",
+          "file": "14影视资源.json"
+        }
+      ]
+    },
+    {
+      "id": "xuexiziyuan",
+      "name": "学习资源",
+      "icon": "📚",
+      "description": "课程、文档与知识库",
+      "children": [
+        {
+          "id": "xuexiziyuan-all",
+          "name": "学习资源",
+          "file": "15学习资源.json"
+        }
+      ]
+    },
+    {
+      "id": "haozhanshoucang",
+      "name": "好站收藏",
+      "icon": "⭐",
+      "description": "值得收藏的优质站点",
+      "children": [
+        {
+          "id": "haozhanshoucang-all",
+          "name": "好站收藏",
+          "file": "16好站收藏.json"
+        }
+      ]
+    },
+    {
+      "id": "bogeshoucang",
+      "name": "博客收藏",
+      "icon": "✍️",
+      "description": "独立博客与技术博客",
+      "children": [
+        {
+          "id": "bogeshoucang-all",
+          "name": "博客收藏",
+          "file": "17博客收藏.json"
+        }
+      ]
+    },
+    {
+      "id": "lieqishoucang",
+      "name": "猎奇收藏",
+      "icon": "👽",
+      "description": "小众猎奇与怪奇有趣",
+      "children": [
+        {
+          "id": "lieqishoucang-all",
+          "name": "猎奇收藏",
+          "file": "18猎奇收藏.json"
+        }
+      ]
+    },
+    {
+      "id": "youqushoucang",
+      "name": "有趣收藏",
+      "icon": "😄",
+      "description": "好玩有趣的站点",
+      "children": [
+        {
+          "id": "youqushoucang-all",
+          "name": "有趣收藏",
+          "file": "19有趣收藏.json"
+        }
+      ]
+    }
+  ]
+}

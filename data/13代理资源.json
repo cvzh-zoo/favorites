@@ -1,0 +1,95 @@
+{
+  "sites": [
+    {
+      "id": "site-12-0",
+      "title": "Github 最新 hosts",
+      "description": "Github 最新 Hosts",
+      "url": "https://cdn.pixcat.cn/https://raw.githubusercontent.com/521xueweihan/GitHub520/main/hosts",
+      "icon": "/icon/cdn.pixcat.cn.svg"
+    },
+    {
+      "id": "site-QuYo8UtlzvGW",
+      "title": "雨夜回廊的机场推荐",
+      "description": "机场推荐列表",
+      "url": "https://myql.eu.org/Free_Proxy",
+      "icon": "/icon/myql.eu.org.png"
+    },
+    {
+      "id": "site-12-1",
+      "title": "常见代理客户端 ①",
+      "description": "常见的代理客户端，vmess、torjan或更多",
+      "url": "https://findladders.com/clients/",
+      "icon": "/icon/findladders.com.png"
+    },
+    {
+      "id": "site-12-2",
+      "title": "常见代理客户端 ②",
+      "description": "常见的代理客户端，vmess、torjan或更多",
+      "url": "https://jichangx.com/gui/",
+      "icon": "/icon/jichangx.com.webp"
+    },
+    {
+      "id": "site-12-3",
+      "title": "常见代理客户端 ③",
+      "description": "常见的代理客户端汇总",
+      "url": "https://i.pixcat.cn/chang-jian-dai-li-ke-hu-duan",
+      "icon": "/icon/i.pixcat.cn.png"
+    },
+    {
+      "id": "site-12-4",
+      "title": "订阅源转换",
+      "description": "使你的代理订阅支持更多客户端",
+      "url": "https://SUBAPI.cmliussss.net",
+      "icon": "/icon/subapi.cmliussss.net.png"
+    },
+    {
+      "id": "site-12-5",
+      "title": "WGCF",
+      "description": "Cloudflare Warp WireGuard",
+      "url": "https://github.com/yonggekkk/warp-yg",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-12-6",
+      "title": "Wokers Vless",
+      "description": "Cloudflare Wokers Vless",
+      "url": "https://github.com/yonggekkk/Cloudflare-workers-pages-vless",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-12-7",
+      "title": "Wokers Vless订阅版",
+      "description": "Cloudflare Wokers Vless",
+      "url": "https://github.com/cmliu/edgetunnel",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-12-8",
+      "title": "BPB Worker Panel",
+      "description": "A GUI Panel providing Worker subscriptions for VLESS",
+      "url": "https://github.com/bia-pain-bache/BPB-Worker-Panel",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-12-9",
+      "title": "xray-ui",
+      "description": "基于x-ui的修改版本",
+      "url": "https://github.com/qist/xray-ui",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-12-10",
+      "title": "3x-ui",
+      "description": "Xray服务端可视化面板",
+      "url": "https://github.com/MHSanaei/3x-ui",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-12-11",
+      "title": "Watt Toolkit",
+      "description": "Steam++ 工具箱",
+      "url": "https://steampp.net/",
+      "icon": "/icon/steampp.net.png"
+    }
+  ]
+}

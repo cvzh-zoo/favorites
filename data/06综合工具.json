@@ -1,0 +1,305 @@
+{
+  "sites": [
+    {
+      "id": "site-5-0",
+      "title": "MikuTools",
+      "description": "一个轻量的工具集合。图片提取文字、各平台视频下载、临时文件分享等",
+      "url": "https://tools.miku.ac/",
+      "icon": "/icon/tools.miku.ac.png"
+    },
+    {
+      "id": "site-5-1",
+      "title": "帮小忙",
+      "description": "腾讯旗下的工具集",
+      "url": "https://tool.browser.qq.com/",
+      "icon": "/icon/tool.browser.qq.com.png"
+    },
+    {
+      "id": "site-5-2",
+      "title": "不死鸟资源合集",
+      "description": "不死鸟的资源汇总页面",
+      "url": "https://b.oe.do/",
+      "icon": "/icon/b.oe.do.png"
+    },
+    {
+      "id": "site-5-3",
+      "title": "网页在线工具汇总",
+      "description": "网页在线工具汇总",
+      "url": "https://iui.su/1492/",
+      "icon": "/icon/iui.su.png"
+    },
+    {
+      "id": "site-5-4",
+      "title": "彩虹工具",
+      "description": "彩虹工具网",
+      "url": "http://tool.cccyun.cc/",
+      "icon": "/icon/tool.cccyun.cc.png"
+    },
+    {
+      "id": "site-5-5",
+      "title": "千盒工具",
+      "description": "专注优质在线工具",
+      "url": "https://1000tool.com/",
+      "icon": "/icon/1000tool.com.png"
+    },
+    {
+      "id": "site-5-6",
+      "title": "30TOOL",
+      "description": "让工具回归工具",
+      "url": "https://www.30aitool.com/",
+      "icon": "/icon/www.30aitool.com.webp"
+    },
+    {
+      "id": "site-5-7",
+      "title": "产品经理导航",
+      "description": "产品经理、运营导航",
+      "url": "https://www.pmbaobao.com/",
+      "icon": "/icon/www.pmbaobao.com.jpg"
+    },
+    {
+      "id": "site-5-8",
+      "title": "设计师导航",
+      "description": "国内专业设计师网站导航",
+      "url": "https://hao.uisdc.com/",
+      "icon": "/icon/hao.uisdc.com.jpg"
+    },
+    {
+      "id": "site-5-9",
+      "title": "独立开发者导航",
+      "description": "发现最好的独立开发者工具 & 技术栈",
+      "url": "https://chuhai.tools/",
+      "icon": "/icon/chuhai.tools.png"
+    },
+    {
+      "id": "site-5-10",
+      "title": "大数据工具导航",
+      "description": "199IT大数据工具导航",
+      "url": "http://hao.199it.com/",
+      "icon": "/icon/hao.199it.com.jpg"
+    },
+    {
+      "id": "site-5-11",
+      "title": "梦想导航",
+      "description": "探索未知的网路世界",
+      "url": "https://nav.dreamthere.cn/",
+      "icon": "/icon/nav.dreamthere.cn.png"
+    },
+    {
+      "id": "site-5-12",
+      "title": "iMyShare",
+      "description": "实用导航",
+      "url": "https://imyshare.com/",
+      "icon": "/icon/imyshare.com.png"
+    },
+    {
+      "id": "site-5-13",
+      "title": "Creative Mass",
+      "description": "精选创意导航",
+      "url": "https://creativemass.cn/",
+      "icon": "/icon/creativemass.cn.svg"
+    },
+    {
+      "id": "site-5-14",
+      "title": "叛逆草",
+      "description": "专注收集分享免费优质资源",
+      "url": "https://www.pncao.com/",
+      "icon": "/icon/www.pncao.com.png"
+    },
+    {
+      "id": "site-5-15",
+      "title": "Tbox",
+      "description": "收录优质的在线工具",
+      "url": "https://www.tboxn.com/",
+      "icon": "/icon/www.tboxn.com.png"
+    },
+    {
+      "id": "site-5-16",
+      "title": "刘明野工具箱",
+      "description": "提供好用、易用的工具",
+      "url": "https://tools.liumingye.cn/",
+      "icon": "/icon/tools.liumingye.cn.png"
+    },
+    {
+      "id": "site-5-17",
+      "title": "霂明导航",
+      "description": "创意工作者的优质导航",
+      "url": "https://n.mumingfang.com/",
+      "icon": "/icon/n.mumingfang.com.png"
+    },
+    {
+      "id": "site-5-18",
+      "title": "酷啦鱼",
+      "description": "纯净、实用的网站清单",
+      "url": "https://www.kulayu.com/",
+      "icon": "/icon/www.kulayu.com.png"
+    },
+    {
+      "id": "site-5-19",
+      "title": "轻工具",
+      "description": "专注收集分享优质免费资源",
+      "url": "https://qinggongju.com/",
+      "icon": "/icon/qinggongju.com.png"
+    },
+    {
+      "id": "site-5-20",
+      "title": "OpenI",
+      "description": "AI时代",
+      "url": "https://openi.cn/",
+      "icon": "/icon/openi.cn.png"
+    },
+    {
+      "id": "site-5-21",
+      "title": "导航蟹",
+      "description": "简洁好用的网址导航",
+      "url": "https://daohangxie.com/",
+      "icon": "/icon/daohangxie.com.png"
+    },
+    {
+      "id": "site-5-22",
+      "title": "AMZ123",
+      "description": "跨境电商出海导航",
+      "url": "https://www.amz123.com/",
+      "icon": "/icon/www.amz123.com.png"
+    },
+    {
+      "id": "site-5-23",
+      "title": "旁门左道",
+      "description": "旁门左道PPT推荐的导航",
+      "url": "https://www.goto-mars.com/people/aLYqyNvYvd#nav-category-265771",
+      "icon": "/icon/www.goto-mars.com.png"
+    },
+    {
+      "id": "site-5-24",
+      "title": "CXY521",
+      "description": "程序员导航-CXY521",
+      "url": "http://www.cxy521.com/",
+      "icon": "/icon/www.cxy521.com.svg"
+    },
+    {
+      "id": "site-5-25",
+      "title": "冻死企鹅",
+      "description": "可白嫖AI项目导航",
+      "url": "https://bin9.top/",
+      "icon": "/icon/bin9.top.svg"
+    },
+    {
+      "id": "site-5-26",
+      "title": "油小猴",
+      "description": "实用脚本集",
+      "url": "https://www.baiduyun.wiki/",
+      "icon": "/icon/www.baiduyun.wiki.png"
+    },
+    {
+      "id": "site-5-27",
+      "title": "源仓库",
+      "description": "书源、漫画源影视源",
+      "url": "https://www.yckceo.com/",
+      "icon": "/icon/www.yckceo.com.png"
+    },
+    {
+      "id": "site-5-28",
+      "title": "各种源大集合",
+      "description": "书源、图源、订阅源、规则、直播源",
+      "url": "https://source.zgqinc.gq/",
+      "icon": "/icon/source.zgqinc.gq.svg"
+    },
+    {
+      "id": "site-5-29",
+      "title": "爱资料工具",
+      "description": "好用的在线工具箱",
+      "url": "https://www.toolnb.com/",
+      "icon": "/icon/www.toolnb.com.png"
+    },
+    {
+      "id": "site-5-30",
+      "title": "PickFrom",
+      "description": "网页长截图、PDF转图片、网页转PDF、视频剪切等",
+      "url": "https://zh.pickfrom.net/",
+      "icon": "/icon/zh.pickfrom.net.jpg"
+    },
+    {
+      "id": "site-5-31",
+      "title": "0xShe网络安全导航",
+      "description": "网络安全日常工具集",
+      "url": "https://sbbbb.cn/",
+      "icon": "/icon/sbbbb.cn.png"
+    },
+    {
+      "id": "site-5-32",
+      "title": "Toollu",
+      "description": "代码压缩、美化，开发类、站长类、极客类工具",
+      "url": "https://tool.lu/",
+      "icon": "/icon/tool.lu.png"
+    },
+    {
+      "id": "site-5-33",
+      "title": "在线工具箱",
+      "description": "在线工具箱",
+      "url": "http://www.66zan.cn/",
+      "icon": "/icon/www.66zan.cn.png"
+    },
+    {
+      "id": "site-5-34",
+      "title": "Tools-Web",
+      "description": "一个轻量的在线工具箱",
+      "url": "https://tools.ranblogs.com/",
+      "icon": "/icon/tools.ranblogs.com.png"
+    },
+    {
+      "id": "site-5-35",
+      "title": "即时工具",
+      "description": "即时工具 - 免费在线小工具集合",
+      "url": "https://www.67tool.com/",
+      "icon": "/icon/www.67tool.com.png"
+    },
+    {
+      "id": "site-5-36",
+      "title": "LKS的网站推荐",
+      "description": "良心网站推荐",
+      "url": "http://lkssite.vip/",
+      "icon": "/icon/lkssite.vip.png"
+    },
+    {
+      "id": "site-5-37",
+      "title": "免费AI工具箱",
+      "description": "一切开始的地方，告别信息差",
+      "url": "https://nav.laogou717.com/",
+      "icon": "/icon/nav.laogou717.com.png"
+    },
+    {
+      "id": "site-5-38",
+      "title": "AI工具导航 ①",
+      "description": "AIGC工具集",
+      "url": "https://www.aigc.cn/",
+      "icon": "/icon/www.aigc.cn.png"
+    },
+    {
+      "id": "site-5-39",
+      "title": "AI工具导航 ②",
+      "description": "AI工具导航",
+      "url": "https://www.aiopenminds.com/",
+      "icon": "/icon/www.aiopenminds.com.png"
+    },
+    {
+      "id": "site-5-40",
+      "title": "AI工具导航 ③",
+      "description": "AI工具导航",
+      "url": "https://okeiai.com/zh/tools",
+      "icon": "/icon/okeiai.com.png"
+    },
+    {
+      "id": "site-5-41",
+      "title": "AI工具导航 ④",
+      "description": "AI工具导航",
+      "url": "https://www.aigotools.com/cn",
+      "icon": "/icon/www.aigotools.com.png"
+    },
+    {
+      "id": "site-5-42",
+      "title": "AI工具导航 ⑤",
+      "description": "AIHub工具导航",
+      "url": "https://www.aihub.cn/",
+      "icon": "/icon/www.aihub.cn.png"
+    }
+  ]
+}

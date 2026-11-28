@@ -1,0 +1,1273 @@
+书签收藏 站点说明
+================================
+
+最近调整：2026-11-28 —— 补齐搜索引擎图标、移除访问统计上报、清理冗余文件、
+          图标压缩到 96×96、CSS 组件层瘦身、数据去重与描述补全、补充 favicon、
+          构建产物文件名改成可读名称、补回当初漏掉的 4 个动态 chunk、
+          顶栏改成固定实底 + 去 logo + 联系建议 + 明暗切换按钮（见第七节）、
+          修掉本地预览的浏览器缓存坑（见第二节）、
+          顶栏对齐微调 + 删搜索引擎下拉 + GitHub 图标链接（见第七节）、
+          顶栏改成「哆哆农场」同款形式：浅绿棋盘格 + 4px 硬描边 + 直角黄方章
+          （兼作明暗切换按钮）+ 搜索框贴最右（见第六、七节）、
+          整站像素风改造：全站圆角归零 + 3px 硬描边 + 无模糊硬投影，
+          侧栏右侧加 3px 硬边隔断（见第八节）、
+          顶栏标题对齐侧边栏中线 + 正文卡片改 4 列（见第七、八节）、
+          正文项目改成一行 5 个 + 窄屏按 5/4/3/2/1 列逐档退（见第九节第 18 条）、
+          「最近访问」最多只显示 10 个（见第九节第 19 条）、
+          分类默认只显示 2 行 + 「显示全部 / 收起」按钮（见第九节第 20 条）
+
+一、本目录包含什么
+- index.html                            首页文档（Next.js SSR 外壳）
+- _next/static/css/main.css             Tailwind 生成的样式表（已清理未用组件规则）
+- _next/static/chunks/…                 编译压缩后的 JS 分片（文件名已改成可读名称）
+- data/nav.json                         站点数据的「框架」（20 个分类的 id/名称/图标/描述，
+                                          以及指向各分类小文件的 file 字段，不含站点明细）
+- data/00我的收藏.json                   置顶的空分类（只有标题没有站点，作为顶栏符号）
+- data/01媒体工具.json … 19有趣收藏.json  19 个分类的站点明细（每个分类一个小文件，
+                                          格式 { "sites": [ … ] }，共 576 个站点）
+- data/nav-merged-backup.json            拆分前那份 168KB 合并版的字节级备份（可删）
+- data/site-config.json                 站点配置（标题、描述、作者、主题、搜索设置等）
+- icon/                                 436 个站点图标（按域名命名，共约 2.0 MB）
+- images/                               20 个搜索引擎图标 + favicon（SVG）
+- site-server.py                        本地预览服务器（比 python -m http.server 多发
+                                        no-store 响应头，浏览器不再缓存资源；
+                                        多线程 + 大监听队列，能扛住 21 个 JSON 并发拉取；
+                                        加 --open 参数：端口就绪后才自动开浏览器）
+- 启动站点.bat                          一键起本地服务（等服务就绪后再自动打开浏览器；
+                                        端口被别人占着会如实说明，不会偷偷接管）
+- 说明.txt                              本文件
+
+二、怎么用
+方式一：双击 启动站点.bat（自动起服务并打开浏览器，关闭黑窗口即停止）
+方式二：在本目录执行 python -m http.server 8000 --bind 127.0.0.1
+        再访问 http://127.0.0.1:8000/
+
+页面读取 /data/site-config.json 与 /data/nav.json（框架），再按框架里的 file 字段
+并行去读 data/00我的收藏.json … data/19有趣收藏.json 这 20 个分类文件并合并，
+图标读取 /icon/<文件名>，因此可直接在本地完整渲染、断网也能显示图标。
+必须用 HTTP 服务打开，直接双击 index.html（file:// 协议）会因跨源限制读不到 JSON，
+页面会一直停在加载状态。
+
+改成代码后，普通刷新（F5）就能看到最新效果，不用再按 Ctrl+F5 强刷。
+原因：启动站点.bat 现在调用的是 site-server.py，它给每个响应都加了
+Cache-Control: no-store，浏览器不会缓存 CSS / chunk / JSON。
+（以前用 python -m http.server 时它不发这个头，浏览器会把旧文件缓存住，
+改完看起来"没生效"，实际上代码早就改了 —— 这就是常见的那个坑。）
+如果改用别的服务器预览，index.html 里 28 个资源引用都带了 ?v=42，
+改完代码后把 42 改大一号（如 ?v=43）即可让浏览器重新拉取。
+
+★ 站点一次会并发拉 21 个 JSON（site-config + nav.json + 19 个分类小文件），
+  所以本地服务器必须是「多线程 + 大监听队列」，否则会掉请求、页面报
+  「Failed to fetch / 配置加载失败」。site-server.py 现在就是多线程的，
+  用 python -m http.server 预览时请留意这一点（详见第九节第 17 条）。
+
+三、改内容怎么办
+直接编辑 data/nav.json（categories → children → sites，字段 id/title/description/url/icon）
+与 data/site-config.json（title/description/author/themeMode/search/favicon 等），
+保存后在浏览器按 Ctrl+F5 强刷即可生效。
+（site-config.json 是带时间戳请求的，改完普通刷新就生效，不用强刷。）
+
+「最近访问」最多显示几个，在 site-config.json 的**顶层**改：
+  "recentVisitsMax": 10,     ← 现在是 10，站点默认是 20
+改完刷新即可，超出数量的记录不显示。
+
+新增站点时，把图标文件放进 icon/ 目录，然后在站点条目的 icon 字段填 "/icon/文件名"，
+例如 "icon": "/icon/zh.bgsub.com.png"。图标格式不限（ico/png/gif/svg/jpg/webp 都能显示）。
+同一个域名被多个站点共用时，只需放一份图标文件。
+
+页脚右侧的「联系建议」链接也在 site-config.json 里配置：
+  "contact": {
+    "label": "联系建议",
+    "href": "https://github.com/cvzh-zoo/favorites",
+    "icon": "/images/github.svg"
+  }
+href 留空时这个链接不显示；icon 留空则只显示文字不显示图标。
+它渲染在页脚那一行（版权信息右边），不在顶栏也不在右下角浮动区（见第七节 / 第九节）。
+明暗切换按钮在顶栏左侧的黄方章上（见第七节）。
+
+四、2026-11-28 这次改了什么
+1. 补齐 images/ 目录：初始版本缺少整个目录，导致搜索引擎下拉里 19 个引擎图标 + 本站图标
+   全部 404（页面上是破图占位）。已补齐 20 张 SVG，并新增 images/favicon.svg。
+2. 删除 index.html 末尾的访问统计上报脚本。
+   它会把每次访问数据发给第三方账号（本地会 POST 失败，一旦部署到公网就会把流量
+   记到对方账号上）。现在 index.html 已无任何外链。
+3. 删除 polyfills 分片（112 KB，noModule 加载，现代浏览器从不请求）。
+4. 删除 data/nav.json.bak / .bak2（400 KB 备份文件躺在 web 根目录，会被一起部署）。
+5. 站点图标 436 个统一压到 96×96 并转格式：.ico → .png，体积 6.5 MB → 2.0 MB。
+   112 个 .ico 已被替换，nav.json 里的 icon 路径已同步更新。
+6. CSS 清理未使用的设计系统组件规则（tabs / table / modal / calendar 等 30 个组件，
+   本站一个都没用到），488 KB → 356 KB。@layer utilities 与在用的组件保留。
+7. 数据清理：删除重复收录的「异次元软件世界」（软件资源与好站收藏各一条，同一 URL）；
+   补全 13 条缺失的站点描述；补全 19 个分类的描述（现在显示在分类标题旁）。
+8. site-config.json 补上 logo 与 favicon（原来都是空字符串，标签页无图标）。
+9. 改动前的完整备份在同级目录 favorites-原始版本-20261128/（完整快照，
+   470 个文件 / 8.85 MB，chunk 还是哈希文件名，没有顶栏改造和缓存修复）。
+   它是静态快照，不会跟着本目录更新，确认没问题后可自行删除。
+   里面的启动脚本已改名为「启动站点(原始旧版).bat」以免误点 —— 它起的是旧版站点，
+   记得只双击本目录 favorites 里的那个 启动站点.bat。
+10. _next/static 下的构建产物文件名全部改成可读名称（见第六节对照表），
+    并补回当初漏掉的 4 个动态 chunk（拼音搜索 / 百度联想建议）。
+11. 页面背景改成浅绿底 + 淡深相间的棋盘格（配色见第六节）。
+12. 顶栏整体重做：固定实底 + 底边框、去掉 logo、标题字体与正文统一、
+    右侧加「联系建议」链接和明暗切换按钮（详见第七节）。
+13. 修掉了「改完代码刷新没变化」的缓存坑：新增 site-server.py（带 no-store 响应头），
+    启动站点.bat 改用它；index.html 里 27 个资源引用统一加上 ?v=23 版本戳。
+14. 顶栏三项对齐调整：标题居中到侧边栏中线、删掉搜索框前的「本站」、右侧区块贴到最右
+    （详见第七节）。
+15. 顶栏再调整：搜索框前的搜索引擎下拉整个删掉（showEngineSelector=false），
+    「联系建议」链接改成 GitHub 仓库地址并加上 GitHub 图标（详见第七节）。
+16. 顶栏背景先改成菱形格（argyle），后按要求撤掉 —— 改为参照「哆哆农场」
+    (https://duoo.966404.xyz/) 的顶栏形式重做：浅绿棋盘格底 + 4px 硬描边、
+    全直角、左侧黄方章（兼作明暗切换按钮）+ 站名、搜索框贴最右（详见第六、七节）。
+17. 顶栏黄方章里的字从站名首字改成末字：「书签收藏」→「藏」
+    （site-layout.js 里 .slice(0,1) 改成 .slice(-1)，方章里的字跟着 site-config.json 的 name 走）。
+18. 整站像素风改造：全站圆角归零、卡片/图标底板/浮动按钮改 3px 硬描边 + 无模糊硬投影、
+    分类标题加硬下划线、侧栏右侧加 3px 硬边隔断（详见第八节）。
+19. 顶栏「书签收藏」四字的水平中心对齐到侧边栏中线（x=112），黄方章左边缘对齐
+    侧边栏列表项左边缘（x=8）（详见第七节 A 条）。
+20. 正文卡片网格从「按 minmax(160px,1fr) 自动排 5 列」改成固定 4 列，
+    卡片宽度 194px → 245px，描述文字能多显示不少；窄屏依次降到 3 / 2 / 1 列
+    （详见第八节第 6 条）。
+21. 「联系建议」从顶栏移到页面右下角的浮动按钮组：顶栏右侧只剩搜索框，
+    右下角变成「回到顶部 / 切换版本 / 联系建议」三个 40×40 方角图标钮竖排
+    （详见第九节）。
+22. 「最近访问」模块改成一行四个（每列 245px），卡片行高从 64px 加到 128px
+    （翻一倍）；窄屏依次降到 3 / 2 / 1 列，行高不变（详见第九节）。
+23. 删掉页面右下角的浮动按钮组：「回到顶部」「切换版本」「联系建议」三个浮动钮全部
+    移除（site-config.json 里 layout.showFloatingActions 改成 false）。
+24. 「联系建议」改放页脚那一行的最右边（顶栏和右下角浮动区都不再有它）。
+25. 正文栏目卡片全面改版：行高统一成 128px（和「最近访问」一致），
+    框内改成「上行 = 图标 + 网站名，下行 = 网站介绍」，整体顶部对齐不再垂直居中
+    （详见第九节）。
+26. 卡片图标撑满方框：原来 40×40 的方框里图标只占中间 18×18（四周有 8px 内边距），
+    改成 defaultIconPadding=0 后铺满整个框（34×34）（详见第九节）。
+27. 顶栏与正文左右对齐：搜索框右边缘跟正文卡片网格右边缘对齐，
+    「书签收藏」左边缘跟左侧栏目列对齐。根因是顶栏有 max-width:1400px 居中、
+    而正文那层是「侧栏右侧空间里再居中 1400」，窗口宽度 ≥1400 时两边错位
+    （详见第九节第 6 条）。
+28. 搜索框宽度改成跟底下卡片「一列」一样宽（左右边缘都跟那一列对齐），
+    「书签收藏」四个字撑开铺到侧栏分隔线（详见第九节第 9 条）。
+29. 「书签收藏」四字的字距从 16.25px 收到 6px，整块往右挪开黄方章 59px；
+    浏览器标签页图标从「蓝色渐变书签」换成「藏」字图标（详见第九节第 11 条）。
+30. 标签页图标的配色返工：先做成了「深藏青底 + 亮黄字」，用户嫌颜色怪，
+    改成跟哆哆农场（https://duoo.966404.xyz/）一模一样 —— 深藏青外框 + 亮黄内芯
+    + 顶部高光 + 底部暗边，四个字换成「藏」（详见第九节第 11 条）。
+31. 顶栏「书签收藏」改成紧跟黄方章（间隔 10.5px、四字中心落在侧栏列中心 110.5）；
+    侧栏每行的「图标 + 名称 + 数字」合成紧凑一组并居中，名称与数字之间不再空 70px
+    （详见第九节第 12 条）。
+32. 侧栏选中框收紧：选中项的深色底板不再横贯整个侧栏（原来 8~213），改成贴住内容
+    （22.4~154.5）；整行右端和顶栏「书签收藏」四字的右缘对齐（徽章「26」右缘 154.47，
+    标题右缘 154.5，差 0.03px）（详见第九节第 13 条）。
+33. 侧栏那条 3px 竖直分隔线对齐到顶栏「书签收藏」右缘：侧栏整体从 224px 收到 157.5px，
+    分隔线左缘落到 154.5，正好在「书签收藏」末字正下方；
+    侧栏宽度改由 site-config.json 的 layout.sidebarWidth 控制（详见第九节第 14 条）。
+34. 侧栏整组和分隔线之间留出 10px 呼吸位：原来「26」徽章右缘 154.47 几乎压着分隔线
+    （只差 0.03px），选中底板还和分隔线糊成一团；现在整组左移 10px，
+    徽章右缘落到 144.5，与分隔线左缘 154.5 之间空出 10px（详见第九节第 14 条）。
+35. 顶栏「书签收藏」标题变成「回到顶部」按钮：点一下（也可 Tab 聚焦后按 Enter / 空格）
+    平滑滚回网页最上面；鼠标悬停时标题底下弹出一条 3px 黄色硬横线作提示。
+    标题宽窄和位置一点没动，侧栏对齐不受影响（详见第九节第 15 条）。
+36. 站点数据拆分成「一个框架 + 20 个分类小文件」：data/nav.json 只剩框架
+    （分类的 id / 名称 / 图标 / 描述 + 指向各分类文件的 file 字段），
+    每个分类的站点明细单独放在 data/00我的收藏.json … data/19有趣收藏.json；
+    站点会按 file 字段并行去拉对应小文件再合并，改一个小文件刷新就生效。
+    拆分前的原始合并版留了一份字节级备份：data/nav-merged-backup.json
+    （详见第九节第 16 条）。
+37. 修掉「配置加载失败 / Failed to fetch」：用户自己新增了置顶分类「00我的收藏」，
+    第一次是数据写错（{ "sites": } 少一对方括号 + 分类 id 撞了「媒体工具」，
+    已改成 { "sites": [] } 和 wodeshoucang）；
+    第二次是本地服务的问题，分两条都修了：
+      ① 站点一次并发拉 21 个 JSON，单线程 + 默认 5 个的监听队列扛不住
+         （实测最慢那个请求正好 517ms = 500ms 的 SYN 重传等待），
+         site-server.py 改成多线程 + request_queue_size=128；
+      ② Windows 上 SO_REUSEADDR 是「允许抢绑」的 —— 双击两次 启动站点.bat
+         会起两个服务抢同一个 8000 端口，时好时坏地 Failed to fetch。
+         改用 SO_EXCLUSIVEADDRUSE 让端口独占，第二个实例会老老实实提示
+         「端口已被占用」而不是偷偷接管。
+    启动站点.bat 也不再「先开浏览器再起服务」，改由服务端等端口就绪后再开浏览器
+    （详见第九节第 17 条）。
+38. 正文项目改成一行 5 个：正文栏目网格和「最近访问」网格一起从 4 列改成 5 列，
+    窄屏按 5 / 4 / 3 / 2 / 1 列逐档往下退；搜索框宽度公式同步改成跟单列宽一致
+    （详见第九节第 18 条）。
+39. 「最近访问」最多只显示 10 个：site-config.json 顶层加了 "recentVisitsMax": 10
+    （默认是 20）。5 列排版下正好是 2 行，多出来的不再显示
+    （详见第九节第 19 条）。
+40. 所有分类默认只显示 2 行，下面加一个「显示全部 / 收起」按钮：
+    折叠时只显示 2 行（5 列排版下 = 10 个），点「显示全部」展开全部，
+    再点「收起」收回；默认是折叠状态，展开状态记在 localStorage 里。
+    按钮宽度 = 卡片单列宽，在网格里水平居中（详见第九节第 20 条）。
+
+五、构建产物文件对照表（2026-11-28 重命名）
+_next/static/css/
+  52dd74dc822ea7ae.css                    ->  main.css
+
+_next/static/chunks/  （vendor- 前缀 = 第三方库/框架，app/ = 路由）
+  main-app-3fed112d0ecd296d.js             ->  main-app.js
+  webpack-b6dc5eb728174da6.js              ->  webpack-runtime.js
+  app/layout-3dfc3d08d261b420.js           ->  app/root-layout.js
+  app/not-found-f092fdf33ae175de.js       ->  app/not-found.js
+  app/(site)/layout-27312e98fe835ead.js   ->  app/site-layout.js
+  33171587-354744e57a1ddf94.js             ->  vendor-react-dom.js
+  2058-61f2c8492e9cacbb.js                ->  vendor-next-rsc-runtime.js
+  449-a8a5423639987e2e.js                 ->  vendor-next-client.js
+  1949-1d46b76a3b1f3027.js                ->  vendor-next-error.js
+  4260-58735434c3dd0975.js                ->  vendor-mdx-parser.js
+  6338-cb1b4be924e430d0.js                ->  vendor-react-aria-interactions.js
+  7142-7795418683e27097.js                ->  vendor-react-aria-landmark.js
+  1952-73eca3c67e44c1ba.js                ->  vendor-react-aria-focus-scope.js
+  3955-00b788dd4d0e5092.js                ->  vendor-react-aria-focus.js
+  410-62f80429baacb4c8.js                 ->  vendor-react-aria-form.js
+  4136-cd25d35b9bfb7ec1.js                ->  vendor-react-aria-components.js
+  8255-b681cee83c38cc80.js                ->  vendor-react-aria-listbox.js
+  8133-85f68ee5b268d203.js                ->  vendor-react-aria-separator.js
+  386-f6177ceabdcdfd40.js                 ->  vendor-vaul-drawer.js
+  7730-944fd7ec053e6a4f.js                ->  vendor-site-config.js
+  160fd389-b03d818e4f29c25b.js             ->  vendor-icon-paths.js
+  1a0a4af0-caa0ea3d1c415ebe.js             ->  vendor-icon-copy.js
+  138-8daca438d3f2124e.js                 ->  vendor-i18n-strings.js
+  413.7f506a2bf0792f39.js                 ->  vendor-pinyin-lib.js
+  4418.2208823395535e92.js                ->  vendor-pinyin-entry.js
+  4cec0635.788b4058fa75c0c7.js             ->  vendor-pinyin-data.js
+  9551.a3113eade047b40d.js                ->  vendor-jsonp-loader.js
+
+改名时同步改了三处引用，缺一不可：
+  a) index.html 里 25 个 <script src> / <link href>
+  b) index.html 内嵌的 React Flight 数据里 24 处 "static/chunks/xxx.js"（没有 /_next/ 前缀，
+     藏在 __next_f 推送的序列化数据里，肉眼在源码里几乎找不到）
+  c) webpack-runtime.js 里的 s.u 映射（动态 chunk 加载表）：
+     s.u=e=>"static/chunks/"+({413:"vendor-pinyin-lib.js",4418:"vendor-pinyin-entry.js",
+     8850:"vendor-pinyin-data.js",9551:"vendor-jsonp-loader.js"})[e]
+     这张表同时决定 4 个按需加载的 chunk 叫什么，webpack chunk id（413/4418/8850/9551）
+     不能改，只改文件名。
+
+补回的 4 个 chunk 说明：初始版本没有这 4 个按需加载的文件，导致拼音搜索和百度联想
+建议一直静默失效（代码里有 .catch(()=>{}) 兜底，不报错）。补回后实测拼音搜索可用。
+
+六、页面配色（2026-11-28 调整）
+改的是 _next/static/css/main.css 末尾那段自定义覆盖规则，改配色只要动这一处：
+
+  浅色：:root{--background:#dff0d2;--grid:#d3e9c4;--header-bg:#b7e6b9;
+              --header-grid:rgba(30,43,69,.055);--header-edge:#1e2b45; ...}
+  暗色：.dark{--background:#1c241e;--grid:#222d26;--header-bg:#242e28;
+              --header-grid:rgba(226,232,228,.035);--header-edge:#141a15; ...}
+  格子：body{background-image:repeating-conic-gradient(var(--grid) 0% 25%,#0000 0% 50%);
+              background-size:24px 24px; ...}
+  顶栏：.site-header{background-color:var(--header-bg);
+              background-image:linear-gradient(45deg,var(--header-grid) 25%,#0000 25%),
+                              linear-gradient(-45deg,var(--header-grid) 25%,#0000 25%),
+                              linear-gradient(45deg,#0000 75%,var(--header-grid) 75%),
+                              linear-gradient(-45deg,#0000 75%,var(--header-grid) 75%);
+              background-size:24px 24px;
+              background-position:0 0,0 12px,12px -12px,-12px 0;
+              border-bottom:4px solid var(--header-edge)}
+
+  #dff0d2 是背景图取色用的浅绿；#d3e9c4 是同色系稍深一档的格子色，
+  两色交替排布就是棋盘格。24px 的画布切成 4 个象限，每格 12×12。
+  暗色用深墨绿灰 #1c241e（比原来的近黑 #141414 亮一档，避免整片发死黑），
+  格子 #222d26 同理。
+
+  顶栏那套是「哆哆农场」同款的交错棋盘格：四层 45°/-45° 线性渐变叠出 24px 的
+  交错方块，叠在 --header-bg 底色上，颜色是半透明描边色
+  （浅色 rgba(30,43,69,.055)、暗色 rgba(226,232,228,.035)）。
+  --header-bg 顶栏底色：浅色 #b7e6b9（薄荷浅绿），暗色 #242e28
+  （比页面底色 #1c241e 亮一档的墨绿灰，和浅色模式「顶栏比页面更醒目」的关系对称）。
+  --header-edge 描边与站名主色：浅色 #1e2b45（深藏青），暗色 #141a15
+  （比顶栏底色更暗，与日间「深描边 + 亮面板」的结构同构）。
+  顶栏其余变量：--header-ink（正文色）、--header-ink-mute（次要文字/占位）、
+  --header-search-bg（搜索框底色，比顶栏暗一档，凹进去的层次）、
+  --header-yellow（黄方章底色 #ffcf3f / 暗色 #e0b755）、
+  --header-badge-bg（角标底色）、--header-focus（搜索框聚焦描边）。
+
+  想调格子大小改 background-size（格子边长 = background-size 的一半）：
+  24px→12px 格、48px→24px 格、96px→48px 格。
+  想调深浅改 --grid 这一个变量即可，别去动 --background，底色和格子色要保持
+  同一色系、只差一点点，差太多就不是"相间"而是"花屏"了。
+  顶栏的棋盘格同理：--header-grid 和 --header-bg 要保持同一色系。
+
+  另外还新增了一整套像素风色板（--pixel-edge / --pixel-shadow / --pixel-panel /
+  --pixel-tile / --pixel-side / --pixel-active-bg 等），改硬描边和硬投影的深浅
+  只要动这几个变量，见第八节。
+
+注意事项：
+1. 不要把 data 目录改名或移动：数据路径写死在 _next/static/chunks/app/site-layout.js
+   里（已由 /nav.json 改为 /data/nav.json）。若确实要挪位置，需同步改该文件中的两处路径。
+2. 分类 id 现为「分类拼音」，子分类为「分类拼音-all」；页面用 location.hash + getElementById
+   定位分类，所以 id 只能用纯字母开头、不含空格和符号，不能用中文。
+3. nav.json 用 CRLF 换行 + 2 空格缩进，改写时保持一致（Python 写 json 时用
+   newline="\r\n"，JS 用 JSON.stringify(data, null, 2).replace(/\n/g, "\r\n")）。
+4. icon/ 里的图标统一是 96×96，新增图标建议也按这个尺寸来。
+5. 要再改 _next/static 下的文件名，必须同步改上面第三节列的 a/b/c 三处引用，
+   否则页面直接白屏或加载不出来。
+6. 顶栏组件 G 在 app/site-layout.js 里改；站点配置的读取入口在 vendor-site-config.js
+   的 4675 模块（el.ct 就是新加的 contact selector）。
+   改这个 jsx 运行时时注意：n.jsx / n.jsxs 的第三个参数是 key，不是 children，
+   子节点必须写进 props.children 里，否则会被当成 key 丢掉（图标会变成空白）。
+7. 别用 python -m http.server 预览（改完不生效就是被它坑的），用 启动站点.bat 或
+   python site-server.py 8000。
+8. Tailwind 预编译产物里只有「上游源码用过的」那些工具类，自己新写的 className
+   里的类大概率不存在（比如 border-border、justify-self-end、col-start-3 都没有）。
+   加了新类名先去 main.css 里搜一下，搜不到就在自定义段里补一条同名规则。
+
+七、顶栏与明暗主题（2026-11-28 调整）
+顶栏先参照 rectg.com 重做了一遍，之后按要求改成「哆哆农场」
+（https://duoo.966404.xyz/ ，本机源码在 网页源码/stall-site/src/styles.css）
+同款的形式。现在这一版的样子：
+
+  [黄方章「书」] 书签收藏              [联系建议]  [ 搜点什么... ]
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ↑方章就是明暗切换按钮                   ↑硬边框     ↑贴到最右
+
+改动涉及 4 个文件：_next/static/css/main.css（样式）、
+_next/static/chunks/app/site-layout.js（顶栏组件 G）、
+data/site-config.json（配置）、index.html（资源版本戳）。
+
+1. 整体形式
+   - 顶栏高 70px（内容 66px + 底部 4px 硬描边）：浅绿 #b7e6b9 底 + 24px 交错棋盘格，
+     描边、站名、图标统一深藏青 #1e2b45。
+   - 全部直角：方章、联系建议、搜索框、菜单按钮 border-radius 全部 0。
+   - 可点元素带硬投影（Npx Npx 0，无模糊），悬停时投影变长，像贴上去的色块。
+   - 参照站用的是像素字体（Zpix，从 CDN 加载）。本站坚持零外链，所以不引；
+     用系统字体 + 700 字重，靠硬边框和硬投影撑复古感。
+
+2. 左侧黄方章 = 明暗切换按钮（不是 logo）
+   参照站的「哆」字方章本身就是它的暗夜开关，这里照搬这个逻辑：
+     - 48×40 黄色方块，3px 硬描边 + 4px 硬投影，中间是站名末字（书签收藏 → 「藏」）
+     - 右下角挂一个 22×22 小方章角标，白天显示像素月亮、暗夜显示像素太阳
+     - 点一下切换主题，写进 localStorage 的 "site-theme" 键（"dark" / "light"）
+   角标里的月亮/太阳是手写的 12×12 像素图（viewBox="0 0 12 12"），
+   路径写在 site-layout.js 的组件 G 里，不是图标库。
+   ★ 顶栏里没有 logo 图片（早就去掉了），黄方章是按钮不是图片；
+     方章里的字取自 site-config.json 的 name 末字（.slice(-1)），改站名它会跟着变。
+
+3. 搜索框
+   宽度 = 底下卡片网格「一列」的宽度，左右边缘跟那一列完全对齐
+   （1280 视口下宽 245px，右缘 x=1256 = 1280 - 24，左缘 x=1011 = 第 4 列左缘）。
+   底色比顶栏暗一档（凹进去的层次），3px 硬描边 + 4px 硬投影，直角。
+   ★ 宽度是按公式算出来的（见第九节第 9 条），不是写死的 360px；
+     以前是 flex:0 1 360px，右缘对齐但左缘比第 4 列多出 115px，看着比底下那格宽一截。
+   搜索功能本身没动，仍走 site-config.json 里 search 配的引擎。
+   ★ 坑：main.css 里有一条全局规则
+       .dark .search-field__group{border:1px solid var(--border)!important}
+     它的权重和自定义覆盖规则一样、位置更靠后，暗色下会把搜索框的 3px 硬描边
+     压回 1px。覆盖规则的选择器必须写到三级
+     .site-header .site-header__search .search-field__group 才压得住。
+
+4. 「联系建议」链接（2026-11-28：从顶栏 → 右下角浮动钮 → 页脚右侧）
+   文案、地址、图标都写在 data/site-config.json 的 contact 字段里：
+     "contact": {
+       "label": "联系建议",
+       "href": "https://github.com/cvzh-zoo/favorites",
+       "icon": "/images/github.svg"
+     }
+   icon 用的是 images/github.svg（GitHub 官方 Octocat 标志，原本就在 images/ 里，
+   无需新增文件）。href 留空时整个链接不显示；icon 留空则只显示文字。
+   渲染位置：页脚那一行（border-t 分隔线下面）的最右边，
+   和「© 书签收藏」同一行、靠右对齐（详见第九节）。
+   样式：12px 小字 + 14px 图标，跟旁边的备案链接同一套（inline-flex items-center gap-1 text-xs）。
+   暗色模式下图标会自动反色（.dark .footer-contact__icon{filter:invert(1)}），
+   因为 github.svg 里的 fill 是固定的深色 #181717。
+   ★ 顶栏那边没有「联系建议」了：site-layout.js 里组件 G 的 .header-actions 容器
+     保留但内容清空（留着它 margin-left:auto 的推右作用，搜索框才会贴住顶栏最右）。
+   ★ 右下角浮动按钮组整个删掉了（layout.showFloatingActions=false），
+     所以「回到顶部」也一起没了 —— 页面很长时只能靠滚动条或键盘 Home 键回顶部。
+
+5. 响应式
+   - ≥768px：单行 —— 方章 + 站名在左，搜索框在右，顶栏 70px。
+     （右侧原来还有「联系建议」，现已挪到页脚，见第九节。）
+   - <768px：顶栏折成两行，高度 108px（900px 那档实测 108px，1280 档 66px）。
+   ★ 顶栏的宽度规则被改过（第九节第 6 条）：原来 .site-header__inner 自带
+     max-width:1400px;margin:0 auto，窗口拉宽到 1400 以上时顶栏会变成
+     「居中 1400 的窄条」，和下面满宽的正文对不齐。现在改成跟正文同步。
+   - <768px：折成两行 —— 第一行方章 + 站名（还带一个方形菜单按钮），
+     第二行搜索框占满整行；顶栏 112px。
+   - 菜单按钮原本是白色圆角药丸，跟像素风打架，已改成直角、硬边框、透明底。
+   - 折行断点 767px，和 Tailwind 的 md 断点对齐。
+
+6. 主题机制
+   - 主题模式默认 "system"，优先读 localStorage 的 "site-theme"，有就固定住。
+   - 相关改动：site-layout.js（按钮本体 + 像素图标）、vendor-site-config.js 与
+     app/root-layout.js 里的 ThemeProvider、index.html <head> 里的首屏主题脚本
+     （避免刷新时闪一下错误主题）。
+   - site-config.json 里 themeMode 如果改成 "light" 或 "dark"（不是 "system"），
+     那个值优先级最高，刷新后按钮选的主题会被它覆盖。
+
+改的是编译后的产物。启动站点.bat 起的 site-server.py 带 no-store 响应头，
+普通刷新就能看到效果；如果用的是别的服务器，记得 Ctrl+F5 强刷。
+
+本轮追加的三项对齐调整（2026-11-28）：
+
+A. 标题「书签收藏」与侧边栏中线对齐
+   目标：「书签收藏」四字的水平中心 = 侧边栏中线（x=112），
+        黄方章的左边缘 = 侧边栏列表项左边缘（x=8）。
+   实现（不是靠 margin 硬顶，是把间距重排）：
+     顶栏左内边距 24px → 8px（@media min-width:640px 里改）
+     .brand 的 gap 20px → 12px
+   结果：方章 48px 宽占 x=8~56，标题从 x=68 开始、宽 88px，中心正好落在 112。
+   旧版是靠 .header-title{margin-left:40px} 顶出来的，那条规则在顶栏改成 flex 布局时
+   删掉了，现在换成「左内边距 + gap」这一套，标题宽度变化也不会错位
+   （标题宽度 = 站名字数 × 22px，改站名要重新核对一次中心）。
+   ★ 阶段十二又改过一次：标题不再「中心对齐侧栏中线」，改成「整块撑到侧栏分隔线」，
+     四个字之间自动匀开，右缘正好压住分隔线（详见第九节第 9 条）；
+     阶段十三再把字距从 16.25px 收到 6px、整块往右挪（方章到首字空出 59px），
+     右缘仍然是 221（详见第九节第 11 条）。
+
+B. 删掉搜索引擎下拉里的「本站」
+   「本站」不是写死的，是 site-config.json 里 search.enableLocalSearch=true 时
+   由代码注入的一个「站内搜索」引擎选项。现在改成：
+     "defaultEngine": "bing",
+     "enableLocalSearch": false
+   下拉里就没有「本站」了，默认直接用必应。
+   注意：enableLocalSearch 同时也是「搜索本站内容」这个功能的开关，关掉之后
+   搜本地收藏（连拼音匹配、按 ↓ 出站内结果）也会一起失效 —— 那是同一个开关。
+   想要「搜站内」又要「列表里不显示本站」的话，得改代码把两件事拆开。
+
+C. 右侧「搜索框」贴到顶栏最右
+   旧版靠 @media (min-width:860px){.header-actions{grid-column-start:3;justify-self-end}}
+   现在顶栏是 flex，搜索框用 flex:0 1 360px 直接顶到容器右端。
+   （这一条原来写的是「联系建议 + 搜索框」，联系建议已于本轮移到右下角。）
+   ★ 旧版踩过的坑仍然成立：justify-self-end、col-start-3 这些 Tailwind 工具类
+   在 main.css 里根本不存在（Tailwind 编译时只生成源码用过的类），
+   以后在顶栏加任何工具类都要先在 main.css 里搜一下，搜不到就自己补一条自定义规则。
+   （border-border、justify-self-end、col-start-3、self-end 等都确认过不存在。）
+
+D. 删掉搜索框前面的搜索引擎选择器
+   site-config.json 里 search.showEngineSelector 改成 false 即可，一个开关两处生效：
+     - 搜索框左边那个「必应 ▾」下拉整个不渲染了，搜索框独占中间整列；
+     - 窄屏（<480px）原本用来切换引擎的地球图标按钮也一起消失。
+   改完之后搜索引擎固定用 search.defaultEngine（现在是 bing），没法在页面上切换。
+   想换引擎改 defaultEngine 就行（bing / baidu / google / duckduckgo / yandex /
+   metaso / nano / quark / wechat / sogou / 360so / shenma / douyin / bilibili /
+   youtube / sspai / zhihu / github / v2ex，取 id 即可）。
+   想把下拉找回来，把 showEngineSelector 改回 true。
+
+八、整站像素风改造（2026-11-28）
+参照「哆哆农场」的像素 / 马赛克复古风改的：直角硬边、3px 硬描边、无模糊硬投影、
+棋盘抖动底。只换视觉语言，布局和信息量没动。全部集中在
+_next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里。
+
+1. 全站圆角归零（一个变量搞定）
+   Tailwind v4 的圆角全部由 :root 的 --radius 派生：
+     .rounded-xl{border-radius:calc(var(--radius) * 1.5)}
+     .rounded-2xl{border-radius:calc(var(--radius) * 2)}
+     .list-box-item{border-radius:calc(var(--radius) * 2)}
+   所以只要 :root{--radius:0}，全站所有 rounded-* 工具类一起变成直角。
+   .rounded-full 不是变量派生的（写死 3.4e38px），单独补一条：
+     .rounded-full{border-radius:0!important}
+
+2. 像素风色板（新增变量）
+     :root{--pixel-edge:#1e2b45;   /* 硬描边，深藏青，和顶栏一致 */
+            --pixel-shadow:#1e2b45; /* 硬投影 */
+            --pixel-panel:#ffffff;  /* 卡片面板底 */
+            --pixel-tile:#f1f7ee;    /* 图标底板 */
+            --pixel-side:#e9f5e2;    /* 侧栏底，比页面底亮一档 */
+            --pixel-active-bg:#1e2b45; --pixel-active-fg:#fff8e6; /* 侧栏选中项 */
+            --pixel-hover:#d6eccd}
+     .dark{--pixel-edge:#141a15; --pixel-shadow:#0b0f0b; --pixel-panel:#27272a;
+            --pixel-tile:#1f2723; --pixel-side:#222b25;
+            --pixel-active-bg:#d9b45c; --pixel-active-fg:#1b1915;
+            --pixel-hover:#2c362f}
+   暗色沿用「深描边 + 亮面板」的结构：描边比面板更暗，和日间同构。
+   侧栏选中项在暗色下用暖黄 #d9b45c，和哆哆农场一致。
+
+3. 具体改了哪些元素
+   - 卡片（.site-compact-card-motion）：3px 硬描边 + 3px 3px 0 硬投影，
+     悬停时投影变 5px 5px 0（原来的 translateY(-2px) 保留）。
+   - 图标底板（.site-icon-tile）：圆形改方形 + 3px 硬描边。
+   - 分类标题（.category-anchor h2）：加 3px 硬下划线。
+   - 侧栏：右侧 3px 硬边 + 4px 硬投影（正文区「左边栏和右边」的隔断），
+     底色比页面底亮一档。顺便修掉一个老 bug：侧栏原来写的是 top-16 / 100dvh-4rem，
+     顶栏改成 70px 之后会跟顶栏重叠 6px，已改成 top:70px / 100dvh-70px。
+   - 浮动圆钮（回到顶部等 button.rounded-full）：改方角 + 3px 硬描边 + 硬投影。
+   - 页脚顶部分隔线：从 1px 淡线改成 3px 硬线。
+
+4. ★ 两个必须知道的 CSS 坑
+   (a) @layer 的优先级：main.css 里 Tailwind 的工具类都在 @layer utilities 内
+       （文件第 264343~344417 字节这一段），而自定义段是 unlayered 的。
+       规则：unlayered 的普通声明赢过任何 layer 里的普通声明；
+             但 layer 里的 !important 声明赢过 unlayered 的 !important。
+       所以要盖掉带 ! 的工具类，必须把规则写进 @layer utilities 同层里，
+       靠「同层 + 更高特异性 + 位置更靠后」取胜。
+       侧栏选中项就是这种情况：Tailwind 有一条
+         .data-\[selected\=true\]\:bg-\(--primary-foreground\)\![data-selected=true]
+       带 !important，只能这样写：
+         @layer utilities{.list-box-item[data-selected=true]{...!important}}
+   (b) 全局 !important 规则：main.css 里有一条
+         .dark .search-field__group{border:1px solid var(--border)!important}
+       权重和自定义覆盖规则相同但位置更靠后，暗色下会把搜索框的 3px 硬描边压回 1px。
+       覆盖它的选择器必须写到三级 .site-header .site-header__search .search-field__group。
+
+5. 正文卡片网格：固定 4 列
+   分类卡片网格的列数不是 CSS 写的，是 JS 写在元素上的行内样式：
+     style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); grid-auto-rows: 64px;"
+   容器宽 1016px 时 auto-fill 排出 5 列，每列只有 194px，标题和描述都要省略号截断，
+   显得很挤。现在改成固定 4 列：
+     .category-anchor .grid.gap-3{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+     @media (max-width:1099px){...repeat(3,minmax(0,1fr))!important}
+     @media (max-width:899px){...repeat(2,minmax(0,1fr))!important}
+     @media (max-width:559px){...minmax(0,1fr)!important}
+   1280 视口下每列 245px（比原来宽 27%），描述能多显示一截。
+   ★ 行内样式的优先级高于普通 CSS 规则，所以覆盖它必须加 !important。
+   ★ 想改列数只改这四条媒体查询。
+   ★ 阶段二十一（2026-11-28）已经把列数改成「5 列起步」，上面记的是当时的 4 列 ——
+     最新列数阶梯见第九节第 18 条。
+   ★ 卡片行高（grid-auto-rows）不在这里改，已经统一成 128px：
+     它由 site-config.json 的 layout.cardHeight 控制（见第九节第 2 条），
+     分类网格和「最近访问」网格读的是同一个值，改一处两边同时变。
+
+6. 没做的
+   - 没引像素字体（Zpix 那类中文像素字）。按要求只做硬边直角，字体仍是系统字体栈。
+     想改的话：下载 woff2 内嵌进 index.html 的 @font-face，成本约 +2.3MB。
+   - 没给站点图标做像素化（436 张 96×96 PNG 保持原样），避免毁掉图标辨识度。
+   - 背景沿用现有的 24px 棋盘格，没有加哆哆农场那种像素涂鸦精灵。
+
+九、本轮追加：卡片改版 + 删浮动按钮 + 联系建议进页脚（2026-11-28）
+
+1. 正文栏目卡片全面改版（行高 128px + 内容顶部对齐 + 两行排布）
+   改动文件：_next/static/chunks/app/site-layout.js（紧凑卡片组件 tt）
+   改之前的框内结构（横向一行、整体垂直居中）：
+     <div class="site-compact-card-motion flex h-full items-center gap-3 p-3">
+       [图标] <div class="min-w-0 flex-1">
+                <div class="truncate text-sm font-medium">网站名</div>
+                <div class="mt-0.5 truncate text-xs text-muted">网站介绍</div>
+              </div>
+     </div>
+   改之后（纵向两行、内容顶部对齐、介绍独占一行且占满整行宽度）：
+     <div class="site-compact-card-motion flex h-full flex-col gap-2 p-3">
+       <div class="flex min-w-0 items-center gap-3">[图标] <div class="truncate text-sm font-medium">网站名</div></div>
+       <div class="line-clamp-2 text-xs text-muted">网站介绍</div>
+     </div>
+   三个要点：
+     - flex items-center gap-3 → flex flex-col gap-2：去掉垂直居中，改成上下两行；
+     - 图标和站名包进同一个 flex 行（items-center），所以图标仍与站名对齐；
+     - 介绍从 truncate（单行省略号）改成 line-clamp-2（最多两行），
+       而且独占一整行 —— 以前被挤在图标右边只有 ~170px 宽，现在有 215px，
+       描述能多显示一截，卡片高度撑起来也不空。
+   ★ 这个组件同时被「最近访问」和正文栏目网格使用，所以两边排版天然一致。
+   ★ 同组件的预览卡片（cardStyle="preview"）没动，本站用的是 compact。
+
+2. 卡片行高统一 128px（正文栏目 = 最近访问）
+   之前正文栏目是 64px、「最近访问」是 128px，两种高度看着不齐。
+   现在统一由 site-config.json 的 layout.cardHeight 控制：
+     "layout": {
+       "maxWidth": "1400",
+       "cardHeight": "128px",
+       ...
+     }
+   同时把 vendor-site-config.js 里的默认值 cardHeight:"64px" 也改成 "128px"，
+   免得以后 site-config.json 少写这一项就又退回 64px。
+   ★ 原理：分类网格和「最近访问」网格的行高都来自同一个 cards.height，
+     由 JS 写在行内样式上（grid-auto-rows）。所以改配置一处，两边同时变。
+   ★ 上一轮写在 CSS 里的 .recent-visits-entrance .grid.gap-3{grid-auto-rows:128px!important}
+     已经删掉，避免两个地方各写一份数字。
+
+3. 删除右下角浮动按钮组
+   改动文件：data/site-config.json
+     "layout": { ... "showFloatingActions": false, ... }
+   这个开关一关，页面上「回到顶部」「切换版本」「联系建议」三个浮动钮
+   （fixed bottom-8 right-6 那个竖排容器）整组都不渲染了。
+   ★ 代码本身没删，想加回来把 showFloatingActions 改回 true 即可。
+   ★ 副作用：页面很长时没有「回到顶部」按钮了，只能用滚动条或键盘 Home 键。
+
+4. 「联系建议」移到页脚最右侧
+   改动文件：_next/static/chunks/app/site-layout.js（页脚组件 eW）
+   页脚那一行本来是「border-t 分隔线 + 左：© 书签收藏 / 右：备案链接」
+   （备案链接本站为空）。现在把联系建议加进右边那一组：
+     <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+       [ICP 备案] [公安备案]
+       <a href="..." class="inline-flex items-center gap-1 text-xs no-underline ...">
+         <img src="/images/github.svg" width="14" height="14" class="footer-contact__icon">
+         <span>联系建议</span>
+       </a>
+     </div>
+   main.css 新增：
+     .footer-contact__icon{width:14px;height:14px;flex:none;object-fit:contain}
+     .dark .footer-contact__icon{filter:invert(1)}
+   ★ 页脚组件用了 React Compiler 的 useMemoCache（(0,i.c)(37)），
+     这次把它扩到 40，新增 w[37]/w[38]/w[39] 三个槽放联系链接的元素和它的依赖。
+     useMemoCache 运行时就是 new Array(size)，改数字是安全的（已实测页面正常渲染）。
+   ★ 浮动按钮组件 eH 里上一轮加的联系建议代码同时撤掉了，
+     .floating-contact 那几条 CSS 也删干净了（现在全站 0 处残留）。
+
+5. 图标撑满方框
+   改动文件：data/site-config.json
+     "layout": { ... "defaultIconPadding": "0", ... }
+   原理：卡片图标是一个 40×40 的方块（.site-icon-tile，像素风 3px 硬描边），
+   图片以 object-contain 放在方块正中间，方块的内边距由 layout.defaultIconPadding 决定
+   （原来是 8px）。
+     改之前：40 - 8×2（内边距） - 3×2（描边）= 图片只剩 18×18，看着很小；
+     改之后：40 - 3×2（描边）= 34×34，图片直接铺满整个框（描边内侧）。
+   ★ 想留一点呼吸感就填 "1"~"2"（对应图片 30×30~32×32）。
+   ★ 站点条目自己写 iconPadding 的话会覆盖这个默认值（本站 nav.json 里一条都没写）。
+   ★ 全站 576 个图标方块统一生效，「最近访问」和正文栏目一起变。
+
+6. 顶栏与正文左右对齐（搜索框 ↔ 卡片网格，书签收藏 ↔ 左侧栏目）
+   现象：窗口宽度 ≥1400px 时，搜索框的右边缘比正文卡片网格的右边缘往左缩，
+        「书签收藏」左边缘也比左侧栏目列往右缩，两头同时错位。
+   根因（两个 max-width 各居各的）：
+     - 顶栏 .site-header__inner 在 main.css 里写死了 max-width:1400px;margin:0 auto，
+       是在「整个视口」里居中；
+     - 正文那层 div.mx-auto 的 max-width 来自 site-config.json 的 layout.maxWidth
+       （1400px），是在「侧栏右边那块空间（视口 - 224px）」里居中。
+     两者都宽 1400px，但居中的基准不同，差值 = 侧栏宽的一半 = 112px。
+     例：视口 1600 时，顶栏盒 100..1500，正文盒 224..1624，
+         搜索框右缘 1476、卡片右缘 1576 → 差 100px；
+         方章左缘 108、侧栏栏目左缘 8 → 差 100px。
+   修复（main.css 末尾新增段，全部是覆盖，没动 Tailwind 原始规则）：
+     .site-header__inner{max-width:none;margin-left:0;margin-right:0}
+     @media (min-width:768px){
+       .site-header__inner{padding-right:calc(max(0px,(100vw - 1624px)/2) + 24px)}
+     }
+   含义：
+     - 取消顶栏自己的 max-width，让它先铺满视口宽度（品牌块贴着左侧栏列走）；
+     - 右侧内边距 = 正文那层在「视口 - 224px」空间里居中后右边留出的空隙 + 24px
+       （24 = 正文右内边距 16px + 卡片网格自身内边距 8px），
+       这样搜索框右边缘正好落在卡片网格右边缘上。
+     - 1624px = 侧栏宽 224px + layout.maxWidth 1400px，是正文开始被居中的临界宽度；
+       低于它正文本来就是满宽的，max(0px, ...) 自动让右内边距回到 24px。
+   ★ ★ 以后如果改了 site-config.json 里的 layout.maxWidth 或 layout.sidebarWidth，
+       这条 CSS 里的 1624px 必须同步改，否则宽屏下会再次错位。
+       （1624 = 侧栏宽 + maxWidth；侧栏宽默认 224px，在 vendor-site-config.js 的
+        sidebarWidth:"224px"，正文侧栏实际宽度 = 这个值。）
+
+7. 版本戳
+   index.html 里 27 个资源引用本轮从 ?v=30 统一升到 ?v=34
+   （累计 ?v=23 → ?v=34；每次改完 main.css / js 都要升一次，否则浏览器拿旧缓存）。
+
+8. 实测
+   - 正文栏目网格：computed grid-template-columns = "245px 245px 245px 245px"，
+     grid-auto-rows = 128px，卡片实测 245×128。
+   - 最近访问网格：同样 4 列 / 128px 行高，逐行 y=130 / 270。
+   - 卡片内部：第 1 行（图标+站名）h=40、y=148（卡片顶 +12px 内边距，
+     说明是顶部对齐不是居中）；第 2 行（介绍）h=16~32、y=196、宽 215px。
+   - 浮动按钮组：document.querySelectorAll(".fixed.bottom-8.right-6").length = 0。
+   - 页脚：footer x=232 w=1032，「联系建议」链接 x=1174 w=66，靠右；
+     页脚文字 = "© 书签收藏 联系建议"；图标 14×14，naturalWidth=150（加载成功）。
+   - 暗色：页脚图标 computed filter = invert(1)。
+   - 图标方块：.site-icon-tile 共 576 个，尺寸 40×40、描边 3px、
+     computed padding = 0px（改之前是 8px），内部 img 盒 34×34（改之前 18×18），
+     图片全部加载成功（naturalWidth 16~96）。
+   - 左右对齐（改完之后逐档实测，rightDelta = 搜索框右缘 - 卡片网格右缘，
+     leftDelta = 方章左缘 - 侧栏栏目项左缘，全部应为 0）：
+       视口 1280 → 搜索框 1256 / 网格 1256，差 0；方章 8 / 栏目 8，差 0
+       视口 1400 → 搜索框 1376 / 网格 1376，差 0；方章 8 / 栏目 8，差 0
+       视口 1600 → 搜索框 1576 / 网格 1576，差 0；方章 8 / 栏目 8，差 0
+       视口 1920 → 搜索框 1748 / 网格 1748，差 0；方章 8 / 栏目 8，差 0
+       视口 2560 → 搜索框 2068 / 网格 2068，差 0；方章 8 / 栏目 8，差 0
+       视口  900 → 差 0（顶栏单行 66px）
+       视口  700 → 差 0（顶栏两行 108px）
+       视口  390 → 差 0（顶栏两行 108px）
+     各档均无横向滚动条。
+
+9. 阶段十二：搜索框宽度 = 卡片单列宽；「书签收藏」撑到侧栏分隔线
+   改动文件：_next/static/css/main.css（末尾新增一段覆盖规则，其它文件没动）
+   现象（对应 009.PNG 里的红圈标注）：
+     - 搜索框右缘虽然已经和卡片网格右缘对齐，但它是写死的 360px 宽，
+       左缘比第 4 列的左缘往左多出 115px（1280 视口：896 vs 1011），
+       看着比底下那一格卡片宽出一大截；
+     - 「书签收藏」四个字挤在 x=68~156，右边离侧栏分隔线（x=221）还差 65px，
+       顶栏左边空了一大片，和下面的侧栏对不齐。
+   改法（两处都写成公式，跟着视口宽度自动变）：
+     ① 搜索框宽度 = 卡片网格单列宽
+        正文内容宽 G = min(1400px, 100vw - 224px) - 40px
+          （1400 = layout.maxWidth；224 = 侧栏宽；40 = 正文左右内边距 8+16+8+8）
+        单列宽 = (G - (列数-1)×12px) ÷ 列数
+        列数断点跟卡片网格一致：≥1100 四列 / 900~1099 三列 / 768~899 两列
+        CSS：
+          @media (min-width:768px){
+            .site-header__search{flex:0 0 auto;max-width:none;
+              width:calc((min(1400px,100vw - 224px) - 76px)/4)}
+            .brand__name{width:153px;text-align:justify;text-align-last:justify}
+          }
+          @media (min-width:768px) and (max-width:1099px){
+            .site-header__search{width:calc((min(1400px,100vw - 224px) - 64px)/3)}}
+          @media (min-width:768px) and (max-width:899px){
+            .site-header__search{width:calc((min(1400px,100vw - 224px) - 52px)/2)}}
+        （76 = 40 + 3×12；64 = 40 + 2×12；52 = 40 + 1×12）
+     ② 「书签收藏」文字块撑到侧栏分隔线
+        （阶段十二先做成 153px 两端对齐，阶段十三又收紧成 106px —— 见第 11 条）
+        宽 153px = 224（侧栏宽）- 3（分隔线）- 8（左内边距）- 48（方章）- 12（间距）
+        text-align:justify + text-align-last:justify 让四个字在 153px 里自动匀开，
+        右缘正好落在分隔线内侧 x=221。
+        ★ 用 justify 而不是 letter-spacing：letter-spacing 会在最后一个字后面
+          也留一段间距，把右缘顶出去。
+   ★ 联动点（重要）：这段公式里的 1400 / 224 / 12，跟第 6 条里的 1624 是同一套数字。
+     改了 site-config.json 的 layout.maxWidth 或 layout.sidebarWidth，必须同步改
+     这一段 + 第 6 条里的 1624px，否则宽屏下又会错位。
+   ★ <768px（窄屏）：顶栏是折成两行的（第一行方章+站名，第二行搜索框占满整行），
+     侧栏收进抽屉、下面没有分隔线，所以这两条规则只在 ≥768px 生效：
+     标题保持原样（88px），搜索框保持整行满宽（≤559px 时正好等于唯一一列）。
+
+10. 阶段十二实测（改动后逐档量，全部应为 0）
+   记法：dLeft = 搜索框左缘 - 卡片网格最后一列左缘，
+          dRight = 搜索框右缘 - 网格右缘，dW = 搜索框宽 - 单列宽，
+          titleVsDivider = 标题文字块右缘 - (侧栏右缘 - 3px 分隔线)
+     视口  768 → 0 / 0 / 0 / 0（两列 246px，搜索框 498~744）
+     视口  900 → 0 / 0 / 0 / 0（三列 204px，搜索框 672~876）
+     视口 1100 → 0 / 0 / 0 / 0（四列 200px，搜索框 876~1076）
+     视口 1280 → 0 / 0 / 0 / 0（四列 245px，搜索框 1011~1256）
+     视口 1400 → 四列 275px
+     视口 1600 → 0 / 0 / 0 / 0（四列 325px，搜索框 1251~1576）
+     视口 1920 → 0 / 0 / 0 / 0（四列 331px，搜索框 1417~1748）
+     视口 2560 → 0 / 0 / 0 / 0（四列 331px，搜索框 1737~2068）
+     标题文字块各档恒为 115~221（阶段十三后宽 106px、字距 6px），右缘恒定抵住侧栏分隔线
+     各档均无横向滚动条；暗色模式同样对齐（已截图核对）
+     窄屏 390 → 搜索框 16~374，正好等于唯一一列（358px）
+     窄屏 700 → 搜索框仍是整行满宽 668px（两列 328px），侧栏收起、标题不撑开
+
+11. 阶段十三：标题字距收紧 + 离方章拉远；标签页图标换成「藏」
+   改动文件：
+     - _next/static/css/main.css（末尾新增「阶段十三」覆盖段）
+     - data/site-config.json（favicon 字段）
+     - index.html（加静态 <link rel="icon"> + 版本戳升到 v=33）
+     - index.html（加静态 <link rel="icon"> + 版本戳升到 v=32）
+     - 新增 images/favicon-zang.svg
+   ① 标题「书签收藏」字距收紧、离方章拉远
+     现象（010.PNG）：阶段十二把四个字在 153px 里两端对齐，字距被拉到 16.25px，
+       四个字之间空得像四块砖；而且整块紧贴黄方章（方章右缘 56 → 首字 68，只隔 12px）。
+     改法（main.css 末尾新增）：
+       @media (min-width:768px){
+         .brand{width:213px}
+         .brand__name{width:106px;margin-left:auto;text-align:justify;text-align-last:justify}
+       }
+     原理：.brand 定宽 213px（8~221，正好抵住侧栏分隔线内缘），
+       .brand__name 用 margin-left:auto 顶到右缘，宽度收成 106px，
+       text-align-last:justify 把四个字在 106px 里匀开 → 字距 (106-88)/3 = 6px；
+       文字块整体右移，首字左缘 115，与方章右缘 56 之间空出 59px。
+     ★ 仍然用两端对齐、没用 letter-spacing：letter-spacing 会在最后一个字后面
+       也留一段间距，把右缘顶出去。
+     实测（1280 视口）：方章 8~56，书 115~143、签 143~171、收 171~199、藏 199~221，
+       字距 6px，藏字右缘 221 = 分隔线内缘（差 0）。
+     ★ 窄屏（<768px）不生效：侧栏收进抽屉、下面没有分隔线，
+       标题保持 88px 紧排、方章到文字 12px（700 / 390 视口实测未变）。
+     ★ 阶段十四又改过一次（见第 12 条）：方章与标题之间从 59px 收到 10.5px，
+       标题四字中心落在侧栏列中心 x=110.5。
+   ② 浏览器标签页图标改成「藏」字图标
+     原来：data/site-config.json 里 favicon 指向 /images/favicon.svg
+           （蓝色渐变圆角方块 + 白色书签图形，见 011.PNG），是通用书签标志，不像本站。
+     现在：新增 images/favicon-zang.svg，并把 favicon 字段改成它；
+           logo 字段仍指向旧的 favicon.svg（移动端搜索抽屉里用的还是那个蓝色 logo）。
+     设计：照搬「哆哆农场」(https://duoo.966404.xyz/) 的标签页图标配方，
+           只把里面的「哆」换成「藏」：
+             外框 #1e2b45 铺满 64×64
+             内芯 #ffcf3f (4,4,56×56)
+             顶部高光 #ffe9a0 (4,4,56×4)
+             底部暗边 #a8721a (4,56,56×4)
+             「藏」#1e2b45 居中，font-size 34、基线 y=45
+             shape-rendering="crispEdges"（矩形边缘不抗锯齿，保持像素风硬边）
+           字体栈跟它一样：Zpix / Fusion Pixel 12px / ZCOOL KuaiLe 优先，
+           后面补 Microsoft YaHei / SimHei / monospace 兜底
+     ★ 中间返工过一次：第一版做成了「深藏青底 + 亮黄字」，用户嫌颜色怪，
+       而且标签页只有 16px，「藏」有 17 笔画，深底黄字虽然笔画清楚但跟本站调性不符。
+       现已按哆哆农场那份配色重做 —— 外框深藏青、内芯亮黄、字是深色，
+       两个站点的标签页图标一眼看上去是同一套。
+     ★ 另在 index.html <head> 里加了一条静态标签：
+         <link rel="icon" type="image/svg+xml" href="/images/favicon-zang.svg?v=34"/>
+       以前 favicon 是 React 运行时（site-layout.js）才插进去的，
+       页面刚打开的几百毫秒标签页还是默认的地球图标；现在首屏就有。
+     ★ favicon 的 URL 后面带了 ?v=34：浏览器按 URL 缓存 favicon，
+       同一个文件名换内容不破缓存，就会一直显示旧图标。
+     ★ 浏览器会缓存 favicon：改完图标如果标签页没变，
+       关掉标签页重开或 Ctrl+F5 强刷（Chrome 还会把旧图标留在「最近关闭」里）。
+   ③ 阶段十三实测
+     - 标题：1280 / 1600 视口均为 方章 8~56、文字 115~221、字距 6px、末字抵分隔线差 0；
+       700 / 390 视口标题 126~214（88px 紧排，窄屏原样未变）。
+     - 搜索框：1280 → 1011~1256（四列 245px）；1600 → 1251~1576（四列 325px）；
+       dLeft / dRight / dW 全部为 0（阶段十二的成果未被破坏）。
+     - favicon：页面里 link[rel~="icon"] 数量 = 1，href = /images/favicon-zang.svg?v=34，
+       文件请求 200；与哆哆农场的图标并排按 16px 光栅化对比过，
+       外框 / 内芯 / 顶部高光 / 底部暗边四层完全一致，只差一个字。
+     - 各档无横向滚动条，控制台无报错。
+
+12. 阶段十四 / 阶段十五：标题紧跟方章 + 侧栏栏目「名称 + 数字」紧凑居中
+   现象（012.PNG）：红圈圈了两处 ——
+     - 顶栏：黄方章和「书签收藏」离得很远，中间空一大片；
+     - 侧栏：每行「媒体工具 ………… 26」，名称和数字之间空出约 70px，一行看着很散。
+   阶段十四（顶栏）：main.css 末尾「阶段十三/十四」段
+     @media (min-width:768px){
+       .brand{width:213px;gap:10.5px}
+       .brand__name{width:88px;margin-left:0;margin-right:auto;text-align:justify;text-align-last:justify}
+     }
+     方章仍贴在 x=8，「书签收藏」紧跟其后（间隔 10.5px，字宽回到 4×22=88px、无额外字距），
+     四字中心正好落在 x=110.5 —— 侧栏内容区 8~213 的中心，与下方侧栏同一条中轴。
+   阶段十五（侧栏，本次新增）：
+     aside .list-box-item{justify-content:center}
+     aside .list-box-item>span.flex-1{flex:0 0 60px}
+     aside .list-box-item>span.ml-auto{margin-left:0}
+     原来名称用 flex-1 撑开、数字用 ml-auto 顶到最右，两者之间空出约 70px；
+     现在名称固定 60px（正好放得下 4 个汉字，最宽的「WEB资源」58.7px 也不截断），
+     数字取消 ml-auto 紧跟名称（10px 间距），整行用 justify-content:center 居中。
+     19 个栏目名都是 4 个汉字、数字都是 2 位数 → 图标 / 名称 / 数字三列依旧整整齐齐，
+     整组中心 x=110.5，和顶栏「书签收藏」的中心同一条中轴。
+   实测（1280 视口）：
+     顶栏：方章 8~56，标题 66.5~154.5（宽 88px、字距 0），中心 110.5，间隔 10.5px
+     侧栏：19 行的 图标 x=49.5 / 名称 x=75.5 / 数字 x=145.5（三列 x 值完全一致），组中心 110.5
+     搜索框：1011~1256（单列 245px），dLeft / dRight / dW 仍为 0
+     768 视口：侧栏组位置同上；700 / 390 视口侧栏隐藏、标题保持 88px 紧排，未受影响
+     明暗两套均已截图核对；各档无横向滚动条
+   ★ 注意：main.css 里「阶段十四」那段是另一次会话在 2026-11-28 13:58 写进去的
+     （它把本会话阶段十三那段整个替换掉了），本轮是在它基础上追加「阶段十五」，没有动它；
+     两段合起来才是现在的顶栏效果。
+
+13. 阶段十六：侧栏选中框收紧 + 整行右端与顶栏「书签收藏」右缘对齐
+   现象（014.PNG）：红箭头从「书签收藏」四字的右缘垂直往下指到侧栏「媒体工具」这一行
+     的「26」徽章右缘 —— 意思有两层：
+     (1) 侧栏这一行的右端要和顶栏标题的右缘对齐；
+     (2) 选中项的深藏青底板原来是横贯整个侧栏的一条长条（8~213），太宽，
+         要收紧成贴住内容。
+   改法（main.css 末尾「阶段十六」段）：
+     aside .list-box-item{
+       width:fit-content;
+       padding-left:10px;
+       padding-right:0;
+       margin-left:14.4px;
+       margin-right:58.5px;
+       justify-content:flex-start
+     }
+     - width:fit-content：行宽按内容自适应，不再撑满侧栏；
+     - padding-left:10px / padding-right:0：底板左右各留 10px 内衬（原来 16px）；
+     - margin-left:14.4px：把整组从原来的居中位往左挪，图标左缘落到 32.4；
+     - margin-right:58.5px：让徽章右缘正好落在 154.5 = 顶栏标题右缘
+       （213 - 154.5 = 58.5），右侧正好空出这一段；
+     - justify-content:flex-start：覆盖阶段十五的居中，改为左对齐紧排。
+   数字来源：侧栏内容 8~213；顶栏标题 66.5~154.5
+     （= 8 + 48 方章 + 10.5 间距 + 88 字宽），四档宽度下这三个数都是常数。
+   实测（1280 视口，亮色 + 暗色各测一次）：
+     顶栏标题：66.5~154.5（宽 88px）
+     侧栏选中项底板：22.39~154.47（宽 132.08px，原来是 8~213 宽 205px）
+     其中 图标 32.39~48.39 / 名称 58.39~118.39 / 徽章「26」128.39~154.47
+     徽章右缘 154.47 vs 标题右缘 154.5 → 差 0.03px（肉眼完全齐平）
+     19 行右缘全部 = 154.47，逐行一致
+   各档复测（768 / 1100 / 1440 / 1920）：徽章右缘与标题右缘均为 154.47 / 154.5，
+     底板 22.39~154.47 全部一致，无横向滚动条（bodyScrollW = innerW）。
+   窄屏（390 / 767）：侧栏 aside 本来就是 display:none，手机端用的是抽屉里
+     另一份列表（不在 <aside> 内），本规则用 `aside .list-box-item` 选择器，
+     不影响抽屉；实测抽屉里的行 margin-left/right 仍为 0px、padding 16px，原样未变。
+   ★ 版本戳：index.html 28 处 ?v=34 → ?v=35，site-config.json 的 favicon 也带 ?v=35。
+
+14. 阶段十七：侧栏竖直分隔线对齐到顶栏「书签收藏」右缘（154.5px）
+   现象（015.PNG）：红圈圈的是侧栏与正文之间那条 3px 竖直硬边分隔线，
+     要求它和顶栏「书签收藏」四字的右缘对齐。
+     原来分隔线在 221~228（侧栏宽 224px），比标题右缘 154.5 右了 66.5px；
+     而「26」徽章右缘（154.47）早就和标题右缘齐平了 —— 分隔线是唯一没跟上的那个。
+   ★ 关键发现：侧栏宽度不是 CSS 定的，而是 React 写成内联样式的，CSS 盖不住。
+     site-layout.js 里：p=(0,L.cl)(v.sidebarWidth)??"224px"，
+     最终写成 <aside style="width: 224px;">。
+     校验规则 L.cl：纯数字自动补 px，其余字符串原样返回 ——
+     所以必须改 data/site-config.json 的 layout.sidebarWidth，写 "157.5px" 即可
+     （写数字 157.5 会被当成无单位数值而失效）。
+   改动：
+     ① data/site-config.json —— layout 里新增 "sidebarWidth": "157.5px"
+        侧栏边框盒 157.5 = 内容 0~154.5 + 3px 硬边 154.5~157.5，
+        分隔线左缘正好落在 154.5 = 标题右缘。
+     ② main.css 末尾追加「阶段十七」段：
+        @media (min-width:768px){
+          .brand{width:146.5px}          /* 顶栏左侧块宽度 = 侧栏列宽 */
+          .site-header__inner{padding-right:calc(max(0px,(100vw - 1557.5px)/2) + 24px)}
+          .site-header__search{width:calc((min(1400px,100vw - 157.5px) - 76px)/4)}
+        }
+        @media (min-width:768px) and (max-width:1099px){
+          .site-header__search{width:calc((min(1400px,100vw - 157.5px) - 64px)/3)}}
+        @media (min-width:768px) and (max-width:899px){
+          .site-header__search{width:calc((min(1400px,100vw - 157.5px) - 52px)/2)}}
+        aside .list-box-item{margin-left:4.4px;margin-right:2px}
+          /* 整组左移 10px，徽章右缘落到 144.5，与分隔线左缘 154.5 留出 10px */
+          /* 两个 margin 合起来 6.4px —— 就算把配置里的 sidebarWidth 删掉， */
+          /* 侧栏仍会被内容撑成 157.5px，CSS 与配置自洽 */
+        联动常数（阶段十一 / 阶段十二）：
+          1624px = 1400(正文最大宽) + 224(侧栏)  →  1557.5px = 1400 + 157.5
+          100vw - 224px（搜索框宽度）             →  100vw - 157.5px
+     ③ index.html 28 处 ?v=35 → ?v=36，site-config.json 的 favicon 同步 ?v=36
+   016.PNG 追加修正（间距太近）：「26」徽章右缘 154.47 几乎压在分隔线左缘 154.5 上
+     （只差 0.03px），选中底板和分隔线还糊成一团 → 整组左移 10px，
+     margin-left 14.4 → 4.4px、margin-right 0 → 2px，徽章右缘落到 144.5，
+     中间空出 10.03px。版本戳同步升到 ?v=37。分隔线本身仍停在 154.5 = 标题右缘，没动。
+   实测（768 / 900 / 1100 / 1280 / 1440 / 1920 六档，亮色 + 暗色各测一次）：
+     侧栏宽 157.5px；分隔线左缘 154.5
+     标题右缘 154.5 —— 与分隔线左缘相差 0（完全对齐）
+     「26」徽章右缘 144.47 —— 与分隔线左缘留出 10.03px
+     选中底板 12.39~144.47（宽 132.08）
+     图标 22.39~38.39 / 名称 48.39~108.39 / 徽章 118.39~144.47
+     19 行右缘全部 = 144.47，逐行一致
+     卡片网格左缘 173.5（原来 240，整体左移 66.5px），右缘仍与搜索框右缘相等（差 0）
+     搜索框宽 = 卡片单列宽（差 0）：279.25 / 226.16 / 216.63 / 261.63 / 301.63 / 331
+     六档均无横向滚动条（scrollW = innerW）
+   窄屏（390 / 767）：侧栏隐藏，手机端用的是抽屉里另一份列表，不受影响
+     （抽屉 288px、行 254px、徽章 228.92~255，与改动前完全一致）。
+
+15. 阶段十八：顶栏「书签收藏」= 回到顶部按钮
+   需求：点击顶栏的「书签收藏」回到网页最上面。
+   实现（为什么没改 React 组件）：标题是 site-layout.js 渲染出来的
+     <span class="brand__name">书签收藏</span>，编译产物里没法直接改成 <a>；
+     改用 index.html 里注入的一小段原生脚本做 document 级事件委托 ——
+     React 重渲染、切换主题都不会把监听器弄丢（比去改 minified 的 JS 稳得多）。
+   index.html 的 </body> 前新增一段 <script>（约 1.1KB，零外部依赖）：
+     - 点击 .brand__name（或其子元素）→ window.scrollTo({top:0,behavior:"smooth"})
+       平滑回顶；老浏览器降级成 window.scrollTo(0,0)；
+     - 顺带把侧栏内部滚动位置也归零（aside 自己是 overflow-y:auto 的滚动容器）；
+     - 自动补 role="button"、tabindex="0"、title="回到顶部"、aria-label="回到顶部"，
+       并支持键盘 Enter / 空格触发；
+     - 首屏是 loading 占位、标题要等 React 水合完才出现，
+       所以用最多 30 次 × 150ms 的重试去找标题元素。
+   main.css 末尾追加「阶段十八」段：
+     .brand__name{cursor:pointer;position:relative}
+     .brand__name:hover{box-shadow:inset 0 -3px 0 #ffcf3f}
+     .brand__name:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+     用 inset 阴影画那条黄线 —— 不占布局、不改元素尺寸，
+     标题仍然是 66.5~154.5（宽 88px），侧栏分隔线仍停在 154.5。
+   实测：
+     点击：页面滚到 3200px 后点标题 → scrollY 回到 0 ✓
+     键盘：聚焦标题后按 Enter → 0 ✓；按空格 → 0 ✓
+     悬停：box-shadow 变为 rgb(255,207,63) 0px -3px 0 0 inset，移开鼠标恢复 none ✓
+     亮色 / 暗色两套都测过；标题位置与宽度分毫未变（66.5~154.5）
+     窄屏 390：标题 126~214，同样可点，1500px → 0 ✓
+   ★ 右下角那组浮动按钮是阶段九删掉的，这次没有加回来 ——
+     「回到顶部」只挂在顶栏标题上。
+   ★ 版本戳：index.html 28 处 ?v=37 → ?v=38，site-config.json 的 favicon 同步 ?v=38
+
+16. 阶段十九：nav.json 拆成「框架 + 19 个分类小文件」
+   问题：data/nav.json 一个文件 168KB / 4302 行 / 576 个站点，想加一个网站要
+     在几千行里翻 —— 太臃肿。
+   拆法（data 目录现在的样子）：
+     nav.json               框架：20 个分类的 id / name / icon / description，
+                            children 里只留 {id, name, file:"01媒体工具.json"}，不含站点明细
+     00我的收藏.json         { "sites": [] }  置顶的空分类（只有标题没有站点）
+     01媒体工具.json         { "sites": [ … ] }  26 个站点
+     02效率工具.json         … 46 个
+     03存储工具.json         … 25 个
+     04检索工具.json         … 21 个
+     05折腾工具.json         … 35 个
+     06综合工具.json         … 43 个
+     07视觉资源.json         … 22 个
+     08软件资源.json         … 42 个
+     09游戏资源.json         … 50 个
+     10玩机资源.json         … 51 个
+     11镜像资源.json         … 27 个
+     12WEB资源.json          … 16 个
+     13代理资源.json         … 13 个
+     14影视资源.json         … 14 个
+     15学习资源.json         … 43 个
+     16好站收藏.json         … 34 个
+     17博客收藏.json         … 21 个
+     18猎奇收藏.json         … 23 个
+     19有趣收藏.json         … 24 个
+     nav-merged-backup.json  拆分前那份 168KB 合并版的字节级备份（sha1 d438a457be76，可删）
+     site-config.json        站点配置（没动）
+     所有 json 统一 CRLF、UTF-8 无 BOM，和原来的 nav.json 保持一致。
+   加载逻辑（改了 _next/static/chunks/app/site-layout.js）：
+     原来只有一行：n=w(`/data/nav.json?v=${t}`,e.signal)
+     现在改成：先取框架 → 按每个 child 的 file 字段并行抓对应的小文件 →
+     把抓到的 sites 塞回 child → 合并成原来的结构交给页面。
+     老格式仍然兼容：只要 child 里没有 file 字段，就按老逻辑直接用。
+     小文件 URL 用同一个时间戳 ?v=... 破缓存（和 nav.json 同一批）。
+   无损校验：把 19 个小文件按框架拼回去，sha1 = d438a457be76，
+     与拆分前的 nav.json 逐字节一致 —— 576 个站点一个不多一个不少。
+   实测（1280 视口，v=39）：
+     侧栏 19 个栏目，徽章 26/46/25/21/35/43/22/42/50/51/27/16/13/14/43/34/21/23/24，合计 576
+     正文渲染出 576 张卡片；19 个分类区块标题正常；无「配置加载失败」
+     网络面板 21 个 JSON 请求（site-config + nav.json + 19 个分类文件）全部 200
+     控制台无报错、无警告
+   手动加分类时必须注意的两点（2026-11-28 用户自己加「00我的收藏」时踩过）：
+     ① 分类小文件的 JSON 必须合法 —— 写成 { "sites": } 少一对方括号，
+        页面会直接报「/data/00我的收藏.json 不是有效的 JSON」整站打不开；
+        空分类就写 { "sites": [] }。
+     ② 分类的 id 和子项 id 必须全局唯一 —— id 会被写进 DOM 属性
+        <section id={id} data-category-id={id}>，侧栏跳转用的是
+        document.getElementById(id)，滚动高亮也是按 id 过滤；
+        两个分类撞了同一个 id，点侧栏「媒体工具」会滚到「我的收藏」那个区块。
+        新分类用拼音风格取一个没被占用的，比如 wodeshoucang / wodeshoucang-all。
+        （分类 id 与分类名不必对应，媒体工具的 id 就是 meitigongju）
+     加完之后实测：20 个栏目、576 张卡片不变、页面内无任何重复 id、
+       点侧栏「媒体工具」正确滚到 meitigongju 区块 ✓
+     ★ 改小文件即时生效实测：把 01媒体工具.json 里第一个站点的 title 改成
+       「★临时测试标题XYZ」→ 刷新浏览器立刻显示新标题 → 改回原样刷新恢复；
+       全程不用动任何代码、不用重建、不用改版本戳。
+   ★ 踩坑记录：第一次给 site-layout.js 打补丁时多写了一个右括号，
+     页面直接变成「This page couldn't load」（控制台 SyntaxError: Unexpected token ')'）。
+     以后改这个压缩过的文件，务必先 `node --check <文件>` 过一遍语法再刷新浏览器，
+     别拿浏览器当语法检查器。
+   ★ 版本戳：index.html 28 处 ?v=38 → ?v=39，site-config.json 的 favicon 同步 ?v=39
+
+17. 阶段二十：修「配置加载失败 / Failed to fetch」
+   用户自己往 data/ 里加了个置顶分类「00我的收藏」，然后页面报：
+     「配置加载失败」/「Failed to fetch」
+   实际是两个独立的问题叠在一起，分开查的：
+   ① 数据层面（浏览器直接抓到报错信息）：
+     - data/00我的收藏.json 内容写成了 { "sites": } —— 少一对方括号，不是合法 JSON；
+     - nav.json 里新分类的 id 用了 meitigongju / meitigongju-all，
+       和「媒体工具」那个分类撞了同一个 id。
+     修复：00我的收藏.json 改成 { "sites": [] }（21 字节，CRLF，无 BOM）；
+       nav.json 的分类 id 改成 wodeshoucang、子项 id 改成 wodeshoucang-all。
+     ★ id 撞车的危害：id 会写进 DOM 属性 <section id={id} data-category-id={id}>，
+       侧栏跳转用 document.getElementById(id)，滚动高亮也按 id 过滤 ——
+       两个分类同 id，点侧栏「媒体工具」会滚到「我的收藏」那个区块。
+   ② 服务层面（数据修完还是报 Failed to fetch）：
+     站点一次会并发拉 21 个 JSON（site-config + nav.json + 19 个分类小文件），
+     而原来的 site-server.py 用的是单线程 socketserver.TCPServer：
+       - 单线程 → 21 个请求排队串行处理；
+       - 默认 request_queue_size = 5（listen 队列只有 5）→ 突发 21 个连接
+         超出队列的会被直接丢掉 SYN，客户端等 500ms RTO 重传才重发，
+         这正好解释了「最慢的那个请求 517ms」这个怪现象。
+     改动（site-server.py）：
+       - ThreadedServer(socketserver.ThreadingTCPServer) 替代单线程 TCPServer；
+       - daemon_threads = True（关窗口即停，不留僵尸线程）；
+       - request_queue_size = 128（监听队列放大 25 倍）；
+       - 新增 --open 参数：先起服务、用 socket 轮询等端口真正就绪，
+         再 webbrowser.open(url)（原来只会固定 sleep 0.2 秒）；
+       - 端口已被占用时，先用 urllib.request 探一下 /data/nav.json 里有没有
+         categories，是本站就直接开浏览器，不是就报错退出；
+       - ★ 端口独占（最关键的一条，见下面单独一段）。
+     改动（启动站点.bat，CRLF + 纯 ASCII，cmd 代码页放不下中文）：
+       - 删掉原来那行「先 start "" http://127.0.0.1:8000/ 再起服务」——
+         浏览器会比服务先到，页面直接 Failed to fetch；
+       - 改成 site-server.py 8000 --open，由服务端等服务就绪后再开浏览器。
+   ★★ 最关键的一条：端口必须独占（Windows 的 SO_REUSEADDR 是「允许抢绑」的）
+     写测试脚本时发现：第二个 site-server.py 起来后没有报「端口被占用」，
+     而是直接卡在 serve_forever 一直不返回 —— 说明它把 8000 端口抢过去了。
+     实测确认原因（Windows 特有）：
+       SO_REUSEADDR  第一个 bind: OK
+       SO_REUSEADDR  第二个 bind: OK    <-- 抢绑成功！两个服务会互相抢连接
+       SO_EXCLUSIVEADDRUSE 第二个 bind: BLOCKED (WinError 10048)  <-- 正确挡住
+       SO_EXCLUSIVEADDRUSE 端口释放后重绑: OK（关掉马上能重开，无延迟）
+     危害很实在：
+       - 双击一次 启动站点.bat 就多起一个服务，两个进程抢同一个端口，
+         新连接被后起的那个抢走，先起的那个从此收不到任何请求；
+       - 用户以为「服务已经停了」其实还有一个僵尸服务在后台占着端口，
+         下次再双击又是第三个 —— 端口上叠加多个服务时，
+         页面就会出现时好时坏的 Failed to fetch；
+       - 上面那段「端口已被占用 → 是本站就直接开浏览器」的逻辑
+         在 Windows 上永远走不到（因为第二个实例根本不会失败）。
+     修法（site-server.py 里重写 server_bind）：
+       class ThreadedServer(socketserver.ThreadingTCPServer):
+           allow_reuse_address = False
+           def server_bind(self):
+               if os.name == "nt" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                   self.socket.setsockopt(socket.SOL_SOCKET,
+                                         socket.SO_EXCLUSIVEADDRUSE, 1)
+               else:
+                   self.socket.setsockopt(socket.SOL_SOCKET,
+                                         socket.SO_REUSEADDR, 1)
+               socketserver.ThreadingTCPServer.server_bind(self)
+     ★ Windows 用 SO_EXCLUSIVEADDRUSE（端口被占就 bind 失败，报 10048）；
+       Unix 继续用 SO_REUSEADDR（保证 TIME_WAIT 之后能快速重绑）。
+     ★ 装完这一条，双击 启动站点.bat 两次的行为变成：
+       第一次 → 起服务 + 开浏览器；
+       第二次 → 打印「端口 8000 已被占用」→「占用者就是本站的服务，
+                 直接打开浏览器」→ 不会多起第二个服务。
+   ★★ 启动脚本的三条分支（退出码驱动，文案不说假话）
+     site-server.py 用退出码告诉 bat 到底发生了什么：
+       0 = 本次启动的服务已正常停止
+       2 = 端口被本站占着（服务还在别的窗口跑着，浏览器已打开）
+       3 = 端口被别的程序占着
+     启动站点.bat 据此分支：
+       if errorlevel 3 goto port_taken
+       if errorlevel 2 goto already_running
+       （errorlevel 是「>=」，所以必须先判 3 再判 2）
+     对应文案：
+       0 → "Server stopped."
+       2 → "This site is already running in another window. Browser opened."
+       3 → "Port 8000 is used by another program. Close that program first,
+            or run site-server.py with a different port, for example 8100."
+     ★ 改之前不管哪种情况，bat 最后都统一打印 "Server stopped." ——
+       端口已被占用时其实服务还活得好好的，这句话是假的，容易把人绕进去。
+     实测（真实跑 启动站点.bat）：
+       服务在跑时双击 → 走 2 号分支，打印 already running，进程数仍是 1，
+                      页面照常 200；
+       拿一个占位程序占住 8000 → 走 3 号分支，打印 port taken，
+                      不误判成本站；
+       端口释放后重开 → 立刻重绑成功（无延迟）。
+   实测（8000 端口，浏览器内）：
+     首次打开：控制台 0 条报错、0 条警告；
+     网络面板 21 个 JSON 请求（site-config + nav.json + 19 个分类文件）全部 200，
+     failed / 4xx / 5xx 查询结果为空；
+     连续刷新 3 轮，每一轮都是 0 报错、0 失败请求；
+     DOM：20 个分类区块、0 个重复 id、576 张卡片，
+       「我的收藏」区块高 47px（只有标题没有卡片，符合预期）；
+     侧栏宽度 157.5、标题右缘 154.5 = 分隔线左缘 154.5、搜索框右缘 1256 = 网格右缘 1256、
+       搜索框宽 261.63 = 卡片单列宽 —— 与阶段十六/十七/十八的成果全部一致，没被这次改动破坏；
+     明暗两套都正常；「回到顶部」按钮实测 2500px → 0 仍有效。
+   压测（Python，22 路并发 × 5 轮拉全部 JSON，最终版独占端口服务）：
+     round1 36ms（最慢 28ms）/ round2 24ms / round3 21ms / round4 22ms / round5 27ms，
+     最慢单请求 28ms，失败 0 次，全部 JSON 都能正常解析。
+     （改之前单线程那版最慢 517ms，且有丢包重传。）
+   服务端三条分支自动测试（webbrowser.open 换成记录器，不会真弹浏览器）：
+     A 端口已被本站占用 → 0.003s 返回、识别出「占用者就是本站」并开浏览器、
+       原服务毫发无损（不再抢绑、不再挂掉）；
+     B 全新启动 → 在调用 webbrowser.open 的那一刻当场探测端口，
+       实测端口已经能连上（不再有「浏览器比服务先到」的窗口）；
+     C 第二个实例抢同一个端口 → 被独占端口挡住（WinError 10048），
+       打印「端口已被占用」而不是悄悄接管。
+     全部断言通过；跑完之后系统里只剩 1 个 site-server.py 进程。
+   ★ 版本戳没动：这次改的是服务端和 bat，不是前端资源，index.html 仍是 ?v=39。
+
+18. 阶段二十一：正文项目改成一行 5 个
+   需求（018.PNG）：正文项目改为一行 5 个。
+   ★ 这次是「换皮肤不动布局」的例外 —— 列数确实变了，所以搜索框宽度公式
+     （阶段十二定的「搜索框宽 = 卡片单列宽」）必须跟着重算，否则那条等式就断了。
+   改动文件：_next/static/css/main.css（末尾追加「阶段二十一」一段，只追加不覆盖）
+   改的是两处网格：
+     .category-anchor .grid.gap-3            ← 正文栏目卡片
+     .recent-visits-entrance .grid.gap-3    ← 「最近访问」
+   原来的列数阶梯是 4 / 3 / 2 / 1（阶段八定下），新的阶梯：
+     ≥1200px   → 5 列
+     1000~1199 → 4 列
+     768~999   → 3 列
+     560~767   → 2 列（侧栏收进抽屉的手机布局）
+     ≤559px    → 1 列
+   为什么把 5 列的门槛放在 1200 而不是 1100：
+     5 列时单列宽 = (X - 88) ÷ 5，X = min(1400px, 100vw - 157.5px)。
+     视口 1200 时单列 190.9px（标题基本不截断），视口 1100 时只有 170.9px，
+     标题开始大面积出省略号 —— 所以 1100~1199 这一档退回 4 列（单列 191.6px）。
+   搜索框宽度同步改（阶段十二的公式：单列宽 = (X - 40 - (列数-1)×12) ÷ 列数）：
+     ≥1200px   → width:calc((min(1400px,100vw - 157.5px) - 88px)/5)
+     1000~1199 → width:calc((min(1400px,100vw - 157.5px) - 76px)/4)
+     768~999   → width:calc((min(1400px,100vw - 157.5px) - 64px)/3)
+     <768px    → 不变（顶栏折成两行，搜索框整行满宽，阶段十二就定成这样）
+     88 = 40 + 4×12；76 = 40 + 3×12；64 = 40 + 2×12；157.5 = 侧栏宽（阶段十七）
+   ★ 本段只追加覆盖，没改前面任何一条：选择器和优先级都跟阶段八一致，
+     靠「写在文件更后面」取胜（CSS 同优先级 + 都带 !important 时后者胜）。
+   实测（用同源 iframe 逐档量，页面在 8000 端口）：
+     视口   列数   单列宽    搜索框宽   差     网格右缘 = 搜索框右缘   横向滚动条
+     1920    5    262.39    262.39    0        1714.75 = 1714.75        无
+     1440    5    238.89    238.89    0        1416    = 1416          无
+     1280    5    206.89    206.89    0        1256    = 1256          无
+     1200    5    190.89    190.89    0        1176    = 1176          无
+     1100    4    216.63    216.63    0        1076    = 1076          无
+     1000    4    191.63    191.63    0        976     = 976           无
+      900    3    226.16    226.16    0        876     = 876           无
+      768    3    182.16    182.16    0        744     = 744           无
+      560    2    258.00    528.00   —        544     = 544           无（<768 搜索框满行）
+      390    1    358.00    358.00    0        374     = 374           无
+   「最近访问」单独验过（它在页面最顶部，要有过访问记录才渲染）：
+     往 localStorage 的 go-nav-recent-visits 写 12 条测试记录 → 刷新 →
+     最近访问网格 5 列、单列 206.89、网格宽 1082.5、右缘 1256，
+     与正文网格完全一致（宽度差 0），与搜索框宽度差 0；12 张卡片排成 5 + 5 + 2。
+     （验完已把那条 localStorage 记录删掉，浏览器状态已恢复。）
+   576 张正文卡片逐张查溢出：scrollHeight - clientHeight 全部 = 0，
+     卡片仍是 206.89 × 128，描述统一 2 行。
+   标题截断情况（1280 视口）：576 个标题里 21 个（3.6%）出省略号
+     —— 标题栏可用宽 125px，最长的「在线 Markdown 编辑 ①」需要 154px。
+     视口越宽截断越少（1920 下单列 262px，基本不截）。
+   ★ 版本戳：index.html 28 处 ?v=39 → ?v=40，site-config.json 的 favicon 同步 ?v=40
+
+19. 阶段二十二：「最近访问」最多只显示 10 个
+   需求：最近访问只显示 2 行 10 个，多出来的不再显示。
+   改动文件：data/site-config.json（只加了一个字段，没动任何代码）
+     "recentVisitsMax": 10,
+   放在**顶层**（和 title / name / logo / layout 同级），不是 layout 里面。
+   ★ 这本来就是站点自带的配置项，默认值 20 —— 代码里写死了默认值：
+       vendor-site-config.js：T=(0,n.eU)(e=>e(u).recentVisitsMax??20)
+       app/site-layout.js： z=void 0===h?20:h,  t=I.slice(0,z)
+     也就是「访问记录数组先 slice(0, recentVisitsMax) 再渲染」。
+     所以只要在 site-config.json 里写这个数就行，不用改编译产物。
+   ★ site-config.json 是带时间戳请求的（/data/site-config.json?v=<时间戳>），
+     改完刷新就生效，不用动版本戳、不用重建。
+   实测（往 localStorage 的 go-nav-recent-visits 写 12 条记录后刷新）：
+     localStorage 里有 12 条 → 页面只渲染 10 张卡片，
+     行分布 5 + 5，正好 2 行，第 3 行不再出现。
+     各档宽度下渲染数量都恒为 10（行数随列数变化）：
+       视口 1920 / 1280（5 列）→ 10 张，排成 2 行（5 + 5）
+       视口 1100（4 列）        → 10 张，排成 3 行（4 + 4 + 2）
+       视口  900 / 768（3 列）  → 10 张，排成 4 行（3 + 3 + 3 + 1）
+     ★ 也就是说「10 个」是硬上限，「2 行」是 5 列排版下的样子；
+       窄屏列数变少时仍然是 10 个，只是行数跟着变多。
+       想在窄屏也严格只留 2 行，就得改代码按行裁剪，本次没做。
+   ★ 验证用的 12 条记录已从 localStorage 删除，浏览器状态已恢复。
+   ★ 顺带记一下「最近访问」这个模块的机制，方便以后查：
+       - 记录存在浏览器 localStorage，键名 go-nav-recent-visits（数组，最多 50 条），
+         写入时同时派发 go-nav-recent-visits-update 事件；
+       - 只有访问过站点才会渲染这个模块（没记录时整块不出现）；
+       - 模块渲染在页面**最顶部**，在「我的收藏」等分类区块之前；
+       - 右上角有「清空」按钮（onClear），清的是 localStorage 那条记录。
+
+20. 阶段二十三：分类默认只显示 2 行 + 「显示全部」按钮
+   需求：媒体工具等分类默认只显示 2 行 10 个，下面多一个「显示全部」按钮，
+     可以打开和关闭；打开时显示全部，关闭时只显示 2 行 10 个，默认是关闭的。
+   为什么不用改编译产物：分类卡片是 React 渲染的，
+     但「折叠」只是「让某些卡片不显示 + 加一个按钮」，
+     用 index.html 里注入的一段原生脚本做 document 级事件委托更稳
+     （和阶段十八的「回到顶部」同一个路子，React 重渲染也不会失效）。
+   改动文件一：index.html（</body> 前新增一段 <script>，约 4.5KB，零外部依赖）
+     - 折叠行数 ROWS = 2，上限 MAX = 10；
+     - 折叠上限 = min(2 × 当前列数, 10)：
+       列数从 getComputedStyle(grid).gridTemplateColumns 数出来，
+       所以窗口一变宽变窄，折叠行数自动跟着对；
+     - 给每个分类网格加 data-fav-folded="true"/"false"，
+       脚本只管这个属性和按钮，真正的「隐藏」交给 CSS；
+     - 按钮插在网格的父容器里（就是那个 padding:8px 的 div），
+       所以按钮左边缘和卡片左边缘严格对齐（实测都是 173.5）；
+     - 点按钮切开关，展开的分类 id 记在 localStorage 的 fav-cat-open 里，
+       刷新后仍然保持展开；
+     - MutationObserver 盯着 DOM：React 把按钮冲掉了会自动补回去；
+     - window resize 后 150ms 重新算一次（列数变了折叠行数要跟着变）；
+     - 首屏是 loading 占位，脚本最多重试 40 次 × 150ms 等 React 渲染出来。
+   改动文件二：_next/static/css/main.css（末尾追加「阶段二十三」段，只追加不覆盖）
+     .fav-showall{ …像素风按钮：直角 + 3px 硬描边 + 3px 硬投影，
+       变量跟卡片共用 --pixel-edge / --pixel-shadow / --pixel-panel… }
+     .fav-showall:hover{box-shadow:5px 5px 0 var(--pixel-shadow)}
+     .fav-showall:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pixel-shadow)}
+     .fav-showall:focus-visible{outline:3px solid var(--header-yellow);outline-offset:2px}
+     隐藏规则按列数各写一条（跟阶段二十一的列数阶梯一一对应）：
+       .category-anchor .grid.gap-3[data-fav-folded="true"]>*:nth-child(n+11){display:none}
+       @media (max-width:1199px){ …>*:nth-child(n+9){display:none} }
+       @media (max-width:999px){  …>*:nth-child(n+7){display:none} }
+       @media (max-width:767px){  …>*:nth-child(n+5){display:none} }
+       @media (max-width:559px){  …>*:nth-child(n+3){display:none} }
+     ★ 为什么用 CSS 的 :nth-child 隐藏、而不是脚本直接写 card.style.display：
+       写在样式表里，React 重渲染时不会把 inline style 冲掉。
+     ★ 为什么不用 max-height + overflow:hidden 裁：
+       卡片有 4px 的硬投影，裁会把最后一行卡片的投影切掉一块（像素风就毁了）。
+   实测（8000 端口，浏览器内实测）：
+     默认态：19 个分类网格全部 data-fav-folded="true"，
+       每个都只显示 2 行，网格高度 268px（= 2×128 + 12 间距），
+       可见卡片合计 190 个（19 × 10），按钮 19 个，文案全是「显示全部」；
+     点「显示全部」：该分类从 10 张变 26 张（媒体工具），
+       网格高度 268 → 828px，按钮文案变「收起」，aria-expanded 变 true，
+       localStorage 记下 ["meitigongju-all"]，其余 18 个分类不受影响；
+     再点「收起」：恢复 10 张 / 268px / 文案「显示全部」，localStorage 变 [];
+     刷新页面：展开状态保持（媒体工具仍是 26 张 + 「收起」），
+       其余 18 个仍是折叠的 10 张；
+     切主题（触发 React 重渲染）：19 个按钮全部还在，
+       展开状态和文案都没丢；
+     各档宽度（折叠态，可见卡片数 = 2 行 × 列数）：
+       视口 1920 / 1280（5 列）→ 10 张，排成 5 + 5
+       视口 1100（4 列）        →  8 张，排成 4 + 4
+       视口  900 / 768（3 列）  →  6 张，排成 3 + 3
+       视口  560（2 列）        →  4 张，排成 2 + 2
+       视口  390（1 列）        →  2 张，排成 1 + 1
+       每一档网格高度都是 268px（正好 2 行），且都无横向滚动条；
+     控制台 0 报错 0 警告；failed / 4xx / 5xx 查询为空。
+   ★ 「最近访问」那个模块不受本条影响：它本来就是最多 10 个（阶段二十二），
+     没有加「显示全部」按钮（那 10 个是最近访问记录的上限，不是折叠出来的）。
+   ★ 想改成默认展开：把 site-config.json 里的 "recentVisitsMax" 之类不动，
+     在 index.html 那段脚本里把 ROWS 调大即可（比如 ROWS = 99 = 不折叠）。
+   —— 按钮宽度调整（2026-11-28 追加）——
+     原来按钮是 width:100%（横贯整个网格，太宽），现在改成「和卡片一样宽 + 居中」：
+     ① main.css：.fav-showall 的 width:100%;margin-top:12px
+          改成 width:fit-content;max-width:100%;margin:12px auto 0
+          （margin 左右 auto = 在网格里水平居中；fit-content 是 CSS 兜底宽度，
+            JS 随后会用精确的卡片宽度覆盖它）；
+     ② index.html 的脚本里加了一个 colWidthOf(grid)：
+          取 getComputedStyle(grid).gridTemplateColumns 的第一条轨道的 px 值，
+          也就是卡片单列的实际渲染宽度，然后 btn.style.width = 那个值 + "px"。
+          列数变了（窗口变宽变窄）时按钮宽度跟着变 —— resize 时会重算。
+     实测（各档宽度，按钮宽 vs 卡片宽）：
+       视口 1920（5 列）→ 262.391 vs 262.391，差 0
+       视口 1440（5 列）→ 238.891 vs 238.891，差 0
+       视口 1280（5 列）→ 206.891 vs 206.891，差 0
+       视口 1100（4 列）→ 216.625 vs 216.625，差 0
+       视口  900（3 列）→ 226.141 vs 226.156，差 0.016（浮点舍入，肉眼不可见）
+       视口  768（3 列）→ 182.141 vs 182.156，差 0.016（同上）
+       视口  560（2 列）→ 258 vs 258，差 0
+       视口  390（1 列）→ 358 vs 358，差 0
+       居中偏差（按钮中心 − 网格中心）：≤ 0.008px
+       按钮高度一律 35.5px；文字无溢出；各档均无横向滚动条；
+       19 个按钮宽度完全一致。
+   ★ 版本戳：index.html 28 处 ?v=40 → ?v=41，site-config.json 的 favicon 同步 ?v=41
+     （按钮宽度调整后升到 ?v=42）
+
+十、拿不到的部分
+1. 原始工程源码——本站没有公开仓库，构建产物也没有附带 sourcemap（*.js.map 全部 404），
+   所以只有压缩后的编译产物，无法还原成可维护的 React/TSX 源文件。
+2. 后台写入接口——/api/config/（PUT，在线编辑器保存）、/api/submissions/（提交站点）、
+   /api/site-access/unlock/（访问密码解锁）属于服务端动态函数，静态产物里没有，
+   所以“在线编辑 / 投稿 / 密码解锁”功能不可用。

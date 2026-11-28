@@ -1,0 +1,29 @@
+#!/bin/sh
+# 提交信息加机器标记（commit-msg）
+#
+# 每条提交末尾自动追加：
+#
+#     Machine: 工作电脑
+#
+# 这样 git log 里一眼能看出这条是哪台电脑提交的，
+# 不用再靠"我是不是在另一台电脑上推的"来猜。
+#
+# 这份钩子每台电脑各装各的（在 .git/hooks 下），不进版本库。
+# 安装：运行 tools\setup-machine.ps1
+
+set -u
+
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+machine=$(cat "$repo_root/.machine" 2>/dev/null | tr -d '\r\n')
+[ -n "$machine" ] || exit 0
+
+msg="$1"
+[ -f "$msg" ] || exit 0
+
+# 已经带过标记就别重复追加（rebase / amend 时会重复触发）
+if grep -q '^Machine: ' "$msg" 2>/dev/null; then
+    exit 0
+fi
+
+printf '\nMachine: %s\n' "$machine" >> "$msg"
+exit 0

@@ -1,0 +1,186 @@
+{
+  "sites": [
+    {
+      "id": "site-0-0",
+      "title": "消除图片背景",
+      "description": "快速移除或替换图片背景",
+      "url": "https://zh.bgsub.com/webapp/",
+      "icon": "/icon/zh.bgsub.com.png"
+    },
+    {
+      "id": "site-0-1",
+      "title": "提取网页图片",
+      "description": "列出与保存网页中存在的图片或图标",
+      "url": "http://www.pullywood.com/ImageAssistant/",
+      "icon": "/icon/www.pullywood.com.png"
+    },
+    {
+      "id": "site-0-3",
+      "title": "视频转图片",
+      "description": "从视频文件当中提取图片，支持多种格式",
+      "url": "https://videotojpg.com/zh",
+      "icon": "/icon/videotojpg.com.png"
+    },
+    {
+      "id": "site-0-4",
+      "title": "九宫格切图",
+      "description": "将图片分割成九张图",
+      "url": "https://lab.magiconch.com/v/sns-image",
+      "icon": "/icon/lab.magiconch.com.png"
+    },
+    {
+      "id": "site-0-5",
+      "title": "B站视频下载",
+      "description": "多个可下载B站视频的工具",
+      "url": "https://i.pixcat.cn/shi-pin-xia-zai-gong-ju#bilibili-bi-li-bi-li",
+      "icon": "/icon/i.pixcat.cn.png"
+    },
+    {
+      "id": "site-0-6",
+      "title": "B站音频解析",
+      "description": "获取指定视频的音频部分，并尝试以高音质下载",
+      "url": "https://www.pixcat.cn/lab/biliaudio.php",
+      "icon": "/icon/www.pixcat.cn.png"
+    },
+    {
+      "id": "site-0-7",
+      "title": "Go Music DL",
+      "description": "多平台音乐聚合搜索，支持网易云、QQ、酷狗、酷我、B站、汽水、咪咕等",
+      "url": "https://music.zkkp.nyc.mn/",
+      "icon": "/icon/music.zkkp.nyc.mn.jpg"
+    },
+    {
+      "id": "site-0-8",
+      "title": "音乐资源白嫖",
+      "description": "不同的音乐白嫖渠道",
+      "url": "https://iui.su/2217/",
+      "icon": "/icon/iui.su.png"
+    },
+    {
+      "id": "site-0-9",
+      "title": "在线带壳截图",
+      "description": "样机图、带壳截图、不同设备的预览图等",
+      "url": "https://fmhy.net/storage#app-site-mockups",
+      "icon": "/icon/fmhy.net.png"
+    },
+    {
+      "id": "site-0-10",
+      "title": "在线画像素画",
+      "description": "制作像素画的工具集",
+      "url": "https://i.pixcat.cn/xiang-su-hua",
+      "icon": "/icon/i.pixcat.cn.png"
+    },
+    {
+      "id": "site-0-11",
+      "title": "YouTube 视频下载 ①",
+      "description": "在线获取 YouTube 视频",
+      "url": "https://weibo.iiilab.com/",
+      "icon": "/icon/weibo.iiilab.com.png"
+    },
+    {
+      "id": "site-0-12",
+      "title": "YouTube 视频下载 ②",
+      "description": "支持YouTube、Twitter、Tumblr等平台",
+      "url": "https://i.pixcat.cn/shi-pin-xia-zai-gong-ju",
+      "icon": "/icon/i.pixcat.cn.png"
+    },
+    {
+      "id": "site-0-13",
+      "title": "音视频在线剪切",
+      "description": "音视频在线剪切、格式转换、PDF转Word等",
+      "url": "https://123apps.com/cn/",
+      "icon": "/icon/123apps.com.png"
+    },
+    {
+      "id": "site-0-14",
+      "title": "字幕工具箱",
+      "description": "在线字幕工具集合",
+      "url": "https://zm.i8k.tv/",
+      "icon": "/icon/zm.i8k.tv.png"
+    },
+    {
+      "id": "site-0-15",
+      "title": "文字转AI语音 ①",
+      "description": "角色语音生成，原神、星穹、鸣潮、LOL等",
+      "url": "https://acgn.ttson.cn/",
+      "icon": "/icon/acgn.ttson.cn.png"
+    },
+    {
+      "id": "site-0-16",
+      "title": "文字转AI语音 ②",
+      "description": "基于微软Azure语音合成的第三方工具",
+      "url": "https://www.text-to-speech.cn/",
+      "icon": "/icon/www.text-to-speech.cn.png"
+    },
+    {
+      "id": "site-0-17",
+      "title": "文字转AI语音 ③",
+      "description": "TikTok Voice Generator",
+      "url": "https://tiktokvoice.net/",
+      "icon": "/icon/tiktokvoice.net.png"
+    },
+    {
+      "id": "site-0-18",
+      "title": "在线格式转换 ①",
+      "description": "免费的在线格式转换工具",
+      "url": "https://www.alltoall.net/",
+      "icon": "/icon/www.alltoall.net.jpg"
+    },
+    {
+      "id": "site-0-19",
+      "title": "在线格式转换 ②",
+      "description": "免费的在线格式转换工具",
+      "url": "https://www.aconvert.com/cn/",
+      "icon": "/icon/www.aconvert.com.png"
+    },
+    {
+      "id": "site-0-20",
+      "title": "在线格式转换 ③",
+      "description": "免费格式转换工具汇总，包含无需下载安装的在线工具与本地客户端",
+      "url": "https://i.pixcat.cn/ge-shi-zhuan-huan-gong-ju#wang-ye-gong-ju",
+      "icon": "/icon/i.pixcat.cn.png"
+    },
+    {
+      "id": "site-0-21",
+      "title": "Local Audio Convert",
+      "description": "在浏览器中本地转换音视频文件，支持一次拖入100个文件",
+      "url": "https://localaudioconvert.com/audio-converter",
+      "icon": "/icon/localaudioconvert.com.svg"
+    },
+    {
+      "id": "site-0-22",
+      "title": "inpaint-web",
+      "description": "无需上传在浏览器端进行图像修复、抠图、超分辨率等",
+      "url": "https://inpaintweb.lxfater.com/",
+      "icon": "/icon/inpaintweb.lxfater.com.svg"
+    },
+    {
+      "id": "site-0-23",
+      "title": "图片无损放大 ①",
+      "description": "在安卓设备上运行Real-CUGAN、Waifu2x等",
+      "url": "https://github.com/tumuyan/RealSR-NCNN-Android/releases",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-0-24",
+      "title": "图片无损放大 ②",
+      "description": "使用机器学习放大图片视频或进行视频补帧",
+      "url": "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/blob/master/README_CN.md",
+      "icon": "/icon/github.com.svg"
+    },
+    {
+      "id": "site-0-25",
+      "title": "SD整合包",
+      "description": "Stable Diffusion秋叶整合包",
+      "url": "https://space.bilibili.com/12566101/channel/seriesdetail?sid=3930565",
+      "icon": "/icon/space.bilibili.com.png"
+    },
+    {
+      "id": "site-0-26",
+      "title": "创作者免费素材清单",
+      "description": "免费可商用公共素材一览，音乐音效、视频素材、图片字体等",
+      "url": "https://skyzhao1223.github.io/free-for-creators/",
+      "icon": "/icon/skyzhao1223.github.io.png"
+    }
+  ]
+}

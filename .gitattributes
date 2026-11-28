@@ -1,0 +1,34 @@
+# 本仓库所有文件一律「原样存取」，不做任何换行符转换。
+#
+# 为什么不能像其它仓库那样写 * text=auto eol=lf：
+#   data/*.json 和 启动站点.bat 是刻意保持 CRLF 的，
+#   一旦被规范化成 LF，本地文件、仓库内容、CF 线上产物就会变成三份不同的字节。
+#   仓库里用 git config core.autocrlf=false 控制，三份完全一致。
+#
+# `* -text` = 明确禁止所有 EOL 转换（-text 的含义就是"不做任何 text 处理"）。
+# 放在最前面当默认，后面的 binary 声明作为例外。
+
+* -text
+
+# 图片：二进制
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.bmp binary
+
+# 字体：二进制
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+
+# SVG 是文本，但本仓库要求字节原样保留，所以显式写 -text 覆盖上面的默认值
+*.svg -text
+
+# 钩子是 shell 脚本，必须保持 LF，否则 Git for Windows 的 /bin/sh 报 "bad interpreter"
+tools/hooks/pre-push text eol=lf
+tools/hooks/commit-msg text eol=lf

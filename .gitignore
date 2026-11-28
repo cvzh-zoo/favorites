@@ -1,0 +1,18 @@
+# Python 缓存（site-server.py 一跑就生成，会被误传到线上）
+__pycache__/
+*.pyc
+
+# 双机协作：记录「这台电脑是哪台」，每台电脑各有一份，不进版本库
+.machine
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+
+# 注意：site-server.py / 启动站点.bat / 说明.txt 故意保留在仓库里，
+# 这样另一台电脑 clone 下来就能直接双击「启动站点.bat」本地跑。
+# 仓库用 core.autocrlf=false 存原样字节（见 .gitattributes 说明）。
