@@ -14,7 +14,8 @@
           顶栏标题对齐侧边栏中线 + 正文卡片改 4 列（见第七、八节）、
           正文项目改成一行 5 个 + 窄屏按 5/4/3/2/1 列逐档退（见第九节第 18 条）、
           「最近访问」最多只显示 10 个（见第九节第 19 条）、
-          分类默认只显示 2 行 + 「显示全部 / 收起」按钮（见第九节第 20 条）
+          分类默认只显示 2 行 + 「显示全部 / 收起」按钮（见第九节第 20 条）、
+          本目录纳入 Git 版本管理并推送到 GitHub + Cloudflare Pages 部署说明（见第十一节）
 
 一、本目录包含什么
 - index.html                            首页文档（Next.js SSR 外壳）
@@ -35,6 +36,17 @@
                                         加 --open 参数：端口就绪后才自动开浏览器）
 - 启动站点.bat                          一键起本地服务（等服务就绪后再自动打开浏览器；
                                         端口被别人占着会如实说明，不会偷偷接管）
+- README.md                             仓库说明（远端原有，内容就是仓库标题）
+- .gitignore                            Git 忽略规则（排除 __pycache__、.machine 等）
+- .gitattributes                        换行符与二进制声明（保证仓库＝本地＝线上字节一致）
+- 双机同步.cmd                          双机协作一键同步（拉取 → 校验 → 推送）
+- tools/machine.ps1                     双机协作公共函数
+- tools/setup-machine.ps1               本机身份初始化（每台电脑各装各的）
+- tools/sync.ps1                        拉取→校验→推送的主脚本
+- tools/hooks/pre-push                  推送前拦截钩子（远端有别人的新提交就拦住）
+- tools/hooks/commit-msg                提交信息自动追加「Machine: xxx」标记
+- .machine                              本机身份标记（每台电脑一份，已在 .gitignore 里）
+- .git/                                 Git 仓库数据目录
 - 说明.txt                              本文件
 
 二、怎么用
@@ -1266,8 +1278,111 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
      （按钮宽度调整后升到 ?v=42）
 
 十、拿不到的部分
-1. 原始工程源码——本站没有公开仓库，构建产物也没有附带 sourcemap（*.js.map 全部 404），
-   所以只有压缩后的编译产物，无法还原成可维护的 React/TSX 源文件。
+1. 原始工程源码——仓库（见第十一节）里放的同样是编译产物，没有附带 sourcemap
+   （*.js.map 全部 404），所以只有压缩后的代码，无法还原成可维护的 React/TSX 源文件。
 2. 后台写入接口——/api/config/（PUT，在线编辑器保存）、/api/submissions/（提交站点）、
    /api/site-access/unlock/（访问密码解锁）属于服务端动态函数，静态产物里没有，
    所以“在线编辑 / 投稿 / 密码解锁”功能不可用。
+
+十一、Git 仓库与部署（2026-11-28 追加）
+1. 仓库信息
+   远端：git@github.com:cvzh-zoo/favorites.git
+        （公开仓库 https://github.com/cvzh-zoo/favorites）
+   分支：main
+   本机身份：.machine 文件里的内容（这台是「工作电脑」，另一台是「家庭电脑」）
+   ★ .machine 已写进 .gitignore，每台电脑各有一份、内容不同，不进版本库。
+
+2. 换行符：仓库里为什么必须 core.autocrlf = false
+   这台电脑的 git 系统级配置是 core.autocrlf = true（Windows 默认），
+   它会把 CRLF 规范化成 LF 存进仓库。而本目录的数据文件（data/*.json）
+   和 启动站点.bat 是刻意保持 CRLF 的 —— 一旦被规范化，
+   「本地文件 / 仓库内容 / CF 线上产物」就变成三份互不相同的字节。
+   所以本仓库建好后的第一件事是：
+       git config core.autocrlf false
+   再配合 .gitattributes 里的 `* -text`（明确禁止一切 EOL 转换），
+   保证三方字节完全一致。
+   ★ 不要照抄别的仓库的 .gitattributes（那种 `* text=auto eol=lf`），
+     那会把本目录的 CRLF 全部规范化掉。
+   ★ 也不要写 `*.svg text`：那条规则会让 git 在 checkout 时把 SVG 转成 CRLF，
+     同样破坏字节一致（本目录有 2 个 SVG 本身就是 CRLF）。
+   怎么确认没被转换过：
+       git status 里不该出现 "LF will be replaced by CRLF" 这类警告；
+       要逐个核对的话，用 git ls-files -s 拿暂存区的 blob 哈希，
+       跟 git hash-object --no-filters 的结果比，一致才是原样。
+
+3. 双机协作：两台电脑都能改都能推，但不会互相覆盖
+   用法：改完直接双击仓库根目录的「双机同步.cmd」（或在目录里敲 git sync），
+   它会「拉取 → 本地校验 → 推送」一步到位，冲突了会停下来问你，不会替你覆盖。
+   背后三个零件（都不进版本库，每台电脑各装各的）：
+     - .git/hooks/pre-push    远端有这台电脑还没有的提交时，直接拦下推送，
+                              打印远端新增了哪几个提交、改没动 data/ 目录，
+                              并提示「双击双机同步.cmd」的正确做法；
+     - .git/hooks/commit-msg  提交信息末尾自动追加「Machine: 工作电脑」，
+                              git log 里一眼看出是哪台电脑提交的；
+     - .machine              本机身份标记（不进版本库）。
+   首次在某台电脑上安装：双击「双机同步.cmd」（它会自动先跑 setup-machine.ps1），
+   或手动执行：
+       powershell -NoProfile -ExecutionPolicy Bypass -File tools\setup-machine.ps1
+   装好之后可以用：
+       git sync                拉取 + 校验 + 推送
+       git sync -StatusOnly    只看远端有没有别人的新提交，什么都不动
+   ★ 日常习惯：改完立刻 git sync，别攒着。
+     改 data/ 下的 json 尤其要 —— 两台电脑同时改同一个分类文件必然冲突。
+   ★ hooks 里的检查路径是 data/ 目录（不是 data/projects.json），
+     这两个脚本是从别的仓库抄过来改的，别改回去。
+
+4. 另一台电脑第一次接手
+       cd favorites
+       git init -b main
+       git remote add origin git@github.com:cvzh-zoo/favorites.git
+       git fetch origin main
+       git reset --soft origin/main
+       git checkout HEAD -- README.md      ← 防止 README 被当成删除
+       git add -A
+       git commit -m "接入已有仓库"
+       git push -u origin main
+       powershell -NoProfile -ExecutionPolicy Bypass -File tools\setup-machine.ps1
+   之后这台电脑的 .machine 就是「家庭电脑」，两边互不影响。
+
+5. 部署到 Cloudflare Pages（推荐）
+   为什么推荐 CF 而不是 GitHub Pages：
+   index.html 里有 28 处指向 /_next/、/data/、/images/ 的绝对路径。
+   CF Pages 把站点挂在域名根路径，这些路径正好对应仓库里的文件，一个都不用改；
+   而 GitHub Pages 的项目站是 https://cvzh-zoo.github.io/favorites/，
+   绝对路径会跑到 https://cvzh-zoo.github.io/data/nav.json → 全部 404。
+   控制台步骤（Workers & Pages → Create → Pages → Connect to Git）：
+       仓库            cvzh-zoo / favorites
+       生产分支        main
+       Framework       None          ← 重要，没有 package.json，千万别选 Next.js
+       Build command   留空          ← 没有构建步骤，直接部署静态文件
+       Build output    /             ← 就是仓库根，站点文件本来就躺在根目录
+       Root directory  留空
+       环境变量        无
+   部署完成会得到 https://favorites.pages.dev，可以再绑自己的域名。
+   之后每次 push 到 main，CF 自动重新构建上线（30~60 秒）。
+   可选：在仓库根加一个 _headers 控制缓存
+       /_next/static/*
+         Cache-Control: public, max-age=31536000, immutable
+       /data/*
+         Cache-Control: public, max-age=60
+       /index.html
+         Cache-Control: no-cache
+   ★ CF 的缓存 key 默认包含 query string，所以 ?v=42 和 ?v=43 是两条不同的缓存，
+     站内那套「改完 JSON 就把版本号 +1」的机制在 CF 上照常有效。
+
+6. 不用 Git、想直接传也行
+       npx wrangler pages deploy . --project-name=favorites
+   缺点是每次上线都要手动跑，没有自动重建 —— 两台电脑协作时不建议。
+
+7. 常见坑速查
+   提交被拒 non-fast-forward   远端已有别的提交，先 git fetch + git pull --rebase，
+                                或者直接用「双机同步.cmd」
+   push 被自己的钩子拦住      正常！说明远端有这台电脑还没有的提交，
+                                双击「双机同步.cmd」按提示处理
+   提交信息末尾多了「Machine:」 正常，commit-msg 钩子加的，用来分清哪台电脑推的
+   CF 部署后页面白屏           检查 Framework 是不是选成了 Next.js（应该选 None），
+                                Build output 是不是填了 /（不是 dist 之类）
+   CF 部署后数据全 404         检查 Build output 是不是 /、Root directory 是不是留空
+   git status 一片 LF→CRLF 警告 .gitattributes 里写了 text 规则，改成 -text
+   __pycache__ 传上了线         .gitignore 里加 __pycache__/ 和 *.pyc
+   两台电脑互相覆盖             pre-push 钩子没装好，在那台电脑上重跑一次 setup-machine.ps1
