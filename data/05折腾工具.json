@@ -75,7 +75,7 @@
       "title": "免费SSL证书",
       "description": "免费SSL证书申请渠道汇总",
       "url": "https://wzfou.com/mianfei-ssl/",
-      "icon": "/icon/wzfou.com.png"
+      "icon": "/icon/wzfou.com.webp"
     },
     {
       "id": "site-6-12",
@@ -89,7 +89,7 @@
       "title": "魔改版宝塔面板",
       "description": "去除验证码关闭活动推荐等 ",
       "url": "https://www.hostcli.com/",
-      "icon": "/icon/www.hostcli.com.png"
+      "icon": "/icon/www.hostcli.com.webp"
     },
     {
       "id": "site-6-14",
@@ -159,14 +159,14 @@
       "title": "Ollama",
       "description": "在本地运行大语言模型",
       "url": "https://ollama.com/",
-      "icon": "/icon/ollama.com.png"
+      "icon": "/icon/ollama.com.webp"
     },
     {
       "id": "site-6-24",
       "title": "Koishi",
       "description": "跨平台、可扩展、高性能的机器人框架",
       "url": "https://koishi.chat/zh-CN/",
-      "icon": "/icon/koishi.chat.png"
+      "icon": "/icon/koishi.chat.webp"
     },
     {
       "id": "site-6-25",
@@ -243,7 +243,7 @@
       "title": "Agent Skills 榜单",
       "description": "最佳智能体技能榜单，综合参考多个平台的数据",
       "url": "https://linkly.ai/zh/skills",
-      "icon": "/icon/linkly.ai.png"
+      "icon": "/icon/linkly.ai.webp"
     }
   ]
 }

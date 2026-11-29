@@ -40,14 +40,14 @@
       "title": "境外APK下载 ①",
       "description": "免代理下载谷歌市场上的APK",
       "url": "https://filehippo.com/zh/android/",
-      "icon": "/icon/filehippo.com.png"
+      "icon": "/icon/filehippo.com.webp"
     },
     {
       "id": "site-11-7",
       "title": "境外APK下载 ②",
       "description": "Mod版APK或原版APK下载渠道",
       "url": "https://fmhy.net/android-iosguide",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-11-8",
@@ -82,14 +82,14 @@
       "title": "MIUI主题国际站",
       "description": "下载国际版 MIUI 主题MTZ文件",
       "url": "https://www.miuithemer.com/",
-      "icon": "/icon/www.miuithemer.com.png"
+      "icon": "/icon/www.miuithemer.com.webp"
     },
     {
       "id": "site-11-13",
       "title": "手机安装Windows",
       "description": "Mindows 工具箱",
       "url": "https://mindows.cn/",
-      "icon": "/icon/mindows.cn.png"
+      "icon": "/icon/mindows.cn.webp"
     },
     {
       "id": "site-11-14",
@@ -117,14 +117,14 @@
       "title": "安卓玩机合集 ③",
       "description": " Magisk、 KernelSU与其他Root刷机资源",
       "url": "https://fmhy.net/android-iosguide#root-flash",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-11-18",
       "title": "萤火虫资源站",
       "description": " 安卓玩机、手表手环、路由器资源等",
       "url": "https://www.yhcres.top/",
-      "icon": "/icon/www.yhcres.top.png"
+      "icon": "/icon/www.yhcres.top.webp"
     },
     {
       "id": "site-11-19",
@@ -138,7 +138,7 @@
       "title": "存储空间隔离",
       "description": "解决存储权限被滥用",
       "url": "https://sr.rikka.app/zh-hans/",
-      "icon": "/icon/sr.rikka.app.png"
+      "icon": "/icon/sr.rikka.app.webp"
     },
     {
       "id": "site-11-21",
@@ -306,7 +306,7 @@
       "title": "安卓端PC模拟器合集",
       "description": "安卓上的Wine环境等",
       "url": "https://www.bilibili.com/read/mobile?id=25407219",
-      "icon": "/icon/www.bilibili.com.png"
+      "icon": "/icon/www.bilibili.com.webp"
     },
     {
       "id": "site-11-45",
@@ -341,14 +341,14 @@
       "title": "WinBoat",
       "description": "在 Linux 上运行 Windows 应用，实现无缝集成",
       "url": "https://www.winboat.app/",
-      "icon": "/icon/www.winboat.app.png"
+      "icon": "/icon/www.winboat.app.webp"
     },
     {
       "id": "site-11-50",
       "title": "Waydroid",
       "description": "在 Linux 系统上启动 Android 系统",
       "url": "https://waydro.id/",
-      "icon": "/icon/waydro.id.png"
+      "icon": "/icon/waydro.id.webp"
     },
     {
       "id": "site-11-51",

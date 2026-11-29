@@ -5,14 +5,14 @@
       "title": "消除图片背景",
       "description": "快速移除或替换图片背景",
       "url": "https://zh.bgsub.com/webapp/",
-      "icon": "/icon/zh.bgsub.com.png"
+      "icon": "/icon/zh.bgsub.com.webp"
     },
     {
       "id": "site-2-2",
       "title": "提取网页图片",
       "description": "列出与保存网页中存在的图片或图标",
       "url": "http://www.pullywood.com/ImageAssistant/",
-      "icon": "/icon/www.pullywood.com.png"
+      "icon": "/icon/www.pullywood.com.webp"
     },
     {
       "id": "site-2-3",
@@ -40,7 +40,7 @@
       "title": "B站音频解析",
       "description": "获取指定视频的音频部分，并尝试以高音质下载",
       "url": "https://www.pixcat.cn/lab/biliaudio.php",
-      "icon": "/icon/www.pixcat.cn.png"
+      "icon": "/icon/www.pixcat.cn.webp"
     },
     {
       "id": "site-2-7",
@@ -54,14 +54,14 @@
       "title": "音乐资源白嫖",
       "description": "不同的音乐白嫖渠道",
       "url": "https://iui.su/2217/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-2-9",
       "title": "在线带壳截图",
       "description": "样机图、带壳截图、不同设备的预览图等",
       "url": "https://fmhy.net/storage#app-site-mockups",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-2-10",
@@ -89,7 +89,7 @@
       "title": "音视频在线剪切",
       "description": "音视频在线剪切、格式转换、PDF转Word等",
       "url": "https://123apps.com/cn/",
-      "icon": "/icon/123apps.com.png"
+      "icon": "/icon/123apps.com.webp"
     },
     {
       "id": "site-2-14",
@@ -110,7 +110,7 @@
       "title": "文字转AI语音 ②",
       "description": "基于微软Azure语音合成的第三方工具",
       "url": "https://www.text-to-speech.cn/",
-      "icon": "/icon/www.text-to-speech.cn.png"
+      "icon": "/icon/www.text-to-speech.cn.webp"
     },
     {
       "id": "site-2-17",

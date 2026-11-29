@@ -5,7 +5,7 @@
       "title": "反向词典",
       "description": "使用描述检索词语或查找近反义词",
       "url": "https://wantwords.net/",
-      "icon": "/icon/wantwords.net.png"
+      "icon": "/icon/wantwords.net.webp"
     },
     {
       "id": "site-16-2",
@@ -33,28 +33,28 @@
       "title": "识典古籍",
       "description": "古籍在线阅读",
       "url": "https://www.shidianguji.com/",
-      "icon": "/icon/www.shidianguji.com.png"
+      "icon": "/icon/www.shidianguji.com.webp"
     },
     {
       "id": "site-16-6",
       "title": "知识图谱",
       "description": "古籍领域知识图谱，包含各种人物、地点之间的相互关系",
       "url": "https://cnkgraph.com/",
-      "icon": "/icon/cnkgraph.com.png"
+      "icon": "/icon/cnkgraph.com.webp"
     },
     {
       "id": "site-16-7",
       "title": "海棠诗社",
       "description": "古韵今风，海棠诗梦间",
       "url": "https://haitang.app/",
-      "icon": "/icon/haitang.app.png"
+      "icon": "/icon/haitang.app.webp"
     },
     {
       "id": "site-16-8",
       "title": "时光图书馆",
       "description": "老期刊、老课本、老报纸、古籍、书画、乐谱等",
       "url": "https://atimebook.com/",
-      "icon": "/icon/atimebook.com.png"
+      "icon": "/icon/atimebook.com.webp"
     },
     {
       "id": "site-16-9",
@@ -131,7 +131,7 @@
       "title": "国家职业教育",
       "description": "国家职业教育智慧教育平台",
       "url": "https://vocational.smartedu.cn/",
-      "icon": "/icon/vocational.smartedu.cn.png"
+      "icon": "/icon/vocational.smartedu.cn.webp"
     },
     {
       "id": "site-16-20",
@@ -159,7 +159,7 @@
       "title": "科普中国辟谣频道",
       "description": "科普中国辟谣频道",
       "url": "https://piyao.kepuchina.cn/",
-      "icon": "/icon/piyao.kepuchina.cn.png"
+      "icon": "/icon/piyao.kepuchina.cn.webp"
     },
     {
       "id": "site-16-24",
@@ -173,7 +173,7 @@
       "title": "学吧导航",
       "description": "学习资源导航",
       "url": "https://www.xue8nav.com/",
-      "icon": "/icon/www.xue8nav.com.png"
+      "icon": "/icon/www.xue8nav.com.webp"
     },
     {
       "id": "site-16-26",
@@ -215,7 +215,7 @@
       "title": "在家做饭指南",
       "description": "程序员在家做饭方法指南",
       "url": "https://cook.aiursoft.com/",
-      "icon": "/icon/cook.aiursoft.com.svg"
+      "icon": "/icon/cook.aiursoft.com.png"
     },
     {
       "id": "site-16-32",
@@ -250,7 +250,7 @@
       "title": "城市租房生存指南",
       "description": "租房小白修炼手册",
       "url": "https://zufang.ababtools.com/",
-      "icon": "/icon/zufang.ababtools.com.svg"
+      "icon": "/icon/zufang.ababtools.com.png"
     },
     {
       "id": "site-16-37",
@@ -271,7 +271,7 @@
       "title": "你缺失的计算机课",
       "description": "你缺失的那门计算机课",
       "url": "https://www.criwits.top/missing/",
-      "icon": "/icon/www.criwits.top.png"
+      "icon": "/icon/www.criwits.top.webp"
     },
     {
       "id": "site-16-40",

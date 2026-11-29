@@ -5,14 +5,14 @@
       "title": "安卓NS模拟器 ",
       "description": "NS、PS2、PSV、3DS等模拟器",
       "url": "https://www.bilibili.com/read/cv18207718",
-      "icon": "/icon/www.bilibili.com.png"
+      "icon": "/icon/www.bilibili.com.webp"
     },
     {
       "id": "site-10-2",
       "title": "游戏白嫖索引",
       "description": "下载游戏、ROM、游戏工具",
       "url": "https://fmhy.net/gamingpiracyguide",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-10-3",
@@ -40,7 +40,7 @@
       "title": "GBTGAME",
       "description": "GBTGAME官方网盘",
       "url": "https://pan.gbtgame.me/",
-      "icon": "/icon/pan.gbtgame.me.png"
+      "icon": "/icon/pan.gbtgame.me.webp"
     },
     {
       "id": "site-10-7",
@@ -54,14 +54,14 @@
       "title": "小霸王 ",
       "description": "在线玩FC、街机、GBA等",
       "url": "https://www.yikm.net/",
-      "icon": "/icon/www.yikm.net.png"
+      "icon": "/icon/www.yikm.net.webp"
     },
     {
       "id": "site-10-9",
       "title": "Emu666",
       "description": "在浏览器运行经典老旧游戏",
       "url": "https://www.emu666.com/",
-      "icon": "/icon/www.emu666.com.png"
+      "icon": "/icon/www.emu666.com.webp"
     },
     {
       "id": "site-10-10",
@@ -82,14 +82,14 @@
       "title": "低端游戏",
       "description": "在线PC经典游戏，支持手柄，3DFX Voodoo等",
       "url": "https://ddyx.me/",
-      "icon": "/icon/ddyx.me.png"
+      "icon": "/icon/ddyx.me.webp"
     },
     {
       "id": "site-10-13",
       "title": "Vimm's Lair",
       "description": "26 个经典系统的所有游戏",
       "url": "https://vimm.net/vault/",
-      "icon": "/icon/vimm.net.png"
+      "icon": "/icon/vimm.net.webp"
     },
     {
       "id": "site-10-14",
@@ -124,14 +124,14 @@
       "title": "PacoGames",
       "description": "国外小游戏网站合集",
       "url": "https://www.pacogames.com/",
-      "icon": "/icon/www.pacogames.com.png"
+      "icon": "/icon/www.pacogames.com.webp"
     },
     {
       "id": "site-10-19",
       "title": "Java游戏小站",
       "description": "Java游戏资源集合",
       "url": "https://java.owoemu.com/",
-      "icon": "/icon/java.owoemu.com.png"
+      "icon": "/icon/java.owoemu.com.webp"
     },
     {
       "id": "site-10-20",
@@ -145,7 +145,7 @@
       "title": "Flashpoint",
       "description": "Flash档案馆，游戏与动画",
       "url": "https://flashpointarchive.org/",
-      "icon": "/icon/flashpointarchive.org.png"
+      "icon": "/icon/flashpointarchive.org.webp"
     },
     {
       "id": "site-10-22",
@@ -159,7 +159,7 @@
       "title": "oldswf ",
       "description": "无需安装flash即可在线游玩的小游戏站",
       "url": "https://oldswf.com/",
-      "icon": "/icon/oldswf.com.png"
+      "icon": "/icon/oldswf.com.webp"
     },
     {
       "id": "site-10-24",
@@ -180,14 +180,14 @@
       "title": "NS游戏资源",
       "description": "Switch 520资源站",
       "url": "https://www.gamer520.com/",
-      "icon": "/icon/www.gamer520.com.png"
+      "icon": "/icon/www.gamer520.com.webp"
     },
     {
       "id": "site-10-27",
       "title": "白嫖游戏速报",
       "description": "聚合Steam、Epic等平台的限免资讯",
       "url": "https://gameinfo.gbtgame.me/",
-      "icon": "/icon/gameinfo.gbtgame.me.png"
+      "icon": "/icon/gameinfo.gbtgame.me.webp"
     },
     {
       "id": "site-10-28",
@@ -208,7 +208,7 @@
       "title": "模拟器与ROM资源索引",
       "description": "模拟器与ROM资源汇总索引",
       "url": "https://fmhy.net/gaming#emulation-roms",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-10-31",
@@ -257,7 +257,7 @@
       "title": "Batocera",
       "description": "基于Linux的复古游戏系统",
       "url": "https://batocera.org/",
-      "icon": "/icon/batocera.org.png"
+      "icon": "/icon/batocera.org.webp"
     },
     {
       "id": "site-10-38",
@@ -285,21 +285,21 @@
       "title": "PVZ资源",
       "description": "植物大战僵尸各类版本，含破解",
       "url": "http://lonelystar.org/download.htm",
-      "icon": "/icon/lonelystar.org.png"
+      "icon": "/icon/lonelystar.org.webp"
     },
     {
       "id": "site-10-42",
       "title": "PVZ杂交版",
       "description": "植物大战僵尸杂交版",
       "url": "https://pvzgame.net/",
-      "icon": "/icon/pvzgame.net.png"
+      "icon": "/icon/pvzgame.net.webp"
     },
     {
       "id": "site-10-43",
       "title": "MC资源",
       "description": "Minecraft各版本整合",
       "url": "https://mc.minebbs.com/",
-      "icon": "/icon/mc.minebbs.com.png"
+      "icon": "/icon/mc.minebbs.com.webp"
     },
     {
       "id": "site-10-44",
@@ -320,28 +320,28 @@
       "title": "3DM Mod站",
       "description": "下载您感兴趣的模组和资源",
       "url": "https://mod.3dmgame.com/",
-      "icon": "/icon/mod.3dmgame.com.png"
+      "icon": "/icon/mod.3dmgame.com.webp"
     },
     {
       "id": "site-10-47",
       "title": "WeMod",
       "description": "游戏作弊、修改器和 Mod",
       "url": "https://www.wemod.com/zh",
-      "icon": "/icon/www.wemod.com.png"
+      "icon": "/icon/www.wemod.com.webp"
     },
     {
       "id": "site-10-48",
       "title": "CE修改器",
       "description": "Cheat Engine中文版",
       "url": "https://www.ghxi.com/ce.html",
-      "icon": "/icon/www.ghxi.com.png"
+      "icon": "/icon/www.ghxi.com.webp"
     },
     {
       "id": "site-10-49",
       "title": "GG修改器",
       "description": "Android 游戏数值修改工具",
       "url": "https://gameguardian.net/forum/files/",
-      "icon": "/icon/gameguardian.net.png"
+      "icon": "/icon/gameguardian.net.webp"
     },
     {
       "id": "site-10-50",

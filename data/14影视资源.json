@@ -5,14 +5,14 @@
       "title": "免费看剧",
       "description": "白嫖各种影视资源",
       "url": "https://iui.su/531/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-15-2",
       "title": "流媒体白嫖索引",
       "description": "流媒体影视、剧场、动漫等",
       "url": "https://fmhy.net/videopiracyguide",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-15-3",
@@ -33,14 +33,14 @@
       "title": "TVBox",
       "description": "TVBox本体及配置源",
       "url": "https://iui.su/175/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-15-6",
       "title": "TVBox 配置源 ①",
       "description": "TVBox源仓库与接口",
       "url": "https://www.aipan.me/tvbox",
-      "icon": "/icon/www.aipan.me.png"
+      "icon": "/icon/www.aipan.me.webp"
     },
     {
       "id": "site-15-7",
@@ -75,7 +75,7 @@
       "title": "下次一定",
       "description": "影视资源导航",
       "url": "https://www.iiice.cn/",
-      "icon": "/icon/www.iiice.cn.png"
+      "icon": "/icon/www.iiice.cn.webp"
     },
     {
       "id": "site-15-12",
@@ -89,14 +89,14 @@
       "title": "哆啦新番社",
       "description": "哆啦A梦大山、水田、剧场版与直播等",
       "url": "https://www.dora-video.cn/",
-      "icon": "/icon/www.dora-video.cn.png"
+      "icon": "/icon/www.dora-video.cn.webp"
     },
     {
       "id": "site-15-14",
       "title": "NSFW",
       "description": "成人向影视内容",
       "url": "https://yaso.su/AyhmRb04",
-      "icon": "/icon/yaso.su.png"
+      "icon": "/icon/yaso.su.webp"
     }
   ]
 }

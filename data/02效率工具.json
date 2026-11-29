@@ -19,7 +19,7 @@
       "title": "大模型排行榜 ②",
       "description": "大模型评测榜单与测试基准合集",
       "url": "https://fmhy.net/ai#ai-benchmarks",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-3-4",
@@ -40,7 +40,7 @@
       "title": "摸摸鱼热榜",
       "description": "摸摸鱼热榜",
       "url": "https://www.momoyu.cc/",
-      "icon": "/icon/www.momoyu.cc.png"
+      "icon": "/icon/www.momoyu.cc.webp"
     },
     {
       "id": "site-3-7",
@@ -82,7 +82,7 @@
       "title": "白板",
       "description": "开源手绘白板，协作加密，支持PNG、SVG导出",
       "url": "https://excalidraw.com/",
-      "icon": "/icon/excalidraw.com.png"
+      "icon": "/icon/excalidraw.com.webp"
     },
     {
       "id": "site-3-13",
@@ -103,7 +103,7 @@
       "title": "URL提取",
       "description": "从内容中提取链接",
       "url": "http://tools.sbbbb.cn/urltq/",
-      "icon": "/icon/tools.sbbbb.cn.png"
+      "icon": "/icon/tools.sbbbb.cn.webp"
     },
     {
       "id": "site-3-16",
@@ -138,7 +138,7 @@
       "title": "浏览器扩展下载 ①",
       "description": "国内下载 Chrome 扩展",
       "url": "https://chrome.zzzmh.cn/",
-      "icon": "/icon/chrome.zzzmh.cn.png"
+      "icon": "/icon/chrome.zzzmh.cn.webp"
     },
     {
       "id": "site-3-21",
@@ -194,7 +194,7 @@
       "title": "移动端芯片排行",
       "description": "移动端Soc性能排行，由极客湾出品",
       "url": "https://www.socpk.com/",
-      "icon": "/icon/www.socpk.com.png"
+      "icon": "/icon/www.socpk.com.webp"
     },
     {
       "id": "site-3-29",
@@ -215,14 +215,14 @@
       "title": "设备默认密码大全",
       "description": "不同设备的默认账号及密码",
       "url": "http://tools.sbbbb.cn/defaultpasswd/",
-      "icon": "/icon/tools.sbbbb.cn.png"
+      "icon": "/icon/tools.sbbbb.cn.webp"
     },
     {
       "id": "site-3-32",
       "title": "公共DNS大全",
       "description": "常用、小众或地方DNS",
       "url": "https://dns.iui.im/",
-      "icon": "/icon/dns.iui.im.png"
+      "icon": "/icon/dns.iui.im.webp"
     },
     {
       "id": "site-3-33",
@@ -236,14 +236,14 @@
       "title": "开发者速查表 ①",
       "description": "Devhints",
       "url": "https://devhints.io/",
-      "icon": "/icon/devhints.io.png"
+      "icon": "/icon/devhints.io.webp"
     },
     {
       "id": "site-3-35",
       "title": "开发者速查表②",
       "description": "Quick Reference",
       "url": "https://wangchujiang.com/reference/",
-      "icon": "/icon/wangchujiang.com.png"
+      "icon": "/icon/wangchujiang.com.webp"
     },
     {
       "id": "site-3-36",
@@ -292,21 +292,21 @@
       "title": "在线 Markdown 编辑 ②",
       "description": "Markdown 编辑阅读器，实时同步预览",
       "url": "https://md.openwrite.cn/",
-      "icon": "/icon/md.openwrite.cn.png"
+      "icon": "/icon/md.openwrite.cn.webp"
     },
     {
       "id": "site-3-43",
       "title": "帮你收短信 ①",
       "description": "国外接码平台整理",
       "url": "https://fmhy.net/storage#sms-verification-sites",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-3-44",
       "title": "帮你收短信 ②",
       "description": "国内外接码平台汇总",
       "url": "https://233heji.com/28.html",
-      "icon": "/icon/233heji.com.png"
+      "icon": "/icon/233heji.com.webp"
     },
     {
       "id": "site-3-45",

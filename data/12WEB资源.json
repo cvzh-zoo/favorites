@@ -61,7 +61,7 @@
       "title": "DPlayer",
       "description": "DPlayer 开源的前端视频播放器",
       "url": "https://dplayer.diygod.dev/zh/",
-      "icon": "/icon/dplayer.diygod.dev.png"
+      "icon": "/icon/dplayer.diygod.dev.webp"
     },
     {
       "id": "site-13-10",
@@ -96,14 +96,14 @@
       "title": "Easy Hexo",
       "description": "轻松入门Hexo",
       "url": "https://easyhexo.com/",
-      "icon": "/icon/easyhexo.com.png"
+      "icon": "/icon/easyhexo.com.webp"
     },
     {
       "id": "site-13-15",
       "title": "LitePress",
       "description": "WordPress 本土化",
       "url": "https://litepress.cn/",
-      "icon": "/icon/litepress.cn.png"
+      "icon": "/icon/litepress.cn.webp"
     },
     {
       "id": "site-13-16",

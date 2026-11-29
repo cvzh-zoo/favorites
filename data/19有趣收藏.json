@@ -19,14 +19,14 @@
       "title": "发现有趣的东西",
       "description": "一些有趣、新奇的网站或app等",
       "url": "https://iui.su/3093/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-20-4",
       "title": "Interactive",
       "description": "FMHY 交互式应用与游戏合集",
       "url": "https://fmhy.net/miscguide#interactive",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-20-5",
@@ -47,7 +47,7 @@
       "title": "Mikutap",
       "description": "Mikutap",
       "url": "https://aidn.jp/mikutap/",
-      "icon": "/icon/aidn.jp.png"
+      "icon": "/icon/aidn.jp.webp"
     },
     {
       "id": "site-20-8",
@@ -61,7 +61,7 @@
       "title": "全球高清实况摄像头",
       "description": "全球各地实况摄像头画面",
       "url": "https://www.skylinewebcams.com/",
-      "icon": "/icon/www.skylinewebcams.com.png"
+      "icon": "/icon/www.skylinewebcams.com.webp"
     },
     {
       "id": "site-20-10",
@@ -75,7 +75,7 @@
       "title": "世界各地动物园直播",
       "description": "世界各地动物公园直播",
       "url": "https://www.explore.org/livecams",
-      "icon": "/icon/www.explore.org.png"
+      "icon": "/icon/www.explore.org.webp"
     },
     {
       "id": "site-20-12",
@@ -96,14 +96,14 @@
       "title": "骂人宝典",
       "description": "骂人宝典，祖安语录",
       "url": "https://caonima.de/",
-      "icon": "/icon/caonima.de.png"
+      "icon": "/icon/caonima.de.webp"
     },
     {
       "id": "site-20-15",
       "title": "流量消失器",
       "description": "快速消耗流量卡套餐或目标服务器的流量",
       "url": "https://shua.leyz.top/",
-      "icon": "/icon/shua.leyz.top.png"
+      "icon": "/icon/shua.leyz.top.webp"
     },
     {
       "id": "site-20-16",
@@ -166,7 +166,7 @@
       "title": "游戏地图博物馆",
       "description": "浏览不同游戏中的地图",
       "url": "https://noclip.website/",
-      "icon": "/icon/noclip.website.png"
+      "icon": "/icon/noclip.website.webp"
     }
   ]
 }

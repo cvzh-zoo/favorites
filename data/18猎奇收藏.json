@@ -5,7 +5,7 @@
       "title": "音频能量场",
       "description": "Sapien medicine",
       "url": "https://search.bilibili.com/all?keyword=Sapien%20Medicine",
-      "icon": "/icon/search.bilibili.com.png"
+      "icon": "/icon/search.bilibili.com.webp"
     },
     {
       "id": "site-19-2",
@@ -47,21 +47,21 @@
       "title": "AI塔罗占卜",
       "description": "塔罗耳语",
       "url": "https://tarotap.com/zh",
-      "icon": "/icon/tarotap.com.png"
+      "icon": "/icon/tarotap.com.webp"
     },
     {
       "id": "site-19-8",
       "title": "文始真经",
       "description": "文始真经讲解",
       "url": "https://www.youtube.com/playlist?list=PL2BTl-ntPF4xGldEc3s72M58FtUplqXww",
-      "icon": "/icon/www.youtube.com.png"
+      "icon": "/icon/www.youtube.com.webp"
     },
     {
       "id": "site-19-9",
       "title": "山海经密码",
       "description": "山海经讲解",
       "url": "https://www.youtube.com/playlist?list=PL2BTl-ntPF4xXe9T13fMRppyN0t8JSX4w",
-      "icon": "/icon/www.youtube.com.png"
+      "icon": "/icon/www.youtube.com.webp"
     },
     {
       "id": "site-19-10",
@@ -75,14 +75,14 @@
       "title": "行星鉴定记录者",
       "description": "记录并鉴定地球上的异常事物",
       "url": "https://planetrec.org/",
-      "icon": "/icon/planetrec.org.svg"
+      "icon": "/icon/planetrec.org.png"
     },
     {
       "id": "site-19-12",
       "title": "iWell-Guard",
       "description": "广告与追踪拦截，隐私保护工具",
       "url": "https://iwell-guard.com/zh-hans/",
-      "icon": "/icon/iwell-guard.com.png"
+      "icon": "/icon/iwell-guard.com.webp"
     },
     {
       "id": "site-19-13",
@@ -131,21 +131,21 @@
       "title": "移除负面想法",
       "description": "移除负面想法",
       "url": "https://search.bilibili.com/all?keyword=%E5%9C%A3%E5%A4%9A%E7%BA%B3%E9%87%8A%E6%94%BE%E6%B3%95",
-      "icon": "/icon/search.bilibili.com.png"
+      "icon": "/icon/search.bilibili.com.webp"
     },
     {
       "id": "site-19-20",
       "title": "五音疗疾",
       "description": "五音调五脏 ",
       "url": "https://search.bilibili.com/all?keyword=%E9%9F%B3%E8%8D%AF",
-      "icon": "/icon/search.bilibili.com.png"
+      "icon": "/icon/search.bilibili.com.webp"
     },
     {
       "id": "site-19-21",
       "title": "祛附",
       "description": "哔哩哔哩视频《祛附》",
       "url": "https://www.bilibili.com/video/BV14g411N7wy",
-      "icon": "/icon/www.bilibili.com.png"
+      "icon": "/icon/www.bilibili.com.webp"
     },
     {
       "id": "site-19-22",
@@ -159,7 +159,7 @@
       "title": "资料集 ①",
       "description": "资料集合",
       "url": "https://pan.pixcat.cn/%E5%AD%A6%E4%B9%A0/%E7%8E%84%E5%AD%A6",
-      "icon": "/icon/pan.pixcat.cn.png"
+      "icon": "/icon/pan.pixcat.cn.webp"
     }
   ]
 }

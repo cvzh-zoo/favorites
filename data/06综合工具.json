@@ -12,21 +12,21 @@
       "title": "帮小忙",
       "description": "腾讯旗下的工具集",
       "url": "https://tool.browser.qq.com/",
-      "icon": "/icon/tool.browser.qq.com.png"
+      "icon": "/icon/tool.browser.qq.com.webp"
     },
     {
       "id": "site-7-3",
       "title": "不死鸟资源合集",
       "description": "不死鸟的资源汇总页面",
       "url": "https://b.oe.do/",
-      "icon": "/icon/b.oe.do.png"
+      "icon": "/icon/b.oe.do.webp"
     },
     {
       "id": "site-7-4",
       "title": "网页在线工具汇总",
       "description": "网页在线工具汇总",
       "url": "https://iui.su/1492/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-7-5",
@@ -110,7 +110,7 @@
       "title": "Tbox",
       "description": "收录优质的在线工具",
       "url": "https://www.tboxn.com/",
-      "icon": "/icon/www.tboxn.com.png"
+      "icon": "/icon/www.tboxn.com.webp"
     },
     {
       "id": "site-7-17",
@@ -124,14 +124,14 @@
       "title": "霂明导航",
       "description": "创意工作者的优质导航",
       "url": "https://n.mumingfang.com/",
-      "icon": "/icon/n.mumingfang.com.png"
+      "icon": "/icon/n.mumingfang.com.webp"
     },
     {
       "id": "site-7-19",
       "title": "酷啦鱼",
       "description": "纯净、实用的网站清单",
       "url": "https://www.kulayu.com/",
-      "icon": "/icon/www.kulayu.com.png"
+      "icon": "/icon/www.kulayu.com.webp"
     },
     {
       "id": "site-7-20",
@@ -145,21 +145,21 @@
       "title": "OpenI",
       "description": "AI时代",
       "url": "https://openi.cn/",
-      "icon": "/icon/openi.cn.png"
+      "icon": "/icon/openi.cn.webp"
     },
     {
       "id": "site-7-22",
       "title": "导航蟹",
       "description": "简洁好用的网址导航",
       "url": "https://daohangxie.com/",
-      "icon": "/icon/daohangxie.com.png"
+      "icon": "/icon/daohangxie.com.webp"
     },
     {
       "id": "site-7-23",
       "title": "AMZ123",
       "description": "跨境电商出海导航",
       "url": "https://www.amz123.com/",
-      "icon": "/icon/www.amz123.com.png"
+      "icon": "/icon/www.amz123.com.webp"
     },
     {
       "id": "site-7-24",
@@ -187,7 +187,7 @@
       "title": "油小猴",
       "description": "实用脚本集",
       "url": "https://www.baiduyun.wiki/",
-      "icon": "/icon/www.baiduyun.wiki.png"
+      "icon": "/icon/www.baiduyun.wiki.webp"
     },
     {
       "id": "site-7-28",
@@ -229,7 +229,7 @@
       "title": "Toollu",
       "description": "代码压缩、美化，开发类、站长类、极客类工具",
       "url": "https://tool.lu/",
-      "icon": "/icon/tool.lu.png"
+      "icon": "/icon/tool.lu.webp"
     },
     {
       "id": "site-7-34",
@@ -250,56 +250,56 @@
       "title": "即时工具",
       "description": "即时工具 - 免费在线小工具集合",
       "url": "https://www.67tool.com/",
-      "icon": "/icon/www.67tool.com.png"
+      "icon": "/icon/www.67tool.com.webp"
     },
     {
       "id": "site-7-37",
       "title": "LKS的网站推荐",
       "description": "良心网站推荐",
       "url": "http://lkssite.vip/",
-      "icon": "/icon/lkssite.vip.png"
+      "icon": "/icon/lkssite.vip.webp"
     },
     {
       "id": "site-7-38",
       "title": "免费AI工具箱",
       "description": "一切开始的地方，告别信息差",
       "url": "https://nav.laogou717.com/",
-      "icon": "/icon/nav.laogou717.com.png"
+      "icon": "/icon/nav.laogou717.com.webp"
     },
     {
       "id": "site-7-39",
       "title": "AI工具导航 ①",
       "description": "AIGC工具集",
       "url": "https://www.aigc.cn/",
-      "icon": "/icon/www.aigc.cn.png"
+      "icon": "/icon/www.aigc.cn.webp"
     },
     {
       "id": "site-7-40",
       "title": "AI工具导航 ②",
       "description": "AI工具导航",
       "url": "https://www.aiopenminds.com/",
-      "icon": "/icon/www.aiopenminds.com.png"
+      "icon": "/icon/www.aiopenminds.com.webp"
     },
     {
       "id": "site-7-41",
       "title": "AI工具导航 ③",
       "description": "AI工具导航",
       "url": "https://okeiai.com/zh/tools",
-      "icon": "/icon/okeiai.com.png"
+      "icon": "/icon/okeiai.com.webp"
     },
     {
       "id": "site-7-42",
       "title": "AI工具导航 ④",
       "description": "AI工具导航",
       "url": "https://www.aigotools.com/cn",
-      "icon": "/icon/www.aigotools.com.png"
+      "icon": "/icon/www.aigotools.com.webp"
     },
     {
       "id": "site-7-43",
       "title": "AI工具导航 ⑤",
       "description": "AIHub工具导航",
       "url": "https://www.aihub.cn/",
-      "icon": "/icon/www.aihub.cn.png"
+      "icon": "/icon/www.aihub.cn.webp"
     }
   ]
 }

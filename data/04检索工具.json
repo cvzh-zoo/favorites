@@ -5,7 +5,7 @@
       "title": "资源搜索导航",
       "description": "搜索不同类别的资源",
       "url": "https://iui.su/3700/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-5-2",
@@ -47,7 +47,7 @@
       "title": "磁力搜索",
       "description": "磁力搜索网站聚合",
       "url": "https://iui.su/908/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-5-8",
@@ -61,14 +61,14 @@
       "title": "电子书资源查找",
       "description": "图书、文档资源查找渠道集合",
       "url": "https://www.kulayu.com/#term-64",
-      "icon": "/icon/www.kulayu.com.png"
+      "icon": "/icon/www.kulayu.com.webp"
     },
     {
       "id": "site-5-10",
       "title": "购物平替查询",
       "description": "最佳平替，用更低价的搜索词购物",
       "url": "https://www.pingti.app/",
-      "icon": "/icon/www.pingti.app.png"
+      "icon": "/icon/www.pingti.app.webp"
     },
     {
       "id": "site-5-11",
@@ -82,14 +82,14 @@
       "title": "V2EX站内搜索",
       "description": "在 V2EX.COM 中查找",
       "url": "https://www.sov2ex.com/",
-      "icon": "/icon/www.sov2ex.com.png"
+      "icon": "/icon/www.sov2ex.com.webp"
     },
     {
       "id": "site-5-13",
       "title": "TG 频道搜索",
       "description": "查找 Telegram 上的公共频道",
       "url": "https://tgchannels.me/",
-      "icon": "/icon/tgchannels.me.png"
+      "icon": "/icon/tgchannels.me.webp"
     },
     {
       "id": "site-5-14",
@@ -103,7 +103,7 @@
       "title": "Linux命令查询",
       "description": "600+ linux 命令的使用说明与示例",
       "url": "https://wangchujiang.com/linux-command/",
-      "icon": "/icon/wangchujiang.com.png"
+      "icon": "/icon/wangchujiang.com.webp"
     },
     {
       "id": "site-5-16",
@@ -117,35 +117,35 @@
       "title": "医药信息查询",
       "description": "中国医药信息查询平台",
       "url": "https://www.dayi.org.cn/",
-      "icon": "/icon/www.dayi.org.cn.png"
+      "icon": "/icon/www.dayi.org.cn.webp"
     },
     {
       "id": "site-5-18",
       "title": "Versus",
       "description": "万物皆可对比",
       "url": "https://versus.com/cn",
-      "icon": "/icon/versus.com.png"
+      "icon": "/icon/versus.com.webp"
     },
     {
       "id": "site-5-19",
       "title": "Shodan",
       "description": "Shodan",
       "url": "https://www.shodan.io/",
-      "icon": "/icon/www.shodan.io.png"
+      "icon": "/icon/www.shodan.io.webp"
     },
     {
       "id": "site-5-20",
       "title": "钟馗之眼",
       "description": "ZoomEye",
       "url": "https://www.zoomeye.org/",
-      "icon": "/icon/www.zoomeye.org.png"
+      "icon": "/icon/www.zoomeye.org.webp"
     },
     {
       "id": "site-5-21",
       "title": "探索者小舒",
       "description": "在多个引擎间切换搜索",
       "url": "https://xiaoshuapp.com/explorer/",
-      "icon": "/icon/xiaoshuapp.com.svg"
+      "icon": "/icon/xiaoshuapp.com.png"
     }
   ]
 }

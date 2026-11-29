@@ -2339,3 +2339,100 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
   - 全站没有加载失败的图片
   - 深色模式下 GitHub 图标变成浅色，看得清了
   - 浅色模式不受影响（规则写在 .dark 下）
+二十七、阶段三十：icon/ 目录图标压缩（2026-11-29）
+
+【起因】
+  用户问「icon 文件夹图片是不是可以压缩一下」。
+  压缩前 icon/ 共 445 个文件、2125180 字节（2.03 MB）：
+    png 339 个 1.58MB / svg 80 个 418KB / jpg 15 个 44KB / webp 7 个 / ico 4 个 59KB
+
+【绕了一大圈：本机没有现成的图片工具】
+  1. PyPI 不通 —— pip install pillow 卡住没输出，装不上。
+  2. 本机没有 ImageMagick —— Windows 自带的 C:\Windows\system32\convert.exe
+     是「磁盘格式转换」工具，不是 ImageMagick，调它会改磁盘，不能用。
+  3. Node 侧也没有 sharp / canvas / jimp / svgo / pngjs。
+  4. 仓库 tools/ 里只有 PowerShell 同步 / 钩子脚本，没有图标处理工具。
+  最后走通的路子是「借浏览器的 Chromium 来做」：
+    img.decode() → canvas.drawImage() → canvas.toDataURL('image/png' | 'image/webp')
+  浏览器天生能解 SVG / ICO / PNG / JPG，编码器还是原厂实现，质量比第三方库稳。
+
+【压缩管线：两轮】
+  第一轮 —— SVG / ICO 转 PNG（浏览器 canvas 重绘，目标边长 128px）
+    为什么第一轮要先转 PNG：canvas 输出不了 SVG 和 ICO 格式，必须换扩展名，
+    所以这一轮会动到 data/*.json 里的 icon 路径（后面有改名链）。
+    ★ 图标在卡片上显示 40px、搜索下拉里 24px，128px 够覆盖 3 倍屏。
+    80 个 SVG 里有 6 个超标、4 个 ICO 里有 2 个超标，一共 8 个进这一轮：
+      zufang.ababtools.com.svg  143341B → .png   9629B   （省 93%）
+      cook.aiursoft.com.svg      72154B → .png   5340B   （省 93%）
+      xiaoshuapp.com.svg         64177B → .png   8016B   （省 88%）
+      planetrec.org.svg          47194B → .png  10844B
+      www.anduinos.com.svg       15828B → .png   7811B
+      gitee.com.ico              41566B → .png   2263B
+      vercel.com.ico             15086B → .png   1405B
+      uupdump.net.svg             9514B → .png  15613B  ← 反而变大，回退（见下）
+
+  第二轮 —— PNG / JPG 转 WebP（quality 0.85）
+    触发规则：原图 > 3000B，且转出来的 webp 小于原图的 70% 才换；
+    不满足就保留原文件（免得越压越大）。
+    项目里本来就有 7 个 .webp 图标，说明这个格式是可接受的。
+    共 165 个文件转成 WebP。
+
+【判定规则：压完更大就回退】
+  uupdump.net.svg 光栅化成 PNG 反而从 9514B 涨到 15613B（矢量图不该光栅化），
+  于是丢掉新 PNG、保留原 SVG，data 里的 icon 路径也不动。
+  收尾脚本里这条是自动判的：最终文件 >= 原始文件就回退，不用人盯。
+
+【改名链：一个文件被压两轮的情况】
+  gitee.com.ico → gitee.com.png（最终就是 .png，第二轮没轮到它）
+  alist.nn.ci.png → alist.nn.ci.png（第一轮原地重编码）→ alist.nn.ci.webp
+  data/*.json 里写的是链尾那个名字。7 个原地重编码的 PNG 全被第二轮转成了 WebP。
+
+【两个卡壳的地方，记录一下下次别再踩】
+  1. WebP 文件头校验写错了。
+     收尾脚本里按 "WEBP" 4 个字节判文件头，结果 165 个 .webp 全被判成坏文件，
+     脚本在校验那一步提前退出了 —— 好在退出前没改任何数据文件、没删任何文件。
+     正确写法：WebP 前 4 字节是 "RIFF"，"WEBP" 在第 8-11 字节：
+       buf.toString("latin1",0,4)==="RIFF" && buf.toString("latin1",8,12)==="WEBP"
+  2. 第二轮有 6 个第一轮刚生成的 PNG 没转成 WebP（浏览器报 404）。
+     原因是本地 8000 端口服务的是**桌面副本**，而第一轮的新 PNG 只写进了仓库，
+     浏览器去桌面副本取自然 404。
+     → 以后两轮之间先把 icon/ 同步到桌面副本再跑下一轮。
+     另外 51.ruyo.net.png 是网络失败，也保持原 PNG（收益很小）。
+
+【改了什么】
+  1) icon/：445 个文件 2125180B → 1040597B（省掉 51%）
+     格式分布变成 png 181 / webp 172 / svg 75 / jpg 15 / ico 2
+     （ico 4→2：gitee、vercel 转成 PNG 了；svg 80→75：5 个超标的转成 PNG 了）
+  2) data/*.json：20 个分类文件，211 处 icon 路径改写
+     ★ 只替换字符串、没有重排整个文件，格式保持 2 空格缩进 + CRLF + 无 BOM
+     ★ 只动 icon 字段，其他字段一个字节没动（diff 逐行核对过）
+  3) 删掉 173 个被替换掉的旧文件（172 个 git 跟踪的 + 1 个 uupdump.net.png）
+  4) 版本号：t="49" → t="50"，index.html 的 ?v=49 → ?v=50（27 处）
+     ★ data/*.json 是带 ?v=50 拉的（见 site-layout.js 里的 t="50"），
+       升版本号正好把「旧 JSON 指向已删图标」这个坑一起堵上
+  5) dist/ 用 node build.mjs 重新生成了一遍
+     （dist/ 是 .gitignore 的本地产物，不进仓库；CF Pages 现在直接发布仓库根目录，
+       dist/ 不参与线上，跑它只是让本地别留一堆指向已删文件的旧引用）
+
+【缓存要注意：icon/ 的 URL 不带版本号】
+  _headers 里 /icon/* 是 max-age=604800（7 天）+ stale-while-revalidate。
+  好在这次是**换文件名**（.png → .webp），新 URL 是全新的，绕开了旧缓存；
+  剩下没换名的 273 个文件内容一个字节都没动，也不怕缓存。
+  （要是原地改同一个文件的内容，用户最长要等 7 天才看到新图。）
+
+【实测（本地 127.0.0.1:8000，?v=50）】
+  - 445 个图标 URL 逐个请求：全部 200 + Content-Type 是 image/* + 响应体非空
+  - 浏览器里 589 个 <img> 全部 naturalWidth > 0，0 张破图
+    （把 loading 改成 eager 强制全加载后复查了一遍）
+  - 172 个 WebP + 7 个新 PNG 逐个画进 canvas 做像素体检：无空白、无纯色
+  - 从 git 里把 173 个原图导出来，跟新图逐对做像素级对比：
+    平均差异 2.09%；最大的一对是 mod.3dmgame.com（32x32 上差 36.52%，
+    是小图的抗锯齿差异，放大看两边一模一样）
+  - 搜索「git」出 60 个结果，卡片区图标全部正常，gitee 的新 PNG 显示正确
+
+【顺带记一笔】
+  - 搜索框用程序 fill 填值不会触发 React 的 onChange，搜不出结果；
+    要验证搜索得用真键盘事件（点一下输入框再打字）。
+  - data/nav-merged-backup.json 是拆分前那份 168KB 合并版的字节级备份，
+    里面当然还是老的 icon 文件名 —— 它是历史快照，不用跟着改
+    （build.mjs 也明确把它排除在 dist/ 之外）。

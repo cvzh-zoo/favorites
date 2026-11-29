@@ -5,28 +5,28 @@
       "title": "BlogFinder",
       "description": "发现优秀的个人博客",
       "url": "https://bf.zzxworld.com/",
-      "icon": "/icon/bf.zzxworld.com.png"
+      "icon": "/icon/bf.zzxworld.com.webp"
     },
     {
       "id": "site-18-2",
       "title": "HeyBlog",
       "description": "尝试发现、整理公开的个人博客站点",
       "url": "https://www.heyblog.net/",
-      "icon": "/icon/www.heyblog.net.png"
+      "icon": "/icon/www.heyblog.net.webp"
     },
     {
       "id": "site-18-3",
       "title": "虫洞",
       "description": "随机访问一个博客或网站",
       "url": "https://www.foreverblog.cn/go.html",
-      "icon": "/icon/www.foreverblog.cn.png"
+      "icon": "/icon/www.foreverblog.cn.webp"
     },
     {
       "id": "site-18-4",
       "title": "开往",
       "description": "随机访问一个博客或网站",
       "url": "https://www.travellings.cn/go.html",
-      "icon": "/icon/www.travellings.cn.png"
+      "icon": "/icon/www.travellings.cn.webp"
     },
     {
       "id": "site-18-5",
@@ -40,21 +40,21 @@
       "title": "二叉树树",
       "description": "二叉树树的博客",
       "url": "https://2x.nz/",
-      "icon": "/icon/2x.nz.png"
+      "icon": "/icon/2x.nz.webp"
     },
     {
       "id": "site-18-7",
       "title": "二次寒树",
       "description": "ECHSFXY",
       "url": "https://echs.top/",
-      "icon": "/icon/echs.top.png"
+      "icon": "/icon/echs.top.webp"
     },
     {
       "id": "site-18-8",
       "title": "小羿",
       "description": "收录各种优秀软件",
       "url": "https://www.xiaoyi.vc/",
-      "icon": "/icon/www.xiaoyi.vc.png"
+      "icon": "/icon/www.xiaoyi.vc.webp"
     },
     {
       "id": "site-18-9",
@@ -103,7 +103,7 @@
       "title": "Rat's Blog",
       "description": "Rat's Blog",
       "url": "https://www.moerats.com/",
-      "icon": "/icon/www.moerats.com.png"
+      "icon": "/icon/www.moerats.com.webp"
     },
     {
       "id": "site-18-16",
@@ -131,21 +131,21 @@
       "title": "从零开始的创作生活",
       "description": "一个爱分享的小站",
       "url": "https://www.fengcun.top/",
-      "icon": "/icon/www.fengcun.top.png"
+      "icon": "/icon/www.fengcun.top.webp"
     },
     {
       "id": "site-18-20",
       "title": "初之音",
       "description": "初之音",
       "url": "https://www.himiku.com/",
-      "icon": "/icon/www.himiku.com.png"
+      "icon": "/icon/www.himiku.com.webp"
     },
     {
       "id": "site-18-21",
       "title": "平替生活",
       "description": "平替生活",
       "url": "https://cheapy.top/",
-      "icon": "/icon/cheapy.top.png"
+      "icon": "/icon/cheapy.top.webp"
     }
   ]
 }

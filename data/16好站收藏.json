@@ -5,14 +5,14 @@
       "title": "FMHY",
       "description": "freemediaheckyeah",
       "url": "https://fmhy.net/",
-      "icon": "/icon/fmhy.net.png"
+      "icon": "/icon/fmhy.net.webp"
     },
     {
       "id": "site-17-2",
       "title": "不死鸟",
       "description": "分享为王",
       "url": "https://iui.su/",
-      "icon": "/icon/iui.su.png"
+      "icon": "/icon/iui.su.webp"
     },
     {
       "id": "site-17-3",
@@ -33,7 +33,7 @@
       "title": "合集网",
       "description": "信息资源大全",
       "url": "https://233heji.com/",
-      "icon": "/icon/233heji.com.png"
+      "icon": "/icon/233heji.com.webp"
     },
     {
       "id": "site-17-6",
@@ -89,21 +89,21 @@
       "title": "免费资源网路社群",
       "description": "台湾免费资源网络社群",
       "url": "https://free.com.tw/",
-      "icon": "/icon/free.com.tw.png"
+      "icon": "/icon/free.com.tw.webp"
     },
     {
       "id": "site-17-14",
       "title": "书签地球",
       "description": "浏览器书签共享平台",
       "url": "https://www.bookmarkearth.cn/",
-      "icon": "/icon/www.bookmarkearth.cn.png"
+      "icon": "/icon/www.bookmarkearth.cn.webp"
     },
     {
       "id": "site-17-15",
       "title": "wikiHow",
       "description": "你可以信赖的万事指南",
       "url": "https://zh.wikihow.com/",
-      "icon": "/icon/zh.wikihow.com.png"
+      "icon": "/icon/zh.wikihow.com.webp"
     },
     {
       "id": "site-17-16",
@@ -124,14 +124,14 @@
       "title": "面向租客的租房导航",
       "description": "轻松找到理想住所",
       "url": "https://yaxiaozu.ababtools.com/",
-      "icon": "/icon/yaxiaozu.ababtools.com.png"
+      "icon": "/icon/yaxiaozu.ababtools.com.webp"
     },
     {
       "id": "site-17-19",
       "title": "挖站否",
       "description": "挖掘建站的乐趣",
       "url": "https://wzfou.com/",
-      "icon": "/icon/wzfou.com.png"
+      "icon": "/icon/wzfou.com.webp"
     },
     {
       "id": "site-17-20",
@@ -152,28 +152,28 @@
       "title": "XTROJAN黑科技",
       "description": "科学上网学习",
       "url": "https://xtrojan.net/",
-      "icon": "/icon/xtrojan.net.png"
+      "icon": "/icon/xtrojan.net.webp"
     },
     {
       "id": "site-17-23",
       "title": "GitHub中文社区",
       "description": "GitHub中文社区",
       "url": "https://github-cn.com/",
-      "icon": "/icon/github-cn.com.png"
+      "icon": "/icon/github-cn.com.webp"
     },
     {
       "id": "site-17-24",
       "title": "HelloGitHub",
       "description": "分享 GitHub 上有趣、入门级的开源项目",
       "url": "https://hellogithub.com/",
-      "icon": "/icon/hellogithub.com.png"
+      "icon": "/icon/hellogithub.com.webp"
     },
     {
       "id": "site-17-25",
       "title": "TopBook",
       "description": "高效生活视频书",
       "url": "https://topbook.cc/",
-      "icon": "/icon/topbook.cc.png"
+      "icon": "/icon/topbook.cc.webp"
     },
     {
       "id": "site-17-26",
@@ -194,7 +194,7 @@
       "title": "Github 严选周刊",
       "description": "每周精选一个高质量开源项目，深度解析其价值与应用场景。",
       "url": "https://github-cn.com/weekly",
-      "icon": "/icon/github-cn.com.png"
+      "icon": "/icon/github-cn.com.webp"
     },
     {
       "id": "site-17-29",
@@ -208,7 +208,7 @@
       "title": "奇趣周刊",
       "description": "奇趣周刊",
       "url": "https://zishu.me/weekly",
-      "icon": "/icon/zishu.me.png"
+      "icon": "/icon/zishu.me.webp"
     },
     {
       "id": "site-17-31",
