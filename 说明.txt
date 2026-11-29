@@ -2213,3 +2213,62 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
 
 ★ 资源版本号同步升到 46（index.html 的 ?v= 与 site-layout.js 的 t= 必须一致），
   否则线上拿到的是缓存里的旧数据（/data/* 缓存 10 分钟）。
+
+二十五、阶段二十八：手机抽屉变窄 + 删掉抽屉标题栏的蓝色书签图标（2026-11-29）
+
+【用户反馈（手机截图）】
+  1. 目录栏右边空的地方太多
+  2. 「书签收藏」旁边那个蓝色书签图标不对，要删掉
+
+【实测出来的尺寸（本地 127.0.0.1:8000，用脚本点开抽屉量的）】
+  抽屉面板宽        288px
+  菜单项最宽        153px（「🌐 WEB资源 16」）
+  菜单项左缘        x=17，右缘 x=170
+  抽屉右缘          x=288
+  → 右边空出       118px  （就是用户圈出来的那一大块）
+
+【抽屉宽度是怎么来的（不是 CSS 写死的）】
+  抽屉面板的 class 是：
+    drawer__dialog drawer__dialog--left w-dvw max-w-72 bg-background p-3 …
+  w-dvw = 宽度 100dvw（手机上等于整个屏宽）
+  max-w-72 = 最大 18rem = 288px  ← 288px 是这么来的
+  桌面 CSS 里那条 .drawer__dialog[data-placement=left]{width:calc(var(--spacing)*80)}
+  （=320px）被这个 max-w-72 盖住了，所以实测 288px。
+  padding 是 p-3 = 12px。
+
+【这次改了两处，都在 site-layout.js】
+  A) 抽屉标题栏的蓝色书签图标删掉，只留「书签收藏」四个字
+     （这个图标是 /images/favicon.svg，跟顶栏那个「藏」字方章不是同一个东西；
+       顶栏方章是 brand__mark，里面是文字「藏」，不受影响）
+     原串：
+       (0,n.jsxs)(em._s.Heading,{className:"flex items-center justify-center px-5 py-3",children:[t,r]})
+     新串：
+       (0,n.jsxs)(em._s.Heading,{className:"flex items-center justify-center px-5 py-3",children:[r]})
+     （t = logo 图标，r = 标题文字；只把 t 从 children 里拿掉）
+
+  B) 抽屉面板宽度 max-w-72 (288px) → max-w-48 (192px)
+     原串："w-dvw max-w-72 bg-background p-3 shadow-2xl ring-1 ring-black/5"
+     新串："w-dvw max-w-48 bg-background p-3 shadow-2xl ring-1 ring-black/5"
+     为什么是 192px：
+       菜单项最宽 153px + 左边 17px = 右缘 170px，
+       抽屉左右内边距各 12px → 至少要 170+12 = 182px，
+       192px（max-w-48 = 12rem）刚好装下，右边还剩 22px 余量。
+     ★ .max-w-48 这个工具类 main.css 里本来就有（Tailwind 编译时生成过），
+       不用另外加 CSS。
+
+  C) 数据版本号 t="46" → t="47"
+
+  D) index.html 静态版本号 ?v=46 → ?v=47（27 处，favicon-zang.svg?v=43 不动）
+
+【实测（本地 127.0.0.1:8000）】
+  - 抽屉宽 192px（原来 288px）
+  - 抽屉标题栏 HTML 里已经没有 <img> 了，只剩 <span>书签收藏</span>
+  - 标题文字 x=48~144，关闭按钮 × x=152~176 → 不重叠
+  - 最宽菜单项 x=17~170，抽屉右边只剩 22px 余量（原来空 118px）
+  - 横向溢出 0，没有东西被挤出抽屉
+  - 桌面常驻侧栏（aside）完全不受影响 —— 抽屉只在手机/窄屏出现
+  - 顶栏那个「藏」字方章照旧在（没动它）
+  - 控制台 0 报错 0 警告
+
+★ 上游重新打包覆盖 site-layout.js 时，A、B、C 三条原串要重新打回去，
+  index.html 的 ?v= 也要跟着升。
