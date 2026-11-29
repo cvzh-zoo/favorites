@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
   <rect x="0" y="0" width="64" height="64" fill="#1e2b45"/>
-  <rect x="4" y="4" width="56" height="56" fill="#ffcf3f"/>
-  <rect x="4" y="4" width="56" height="4" fill="#ffe9a0"/>
-  <rect x="4" y="56" width="56" height="4" fill="#a8721a"/>
+  <rect x="4" y="4" width="56" height="56" fill="#a8d4ff"/>
+  <rect x="4" y="4" width="56" height="4" fill="#cfe6ff"/>
+  <rect x="4" y="56" width="56" height="4" fill="#6f9fd4"/>
   <text x="32" y="45" text-anchor="middle" font-size="34" fill="#1e2b45" font-family="Zpix, &quot;Fusion Pixel 12px&quot;, &quot;ZCOOL KuaiLe&quot;, &quot;Microsoft YaHei&quot;, SimHei, monospace">藏</text>
 </svg>

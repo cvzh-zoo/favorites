@@ -1836,3 +1836,45 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
 ★ 想调快慢 / 换颜色：改 index.html 那段脚本里的 ROTATE_MS（毫秒），
   改颜色改 main.css 里 --fav-tint-1 ~ --fav-tint-10 就行，
   两处都记在这节里，上游重建产物后照着改回去即可。
+
+十八、顶栏方章：藏字保留，底色由黄改淡蓝
+
+用户看完第十六节后明确：藏字还是要的，但方章的黄色底要换成淡蓝。
+（第十六节那次把方章里的「藏」字换成了蓝色书签图标，这一版改回去。）
+
+改动三处：
+  1) site-layout.js：方章内容改回 span + 文字
+     阶段十六的版本：
+       (0,n.jsx)("img",{className:"brand__mark-text",src:p.logo||"/images/favicon.svg",alt:"",width:26,height:26})
+     现在的版本（= 仓库原始那一行）：
+       (0,n.jsx)("span",{className:"brand__mark-text",children:((p.name||"书签收藏").trim().slice(-1))})
+     —— 等于撤掉阶段十六那条 JS 补丁。
+  2) main.css：撤掉阶段十六加的 .brand__mark-text{…26×26…}，
+     改成只改方章自己的底色：
+     .brand__mark{background:#a8d4ff}
+     ★ 不动 --header-yellow 变量本身 —— 那个变量还管着顶栏别处
+       （联系按钮 hover、聚焦描边），一起改会连累一片。
+     ★ 藏字的颜色照旧跟 --header-edge 走：浅色模式藏青 #1e2b45，
+       深色模式近黑 #141a15，落在淡蓝底上都清楚。
+  3) images/favicon-zang.svg：标签页那个像素「藏」小图标也一起换成淡蓝，
+     免得顶栏是蓝的、标签页还是黄的。
+     只按字节替换三个颜色（一个字都没动，「藏」字保持原样）：
+       #ffcf3f（底色）    → #a8d4ff
+       #ffe9a0（顶部高光）→ #cfe6ff
+       #a8721a（底部暗边）→ #6f9fd4
+     ★ /images/* 的缓存是 7 天（_headers 里写的），
+       换了图不改 URL，浏览器会一直拿旧图；
+       所以 index.html 和 data/site-config.json 里的
+       /images/favicon-zang.svg?v=42 都改成 ?v=43。
+       （站点运行时是用 site-config.json 的 favicon 字段去设 <link rel=icon>，
+         静态 <link> 也一起改，两边保持一致。）
+       build.mjs 会把 index.html 里所有 ?v= 换成内容哈希，部署时自动再破一次缓存。
+
+★ 阶段十六那节里写的「方章改成 img」已经作废，以本节为准。
+
+实测（本地 127.0.0.1:8000）：
+  - 方章里是 span，文字 = 藏；底色 rgb(168,212,255) = #a8d4ff
+  - 标签页 favicon 链接 = /images/favicon-zang.svg?v=43
+  - 卡片配色：每个栏目前 10 张 = 10 种不同颜色；
+    不同栏目的前 10 张颜色完全一致（每个栏目都从第 1 档重新开始）
+  - 控制台 0 报错 0 警告；顶栏标题右缘仍是 155px，侧栏对齐没动
