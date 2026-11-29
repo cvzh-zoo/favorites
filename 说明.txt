@@ -1922,3 +1922,46 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
   - 深色模式同样 10 档（深蓝 → 深紫 → 深玫 → 深棕），也没有绿色
   - 图标小块底色 rgb(248,247,243)（浅色）/ rgb(42,42,48)（深色），中性
   - 控制台 0 报错 0 警告；横向溢出 0
+
+二十、推送上线 + 版本号破缓存（重要：CF Pages 现在没跑 build.mjs）
+
+【这次推送了什么】
+  12 个提交一次推上去了（1dcf255 … fbc59b4），
+  远端 main 从 47fe5dd 变成 fbc59b4，Cloudflare Pages 自动重建，
+  线上已经是新版本（已实测）。
+
+【踩到的坑：线上资源被浏览器缓存住了】
+  推完实测线上发现：
+    - 线上 index.html 里静态资源还是 ?v=42
+    - 而 /_next/static/* 的缓存头是
+      Cache-Control: public, max-age=31536000, immutable（_headers 里写的）
+    - 结果：老访客浏览器一直用旧 CSS/JS。
+      新的卡片配色脚本在旧 CSS 里找不到 --fav-tint-* 变量，
+      卡片底色变成透明（实测线上 background-color = rgba(0,0,0,0)），
+      顶栏方章也还是旧黄色。
+  根因：Cloudflare Pages 现在是**直接发布仓库根目录**的，build.mjs 没有跑
+        （build.mjs 只把产物写进 dist/，并把 index.html 里的 ?v= 换成内容哈希）。
+        本文件早先写过「CF Pages 设置：Build command = node build.mjs、
+        Build output directory = dist」，但线上并不是这么跑的。
+
+  这次的处理（提交 fbc59b4）：
+    index.html 里 27 处 ?v=42 → ?v=43
+    site-layout.js 里数据版本 t="42" → t="43"（两处必须一致，build.mjs 会自检）
+  改完再推，线上 index.html 全部 ?v=43，浏览器按新 URL 重新拉。
+  实测线上：CSS 加载的是 main.css?v=43，卡片 10 色正常、方章淡蓝、
+  favicon?v=43、标题「书签收藏」、「显示全部」按钮正常。
+
+★ 以后每次改了 _next/static/** 或 index.html，都要记得手动升版本号，
+  不然老访客会一直看旧样式。升法（两处必须同时改）：
+    index.html：所有 ?v=42 → ?v=43
+    site-layout.js：t="42" → t="43"（数据 JSON 的版本）
+  想省事：要么去 CF Pages 仪表盘把 Build command 设成 node build.mjs、
+  输出目录设成 dist（build.mjs 会自动算内容哈希并改写版本号，以后就不用手动升）；
+  要么每次推送前手动改。
+
+【顺带发现：线上「我的收藏」是空的】
+  仓库里的 data/00我的收藏.json 从第一次提交起就是 {"sites": []}，
+  所以线上那个置顶分类一直只有一个标题、没有卡片，侧栏也没数字。
+  桌面那份有 10 条（cloudflare / vercel / netlify / edgeone / 阿里云 /
+  GitHub / gitee / gitcode / cnb / 哆哆农场），是本地加的，一直没推上去。
+  要不要把桌面这份同步进仓库，等用户决定（别自作主张改他的收藏内容）。
