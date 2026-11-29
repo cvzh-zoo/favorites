@@ -50,6 +50,8 @@
                                         no-store 响应头，浏览器不再缓存资源；
                                         多线程 + 大监听队列，能扛住 21 个 JSON 并发拉取；
                                         加 --open 参数：端口就绪后才自动开浏览器）
+                                        （实测环境：Python 3.15.2 / Windows 10 x64，
+                                          只用标准库，3.7 以上都能跑）
 - serve.mjs                             同一个本地预览服务器的 Node 版（零依赖）。
                                         有些机器根本没装 Python，site-server.py 跑不起来，
                                         而 build.mjs 本来就需要 Node，所以 Node 版反而更通用。
