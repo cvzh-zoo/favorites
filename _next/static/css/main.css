@@ -13,3 +13,10 @@
 body.fav-searching .recent-visits-entrance{display:none!important}
 .fav-search-results .fav-search-empty{padding:28px 12px;color:var(--muted);font-size:14px}
 .fav-search-card-active{outline:3px solid var(--header-yellow);outline-offset:2px}
+
+/* ===== 阶段二十九（2026-11-29）：深色模式下 GitHub 黑色 logo 看不见 ===== */
+/* icon/github.com.svg 是 #24292E 的近黑色标志，而深色模式下图标块底色是
+   #2a2a30 —— 两者几乎同色，看起来就像「没有图标」。
+   全站有 61 张卡片用到它（「我的收藏」里的 GitHub 也是其中一张）。
+   只在深色模式下把它反相成浅色；浅色模式保持原来的纯黑不动。 */
+.dark .site-icon-tile img[src$="/icon/github.com.svg"]{filter:invert(1)}

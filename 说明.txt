@@ -2272,3 +2272,70 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
 
 ★ 上游重新打包覆盖 site-layout.js 时，A、B、C 三条原串要重新打回去，
   index.html 的 ?v= 也要跟着升。
+
+二十六、阶段二十九：「我的收藏」10 个站点补齐图标（2026-11-29）
+
+【起因】
+  用户发来 data/00我的收藏.json，说这 10 个站点的 icon 是空的，
+  让下载对应的图片放进 icon 文件夹。
+
+【现状盘点】
+  全站 586 个站点，只有「我的收藏」这 10 个的 icon 字段是空的，
+  其余 576 个都写好了，格式统一是：
+      "icon": "/icon/<网址的 hostname>.<扩展名>"
+  例如 189.ly93.cc.png / www.pansou.vip.png / lab.magiconch.com.png
+  —— 扩展名跟着图片本身的真实格式走（png 336 个、svg 78 个、jpg 15 个、webp 7 个）。
+
+【图标是怎么抓的】
+  按仓库现有约定，文件名 = 网址的 hostname（含 www / 子域名），
+  扩展名 = 实际拿到的图片格式。取图顺序：
+    1. 页面 HTML 里 <link rel="...icon..."> 声明的图标（优先 rel="icon"，
+       再 apple-touch-icon），按声明顺序逐个试，能下到图片的算数的
+    2. 站点根目录的 /favicon.ico
+    3. 兜底：Google favicon 服务
+  请求要带浏览器 UA，不然有些站会拒绝。
+
+【抓到的 10 个（含来源）】
+  cloudflare  /icon/dash.cloudflare.com.ico     908B   ← /favicon.ico
+  vercel      /icon/vercel.com.ico             15086B  ← /favicon.ico
+  netlify     /icon/app.netlify.com.png         2629B  ← apple-touch-icon 180x180
+  edgeone     /icon/www.tencentcloud.com.ico     949B   ← /favicon.ico?t=…
+  阿里云       /icon/www.alibabacloud.com.png      281B   ← img.alicdn.com 的 32x32
+  GitHub      /icon/github.com.svg               959B   ← github.githubassets.com
+  gitee       /icon/gitee.com.ico              41566B  ← /favicon.ico
+  gitcode     /icon/gitcode.com.png              848B   ← cdn-static.gitcode.com
+  gitcode(cnb)/icon/cnb.cool.svg                1685B  ← /images/favicon.svg
+  哆哆农场     /icon/duoo.966404.xyz.svg          519B  ← /assets/favicon.svg
+  ★ github.com.svg 本来就在仓库里（内容一模一样，没动它），所以实际新增 9 个文件。
+
+【两个卡壳的地方，记录一下下次别再踩】
+  1. vercel.com：一开始 15 秒超时抓不到 HTML，其实 /favicon.ico 是好的
+     （200，image/vnd.microsoft.icon）。超时给到 45 秒就下来了。
+  2. gitcode.com：它的 WAF 对所有非浏览器请求一律回 HTTP 418
+     （连完整浏览器请求头也没用，是按 TLS 指纹拦的）。
+     最后是先用真浏览器打开 gitcode.com，从页面里读出图标地址
+     https://cdn-static.gitcode.com/static/images/logo-favicon.png
+     —— CDN 那个域不拦，才下下来。
+     （顺带发现 gitcode.com 现在是 AtomGit 了，页面标题已经变了。）
+
+【顺带修的一个显示问题：深色模式下 GitHub 黑色 logo 看不见】
+  icon/github.com.svg 是 #24292E 的近黑色标志，
+  而深色模式下图标块底色是 #2a2a30 —— 几乎同色，看起来就像「图标没加载」。
+  全站有 61 张卡片用到它（「我的收藏」里那张 GitHub 也是）。
+  处理：只在深色模式下把它反相成浅色，浅色模式保持原来的纯黑不动。
+      .dark .site-icon-tile img[src$="/icon/github.com.svg"]{filter:invert(1)}
+
+【改了什么】
+  1) icon/ 新增 9 个文件（见上表）
+  2) data/00我的收藏.json：10 条记录的 icon 字段补上路径
+     ★ 格式保持不变：2 空格缩进 + CRLF + 末尾 CRLF + 无 BOM
+       （改之前先做了一次「原样序列化 == 现有文件内容」的核对才动手）
+  3) main.css 末尾追加那条深色模式反相规则
+  4) 版本号：t="48" → t="49"，index.html 的 ?v=48 → ?v=49（27 处）
+     ★ 改过 data/*.json 一定要升版本号，否则线上拿到的是缓存里的旧数据
+
+【实测（本地 127.0.0.1:8000）】
+  - 10 张卡片图标全部加载成功（naturalWidth 都 > 0），没有一张是空块
+  - 全站没有加载失败的图片
+  - 深色模式下 GitHub 图标变成浅色，看得清了
+  - 浅色模式不受影响（规则写在 .dark 下）

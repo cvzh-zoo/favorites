@@ -5,70 +5,70 @@
       "title": "cloudflare",
       "description": "赛博大善人，提供很多免费托管服务",
       "url": "https://dash.cloudflare.com/",
-      "icon": ""
+      "icon": "/icon/dash.cloudflare.com.ico"
     },
     {
       "id": "site-1-2",
       "title": "vercel",
       "description": "部署和托管网络服务",
       "url": "https://vercel.com/",
-      "icon": ""
+      "icon": "/icon/vercel.com.ico"
     },
     {
       "id": "site-1-3",
       "title": "netlify",
       "description": "部署和托管网络服务",
       "url": "https://app.netlify.com/",
-      "icon": ""
+      "icon": "/icon/app.netlify.com.png"
     },
     {
       "id": "site-1-4",
       "title": "edgeone",
       "description": "腾讯边缘加速，安全解决方案",
       "url": "https://www.tencentcloud.com/",
-      "icon": ""
+      "icon": "/icon/www.tencentcloud.com.ico"
     },
     {
       "id": "site-1-5",
       "title": "阿里云",
       "description": "阿里云服务",
       "url": "https://www.alibabacloud.com/",
-      "icon": ""
+      "icon": "/icon/www.alibabacloud.com.png"
     },
     {
       "id": "site-1-6",
       "title": "GitHub",
       "description": "开源社区，各种各样好玩的项目",
       "url": "https://github.com/",
-      "icon": ""
+      "icon": "/icon/github.com.svg"
     },
     {
       "id": "site-1-7",
       "title": "gitee",
       "description": "国内较早的开源社区",
       "url": "https://gitee.com/",
-      "icon": ""
+      "icon": "/icon/gitee.com.ico"
     },
     {
       "id": "site-1-8",
       "title": "gitcode",
       "description": "国内代码托管平台",
       "url": "https://gitcode.com/",
-      "icon": ""
+      "icon": "/icon/gitcode.com.png"
     },
     {
       "id": "site-1-9",
       "title": "gitcode",
       "description": "云端环境构建平台",
       "url": "https://cnb.cool/",
-      "icon": ""
+      "icon": "/icon/cnb.cool.svg"
     },
     {
       "id": "site-1-10",
       "title": "哆哆农场",
       "description": "分享乱七八糟的软件",
       "url": "https://duoo.966404.xyz/",
-      "icon": ""
+      "icon": "/icon/duoo.966404.xyz.svg"
     }
   ]
 }
