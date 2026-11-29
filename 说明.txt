@@ -1645,3 +1645,30 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
    本次一共动了 site-layout.js 两处 + site-config.json 一处，
    原文和改后都写在上面第 1~2 条里，照着换回去就行。
    判据：卡片高度不齐 / 介绍还是 12px = 补丁丢了。
+
+十四、「显示全部 / 收起」按钮从居中移到左侧（2026-11-29 追加）
+
+用户反馈：分类下面的「显示全部」按钮不要放在中间，放左边。
+原来（第九节阶段二十三 + 那条「按钮宽度调整」）的规矩是：
+  按钮宽度 = 卡片单列宽，水平居中放在网格下面。
+现在改成靠左：按钮左边缘和第一列卡片的左边缘对齐。
+
+只改了一处，在 _next/static/css/main.css：
+  原文：.fav-showall{display:block;width:fit-content;max-width:100%;margin:12px auto 0;padding:5px 12px;
+  改成：.fav-showall{display:block;width:fit-content;max-width:100%;margin:12px 0 0;padding:5px 12px;
+  就是 margin 左右 auto 改成 0 —— 居中变靠左。
+  ★ width:fit-content、max-width:100%、字号、3px 硬描边、3px 硬投影全都没动；
+    按钮宽度还是 index.html 里那段脚本按卡片单列宽算出来的（colWidthOf），
+    所以只是位置从中间挪到了左边，宽窄仍然跟一列卡片一样宽。
+
+实测（本地 127.0.0.1:8000，1280 宽视口，19 个分类）：
+  - 19 个按钮左边缘全部 = 174px
+  - 同分类第一列卡片左边缘全部 = 174px（完全对齐，差 0）
+  - 按钮宽 207px = 卡片列宽 207px；按钮高 36px（没变）
+  - 展开/收起照常：显示全部(10 张) -> 收起(26 张) -> 显示全部(10 张)，
+    localStorage 的 fav-cat-open 跟着变（["meitigongju-all"] / []）
+  - 按钮宽度仍跟着列数走（colWidthOf 那套没动）
+
+★ main.css 也是编译产物，从上游重建产物后这条补丁会丢，
+  照着上面的原文/改后换回去就行。
+  判据：按钮又跑回中间去了 = 补丁丢了。
