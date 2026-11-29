@@ -13,6 +13,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# build.mjs 生成的部署产物（dist/ 是 CF Pages 的 Build output，不是源文件）
+dist/
+
 # 注意：site-server.py / 启动站点.bat / 说明.txt 故意保留在仓库里，
 # 这样另一台电脑 clone 下来就能直接双击「启动站点.bat」本地跑。
 # 仓库用 core.autocrlf=false 存原样字节（见 .gitattributes 说明）。

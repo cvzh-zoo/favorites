@@ -1,0 +1,21 @@
+# 书签收藏 —— 爬虫规则
+# 站点：https://favorites.966404.xyz/
+
+User-agent: *
+Allow: /
+
+# 这些是「同一份内容的另一种表示」，收录了只会算重复内容，
+# 对搜索排名没有任何好处，索性不让爬虫碰。
+Disallow: /data/
+Disallow: /_next/
+
+# 本地运维脚本和内部文档，跟站点内容无关。
+# （如果以后启用了 build.mjs，这些文件根本不会上线，这几条就是冗余兜底。）
+Disallow: /tools/
+Disallow: /site-server.py
+Disallow: /启动站点.bat
+Disallow: /双机同步.cmd
+Disallow: /说明.txt
+Disallow: /data/nav-merged-backup.json
+
+Sitemap: https://favorites.966404.xyz/sitemap.xml

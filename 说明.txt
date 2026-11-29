@@ -1,6 +1,14 @@
 书签收藏 站点说明
 ================================
 
+最近调整：2026-11-29 —— 一轮线上实测驱动的优化（详见第十二节）：
+          加 _headers（缓存策略 + 安全头）、_redirects、404.html、
+          robots.txt、sitemap.xml，
+          站内搜索打通（搜本地收藏，搜不到自动回退网页搜索，下拉框仍然不显示），
+          数据 JSON 的时间戳破缓存改成固定版本号，
+          加 build.mjs（自动版本号 + 只把站点要用的文件放进 dist/），
+          运维脚本和内部文档不再挂在公网上
+
 最近调整：2026-11-28 —— 补齐搜索引擎图标、移除访问统计上报、清理冗余文件、
           图标压缩到 96×96、CSS 组件层瘦身、数据去重与描述补全、补充 favicon、
           构建产物文件名改成可读名称、补回当初漏掉的 4 个动态 chunk、
@@ -26,10 +34,18 @@
 - data/00我的收藏.json                   置顶的空分类（只有标题没有站点，作为顶栏符号）
 - data/01媒体工具.json … 19有趣收藏.json  19 个分类的站点明细（每个分类一个小文件，
                                           格式 { "sites": [ … ] }，共 576 个站点）
-- data/nav-merged-backup.json            拆分前那份 168KB 合并版的字节级备份（可删）
+- data/nav-merged-backup.json            拆分前那份 168KB 合并版的字节级备份（可删，
+                                          线上已经用 _redirects / build.mjs 挡住）
 - data/site-config.json                 站点配置（标题、描述、作者、主题、搜索设置等）
 - icon/                                 436 个站点图标（按域名命名，共约 2.0 MB）
 - images/                               20 个搜索引擎图标 + favicon（SVG）
+- _headers                              CF Pages 自定义响应头：缓存策略 + 安全头
+- _redirects                            把本机运维文件从公网上挡住（统一指到 404.html）
+- 404.html                              手写的 404 页（像素风，跟首页同一套配色）
+- robots.txt                            爬虫规则 + 指向 sitemap
+- sitemap.xml                           站点地图（单页结构，只有首页一个 URL）
+- build.mjs                             构建脚本：自动算版本号 + 把站点要用的文件
+                                          挑进 dist/（运维文件留在仓库里不上线）
 - site-server.py                        本地预览服务器（比 python -m http.server 多发
                                         no-store 响应头，浏览器不再缓存资源；
                                         多线程 + 大监听队列，能扛住 21 个 JSON 并发拉取；
@@ -1386,3 +1402,135 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
    git status 一片 LF→CRLF 警告 .gitattributes 里写了 text 规则，改成 -text
    __pycache__ 传上了线         .gitignore 里加 __pycache__/ 和 *.pyc
    两台电脑互相覆盖             pre-push 钩子没装好，在那台电脑上重跑一次 setup-machine.ps1
+
+十二、性能 / SEO / 站内搜索优化（2026-11-29 追加）
+   这一节记录的是「站在线上实测 → 找到问题 → 改完验证」的一轮优化。
+   改动清单在 git 里能逐个看到，这里只讲「为什么这么改」和「以后要注意什么」。
+
+1. 改了什么（新增文件）
+   _headers      CF Pages 自定义响应头。管缓存策略 + 安全头。
+                 放在仓库根目录即可生效，不用改仪表盘。
+   _redirects    把本机运维用的文件从公网上挡住（见第 5 条）。
+   404.html      手写的 404 页（像素风，跟首页同一套配色）。
+                 之前任意不存在的路径都返回 200 + 首页 HTML（软 404），
+                 加了它之后 CF 会用真实的 404 状态码返回这一页。
+   robots.txt    爬虫规则 + 指向 sitemap。
+   sitemap.xml   站点地图（本站是单页结构，只有首页一个 URL）。
+   build.mjs     构建脚本，生成 dist/（见第 4 条）。
+
+2. 缓存策略（_headers）
+   /_next/static/*   max-age=31536000, immutable
+                     URL 带 ?v= 版本号，版本号一变就是全新 URL，
+                     所以永久缓存是安全的。
+   /data/*           max-age=600, stale-while-revalidate=86400
+                     数据经常改，给 10 分钟新鲜期；过期后先用缓存顶着，
+                     后台悄悄更新。这一条把「每次访问重下 22 个 JSON」压成了基本 0。
+   /icon/* /images/* max-age=604800, stale-while-revalidate=86400
+                     图标文件名不带版本号，换图后 URL 不变，
+                     所以不能永久缓存，给 7 天。
+   / /index.html     max-age=0, must-revalidate
+                     首页每次回源校验，改完刷新就看到。
+   顺带补了安全头：HSTS、X-Frame-Options、X-Content-Type-Options、
+   Referrer-Policy、Permissions-Policy。
+   ★ 没加 Content-Security-Policy：这个站有内联脚本（index.html 里塞了
+     三个自定义脚本），还有跨域的搜索建议请求，贸然加 CSP 容易把站点搞挂。
+     想加的话得先把内联脚本外置、并确认建议接口的域名，再逐条放宽。
+
+3. 站内搜索（重点）
+   之前搜索框只是个必应跳转框 —— 搜「切图」页面纹丝不动，
+   因为 enableLocalSearch=false，而它同时是「站内搜索」的开关。
+   第七节 B 里写过：「想要搜站内又要列表里不显示本站，得改代码把两件事拆开」。
+   这次就是把那件事做了。
+
+   改了三处：
+   a) data/site-config.json
+        "defaultEngine": "local"        ← 默认用「站内」引擎
+        "enableLocalSearch": true        ← 打开站内搜索
+        "showEngineSelector": false      ← 保持不变，下拉框仍然不显示
+        engines 数组末尾加了一个 id 为 local 的引擎，url 指向必应
+        （它是「站内没搜到时回退到网页搜索」的落点）
+
+   b) _next/static/chunks/app/site-layout.js  打了一个补丁（见第 6 条）
+        把 Enter 的处理从「本地引擎一律 return」改成
+        「本地有结果才 return，本地没结果就往下走去引擎提交」。
+
+   c) 效果（已在本地实测）：
+        输入框敲「切图」→ 按 ↓ → 浮层列出「九宫格切图 / 媒体工具」
+                          → 回车 → 打开该收藏（v.magiconch.com/sns-image）
+        输入框敲一个站内没有的词 → 直接回车 → 打开必应搜索
+        顶栏布局没变，下拉框没出现，搜索框宽度没变。
+        拼音索引（319KB）是动态 chunk，敲第一个字时才按需加载。
+
+4. build.mjs（构建脚本）
+   仓库根目录就是 CF Pages 的部署目录，所以仓库里每个文件都会被传到公网，
+   包括 site-server.py / 启动站点.bat / tools/ / 说明.txt 这些本机自用文件。
+   build.mjs 把「站点要用的」挑出来放进 dist/，其余留在仓库里给双机协作用。
+
+   它还负责自动算版本号：把 index.html 和 site-layout.js 里的 ?v=42
+   换成内容哈希（比如 62f5e27）。源码里的 ?v=42 保持原样不动，
+   只有产物里的 URL 带哈希。这样内容一改哈希就变、URL 就变，
+   浏览器自然重新下载 —— 不用再靠人工记得把 42 改成 43，
+   也不会出现「JS 是新的、配置是旧的」这种夹生缓存。
+
+   ★ 要让 build.mjs 生效，需要改一次 CF Pages 仪表盘：
+        Build command      : node build.mjs
+        Build output       : dist          （原来是 /）
+        Framework preset   : None
+   不改也能用：CF 照旧把整个仓库当静态目录发出去，功能一模一样，
+   只是运维文件还留在公网上（靠 _redirects 挡），版本号也不会自动更新。
+
+5. 运维文件不再挂公网
+   两条路都上了：
+     - _redirects 把 /说明.txt、/site-server.py、/tools/*、
+       /data/nav-merged-backup.json 这些路径统一指到 404.html。
+     - 启用 build.mjs 之后，这些文件压根不会进 dist/。
+   ★ 说明.txt 里有本机身份（工作电脑/家庭电脑）、双机同步流程等细节。
+     仓库本来就是公开的，所以不算泄密，但把这些当公网文件挂着没意义。
+
+6. site-layout.js 的补丁（★ 最重要的一条，以后重建产物要重新打）
+   ★★ 这个仓库里放的是编译产物，没有源码（见第十节）。
+      下次从上游重新构建产物，这个补丁会丢，必须重新打一遍。
+
+   补丁位置：_next/static/chunks/app/site-layout.js
+   找这一串（压缩后的，全文只有一处）：
+        if(en){el.length>0&&ej(el[Math.max(eh,0)]??el[0]);return}
+   改成：
+        if(en&&el.length>0){ej(el[Math.max(eh,0)]??el[0]);return}
+
+   意思：原来的逻辑是「引擎是本地的就处理完直接 return」，
+   改成「引擎是本地的、而且确实搜到了结果，才 return」。
+   于是本地没搜到时，代码会继续往下走，落到「提交给搜索引擎」那一段，
+   配合 site-config.json 里 id 为 local 的那个引擎（url 指向必应），
+   就实现了「站内优先，搜不到自动去网页搜」。
+
+   同样的道理，如果哪天改版把这段压掉了、或者压缩后写法变了，
+   现象就是：搜本地没结果的词，按回车没有任何反应。
+   回车能打开收藏项、但搜不到时回车没反应 = 补丁丢了。
+
+7. 数据 JSON 的版本号（顺手修的）
+   之前取数据用的是 ?v=${Date.now().toString(36)} —— 每次访问都是一条全新 URL，
+   缓存完全失效，22 个 JSON 每次必重下（实测 45KB / 22 个请求）。
+   现在改成固定的 ?v=42，靠 _headers 的 max-age=600 来控制新鲜度。
+
+8. 这次验证过的点
+   - 任意不存在路径 → 真 404 状态码 + 404.html
+   - /说明.txt、/site-server.py、/tools/* → 404
+   - robots.txt / sitemap.xml → 200 且内容正确
+   - 三类缓存头分别落在 _next/static、data、icon 上
+   - 22 个数据 JSON 全部用同一个版本号
+   - 站内搜索：输入 → ↓ → 回车 → 打开收藏
+   - 网页搜索回退：输入站内没有的词 → 回车 → 打开必应
+   - 顶栏布局、下拉框、分类折叠「显示全部」按钮均未受影响
+
+9. 还没做的（想继续优化可以从这里挑）
+   - 图标统一：现在 336 个 PNG / 78 个 SVG / 15 个 JPG / 7 个 WebP 混用，
+     有几个是网站截图缩略图（不是 logo），一排卡片里看着很跳；
+     另有 6 个图标超过 20KB，最大的 SVG 有 140KB。
+   - vendor-mdx-parser.js（140KB 解压）首屏会加载，但站点里没有 MDX 内容，
+     值得验证能不能剔除。
+   - index.html 里内嵌的 base64 中文字体只有 3.6KB，拆出来意义不大，
+     本次没动。
+   - CF 后台的 Web Analytics 还在自动注入 beacon 脚本
+     （本地产物里没有，线上有，是 CF Pages 加的），
+     跟第四节「移除访问统计上报」的意图冲突，要去仪表盘关掉。
+   - 首页 HTML 目前是 DYNAMIC（没走边缘缓存），可以配一条 Cache Rule。

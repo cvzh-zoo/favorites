@@ -1,0 +1,60 @@
+# Cloudflare Pages 自定义响应头
+#
+# 放在仓库根目录，CF Pages 构建时自动读取，不用改任何仪表盘设置。
+# 文档：https://developers.cloudflare.com/pages/configuration/headers/
+#
+# ★ 规则按路径匹配，越具体的路径优先级越高。
+#   下面第 1 段只设安全头、不设 Cache-Control，
+#   所以不会和后面几段的缓存规则打架。
+
+# ------------------------------------------------------------------
+# 1. 全站通用安全头
+# ------------------------------------------------------------------
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), midi=()
+  # X-XSS-Protection 按 OWASP 现行建议置 0（关掉那个有历史 bug 的旧审计器）
+  X-XSS-Protection: 0
+
+# ------------------------------------------------------------------
+# 2. 构建产物（CSS / JS）—— URL 带 ?v= 版本号，可以永久缓存
+#
+#    版本号一变就是一条全新 URL，浏览器自然重新下载，
+#    所以 immutable 是安全的，不存在「改了文件但用户拿不到」的问题。
+# ------------------------------------------------------------------
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ------------------------------------------------------------------
+# 3. 首页文档 —— 每次都回源校验，保证改完刷新就看到
+# ------------------------------------------------------------------
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ------------------------------------------------------------------
+# 4. 站点数据 JSON —— 内容经常改，给 10 分钟新鲜期
+#
+#    过期之后允许先用缓存里的旧版本顶着（stale-while-revalidate），
+#    后台悄悄去取新的。这一条把「每次访问重下 22 个 JSON」压成了基本 0。
+# ------------------------------------------------------------------
+/data/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+# ------------------------------------------------------------------
+# 5. 图标 —— 文件名不带版本号，换图后 URL 不变
+#
+#    所以不能永久缓存。给 7 天，之后命中旧图也会在后台悄悄更新。
+# ------------------------------------------------------------------
+/icon/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# ------------------------------------------------------------------
+# 6. 搜索引擎图标 / favicon —— 同上，文件名不带版本号
+# ------------------------------------------------------------------
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

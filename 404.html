@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>页面未找到 · 书签收藏</title>
+<meta name="description" content="这个页面不存在"/>
+<!-- 404 页本身没有收录价值，明确告诉搜索引擎别收 -->
+<meta name="robots" content="noindex, follow"/>
+<link rel="icon" type="image/svg+xml" href="/images/favicon-zang.svg?v=42"/>
+<style>
+  /* 配色和主页面对齐：
+     --edge   #1e2b45  硬描边 / 正文墨色
+     --yellow #ffcf3f  品牌方章黄
+     --head   #b7e6b9  顶栏浅绿
+     --bg     #dff0d2  页面底色
+     --cell   #d3e9c4  棋盘格一格 */
+  :root{
+    --edge:#1e2b45;
+    --yellow:#ffcf3f;
+    --ink:#1e2b45;
+    --head:#b7e6b9;
+    --bg:#dff0d2;
+    --cell:#d3e9c4;
+    --muted:#4a5c7d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:repeating-conic-gradient(var(--cell) 0%,var(--cell) 25%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 50%);
+    background-size:24px 24px;
+    display:flex;
+    flex-direction:column;
+    min-height:100dvh;
+  }
+
+  /* 顶栏：实底 + 4px 硬边 + 斜格纹理，和首页完全一致 */
+  header{
+    flex:none;
+    height:70px;
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    background-color:var(--head);
+    border-bottom:4px solid var(--edge);
+    background-image:
+      linear-gradient(45deg,rgba(30,43,69,.055) 25%,rgba(0,0,0,0) 25%),
+      linear-gradient(-45deg,rgba(30,43,69,.055) 25%,rgba(0,0,0,0) 25%),
+      linear-gradient(45deg,rgba(0,0,0,0) 75%,rgba(30,43,69,.055) 75%),
+      linear-gradient(-45deg,rgba(0,0,0,0) 75%,rgba(30,43,69,.055) 75%);
+    background-size:24px 24px;
+    background-position:0 0,0 12px,12px -12px,-12px 0;
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    font-size:22px;
+    font-weight:700;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  /* 直角黄方章 —— 和首页 logo 同一个样式 */
+  .brand__mark{
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:40px;
+    font-size:20px;
+    font-weight:700;
+    line-height:1;
+    color:var(--ink);
+    background:var(--yellow);
+    border:3px solid var(--edge);
+    box-shadow:4px 4px 0 var(--edge);
+  }
+
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    padding:48px 24px 64px;
+    text-align:center;
+  }
+  .code{
+    font-size:88px;
+    line-height:1;
+    font-weight:800;
+    letter-spacing:4px;
+    color:var(--ink);
+    text-shadow:4px 4px 0 var(--yellow);
+  }
+  .msg{font-size:18px;font-weight:700}
+  .hint{
+    font-size:14px;
+    line-height:1.8;
+    color:var(--muted);
+    max-width:420px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    padding:12px 24px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--ink);
+    text-decoration:none;
+    background:var(--yellow);
+    border:3px solid var(--edge);
+    box-shadow:4px 4px 0 var(--edge);
+    transition:transform .12s steps(2,end),box-shadow .12s steps(2,end);
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+
+  @media (max-width:480px){
+    header{height:60px;padding:0 14px}
+    .brand{font-size:18px;gap:10px}
+    .brand__mark{width:40px;height:34px;font-size:17px}
+    .code{font-size:64px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <span class="brand__mark" aria-hidden="true">藏</span>
+    <span class="brand__name">书签收藏</span>
+  </a>
+</header>
+
+<main>
+  <div class="code">404</div>
+  <div class="msg">这个页面不存在</div>
+  <p class="hint">
+    你要找的地址可能写错了，或者已经被挪走。<br/>
+    收藏夹还在原地，回首页继续逛吧。
+  </p>
+  <a class="btn" href="/">← 回到首页</a>
+</main>
+</body>
+</html>

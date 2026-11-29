@@ -23,8 +23,8 @@
     "icon": "/images/github.svg"
   },
   "search": {
-    "defaultEngine": "bing",
-    "enableLocalSearch": false,
+    "defaultEngine": "local",
+    "enableLocalSearch": true,
     "showEngineSelector": false,
     "enableSuggestion": true,
     "enableTabFocus": true,
@@ -143,6 +143,12 @@
         "name": "V2EX",
         "icon": "/images/v2ex.svg",
         "url": "https://www.sov2ex.com/?q={query}"
+      },
+      {
+        "id": "local",
+        "name": "网页搜索",
+        "icon": "/images/bing.svg",
+        "url": "https://www.bing.com/search?q={query}"
       }
     ]
   },

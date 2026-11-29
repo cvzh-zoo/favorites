@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  书签收藏站点地图
+
+  这个站是单页结构：20 个分类全部渲染在首页上，
+  分类之间用锚点跳转，没有独立的分类页，
+  所以这里只列首页一个 URL。
+
+  lastmod 每次加书签时手动改成当天日期就行。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://favorites.966404.xyz/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
