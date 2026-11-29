@@ -1712,3 +1712,78 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
 
 ★ 以后同步本地与仓库时，data/nav.json 以桌面那份为准，
   不要用仓库那份去覆盖它 —— 他会自己改这个文件。
+
+十六、抽屉侧栏「分类名 ↔ 数量徽章」贴紧 + 顶栏方章换成书签图标
+
+这轮是用户拿手机浏览器的截图提的两个问题：
+  1) 左侧目录栏（手机上就是收进抽屉的那一栏）里，
+     分类名和右边的数量徽章离得太远 ——「媒体工具」和「26」中间空了 170px。
+  2) 顶栏左上角方章里是个「藏」字，用户要的是图标。
+
+【问题 1：抽屉里数量徽章离分类名太远】
+  根因找到了：手机上的目录栏是收进抽屉的那一栏，它的列表项不在 <aside> 里，
+  而阶段十五/十六那几条收紧侧栏的规则全都只写给 aside
+  （aside .list-box-item…），一条都没命中，抽屉里走的是 Tailwind 默认：
+    - 分类名 span = flex-1 → 独占剩余空间（160px）
+    - 数量徽章 span = ml-auto → 被顶到抽屉最右边
+  抽屉面板 288px 宽，分类名在 x=59、徽章在 x=229 → 中间空了 170px。
+  桌面常驻侧栏不受影响（那边本来就是 aside，徽章本来就紧跟分类名）。
+
+  改法（main.css 末尾追加，三条，只作用于 .drawer__dialog）：
+    .drawer__dialog .list-box-item{width:fit-content;max-width:100%}
+    .drawer__dialog .list-box-item>span.flex-1{flex:0 1 auto}
+    .drawer__dialog .list-box-item>span.ml-auto{margin-left:0}
+  - width:fit-content → 选中项的深色底板贴合内容，
+    和桌面侧栏一样（桌面那边本来就是 fit-content），不再是一整条长底板
+  - flex-1 → 0 1 auto → 分类名宽度改成「文字实际宽度」
+    （仍保留 shrink，名字太长照旧 truncate）
+  - ml-auto → 0 → 数量徽章不再被顶到最右，紧跟在分类名后面
+  原来 gap-2.5（10px）不变，所以分类名和数字之间正好留 10px。
+
+【问题 2：顶栏方章里的「藏」字】
+  先查清楚了一件重要的事：本地和线上完全一致，不是渲染差异。
+    - 线上 /_next/static/chunks/app/site-layout.js 的品牌标记代码，
+      和本地一字不差
+    - 线上 data/site-config.json 的 name = 书签收藏
+    - 两边的 main.css 里都没有 .brand__mark-text 这条规则
+  也就是说「藏」是 brand__mark-text 这个 span 里的文字，
+  取的是 site-config.json 的 name 的最后一个字 —— 线上也是这个「藏」字。
+  用户截图里看到的蓝色书签图标是**抽屉标题栏**的图标
+  （.drawer__dialog 里那张 /images/favicon.svg，和标签页 favicon 同一个文件），
+  站点自己的顶栏方章在抽屉后面，被遮住了。
+  用户的意思是：顶栏方章里应该是图标，不该是个「藏」字。
+
+  改法：
+  1) site-layout.js（1 行）：
+     原文：(0,n.jsx)("span",{className:"brand__mark-text",children:((p.name||"书签收藏").trim().slice(-1))})
+     改成：(0,n.jsx)("img",{className:"brand__mark-text",src:p.logo||"/images/favicon.svg",alt:"",width:26,height:26})
+     - p 就是 branding，里头有 name 和 logo 两个字段，
+       logo 来自 site-config.json 的 logo = /images/favicon.svg
+     - 原来的 span 换成 img，图片直接用配置里的 logo，
+       跟抽屉标题栏用的是同一张图，顶栏和抽屉就对上了
+  2) main.css 末尾追加：
+     .brand__mark-text{display:block;width:26px;height:26px}
+  ★ 方章本身（48×40、黄色、3px 硬描边、4px 硬投影、右下角月/日徽章）
+    一个像素都没动 —— 阶段十二/十七算出来的对齐关系
+    （顶栏标题右缘 154.5px = 侧栏分隔线位置）全部照旧。
+  ★ 方章同时是「切换深浅色主题」的按钮，改的是里面的内容，行为不变。
+
+实测（本地 127.0.0.1:8000）：
+  抽屉（390px 视口）：
+  - 面板 288px 不变；分类名 x=59（宽 56 = 文字实际宽度）
+  - 数量徽章 x=125 → 分类名和数字之间正好 10px（原来隔了 170px）
+  - 列表项整组宽度 150px（贴合内容），选中底板也贴合，和桌面侧栏一致
+  - 横向溢出 0
+  顶栏：
+  - 方章位置尺寸没变（x=8、宽 48），里面的内容从「藏」字换成
+    26×26 的 /images/favicon.svg 书签图标
+  - 「书签收藏」四字右缘仍是 155px（= 154.5），侧栏分隔线对齐照旧
+  回归：
+  - 主题切换（方章按钮）正常：亮 → 暗 → 亮
+  - 站内搜索正常：输入「切图」出「九九宫格切图将图片分割成九张图」
+  - 控制台 0 报错 0 警告；桌面 1280px 无横向溢出
+
+★ main.css / site-layout.js 都是编译产物，从上游重建产物后这两条补丁会丢，
+  照着上面的「原文 / 改成」换回去就行。
+  判据：抽屉里的数字又跑回最右边 = CSS 那条补丁丢了；
+        顶栏方章里又冒出「藏」字 = JS 那条补丁丢了。
