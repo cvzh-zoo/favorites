@@ -175,4 +175,85 @@
     }
   })();
 })();
+</script>
+<script>
+/* ===== 阶段二十五（2026-11-29）：卡片底色 10 档淡色 + 自动轮换 =====
+   卡片原来是纯白，整片白太单调。
+   这里给正文卡片和「最近访问」卡片按顺序套 10 档淡色：
+     每个网格（每个分类）都从第 1 档重新开始
+     → 5 列排下来正好「一行 5 色、两行 10 色」，彩虹一样往下排。
+   颜色值放在 main.css 的 --fav-tint-1 ~ --fav-tint-10，
+   深色模式有一套对应的暗色值，切换主题自动跟着变。
+   「自动更新」：每 60 秒整体往后挪一档（10 档循环），
+   轮到的档位记在 localStorage（fav-tint-offset），
+   所以下次打开是接着上一轮继续排，不会每次都一模一样。 */
+(function () {
+  var TINTS = 10;
+  var KEY = "fav-tint-offset";
+  var ROTATE_MS = 60000;
+  var GRIDS = ".category-anchor .grid.gap-3,.recent-visits-entrance .grid.gap-3";
+  var CARDS = ".site-compact-card-motion,.site-preview-card-motion";
+  var offset = 0, lastCount = -1, timer = 0;
+
+  try { offset = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) {}
+  offset = ((offset % TINTS) + TINTS) % TINTS;
+
+  function tint(i) {
+    return "var(--fav-tint-" + (((i + offset) % TINTS) + 1) + ")";
+  }
+
+  function paint() {
+    var done = [];
+    var grids = document.querySelectorAll(GRIDS);
+    for (var g = 0; g < grids.length; g++) {
+      var kids = grids[g].children;
+      for (var i = 0; i < kids.length; i++) {
+        var cards = kids[i].querySelectorAll(CARDS);
+        for (var c = 0; c < cards.length; c++) {
+          cards[c].style.setProperty("background-color", tint(i));
+          done.push(cards[c]);
+        }
+      }
+    }
+    /* 不在网格里的卡片（以后新加的模块）按出现顺序补上 */
+    var all = document.querySelectorAll(CARDS);
+    var j = 0;
+    for (var k = 0; k < all.length; k++) {
+      if (done.indexOf(all[k]) < 0) {
+        all[k].style.setProperty("background-color", tint(j));
+        j++;
+      }
+    }
+    lastCount = all.length;
+  }
+
+  function later(fn, ms) { clearTimeout(timer); timer = setTimeout(fn, ms); }
+
+  function rotate() {
+    offset = (offset + 1) % TINTS;
+    try { localStorage.setItem(KEY, String(offset)); } catch (e) {}
+    paint();
+  }
+
+  /* React 把卡片渲染出来 / 重渲染时补一次 */
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () {
+      if (document.querySelectorAll(CARDS).length !== lastCount) later(paint, 120);
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  /* 自动更新：每 60 秒往后挪一档，页面在后台时不算 */
+  setInterval(function () { if (!document.hidden) rotate(); }, ROTATE_MS);
+
+  /* 首屏是 loading 占位，要等 React 把卡片渲染出来 */
+  var tries = 0;
+  (function boot() {
+    paint();
+    if (document.querySelectorAll(CARDS).length === 0 && tries < 40) {
+      tries++;
+      setTimeout(boot, 150);
+    }
+  })();
+})();
 </script></body></html>
