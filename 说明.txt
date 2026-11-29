@@ -1575,14 +1575,17 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
      改了要同步 nav.json 的 file 字段和文档多处引用，先不动。
    改完后整页再没有「我的收藏」四个字（实测 anyOldName = false）。
 
-十三、条目卡片：字号大一号 + 卡片高度固定（2026-11-29 追加）
 
-这个需求来回了两轮：
+十三、条目卡片：字号大一号 + 卡片高度固定 126px（2026-11-29 追加）
+
+这个需求来回了三轮：
   第一轮：介绍文字被截断、没有往下换行，下面空着一块没用上，
           希望介绍铺满整张卡片，字号大两号。
   第二轮（看过第一轮的效果后）：字号还是大一号吧，
           条目高度固定，介绍多的就不显示了。
-  最终按第二轮来。
+  第三轮（看过第二轮的效果后）：条目框还是高，再拉低点，
+          差不多能塞三行字的样子。
+  最终按第三轮来。
 
 先量了现状（1280 宽视口，浏览器里量）：
   - 网格 5 列，每张卡片 206.9 宽
@@ -1596,9 +1599,12 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
    位置：_next/static/chunks/app/site-layout.js，正文网格卡片（function tt）
 
    标题 原文：r=(0,n.jsx)("div",{className:"truncate text-sm font-medium",children:d.title})
-   标题 改成：r=(0,n.jsx)("div",{className:"line-clamp-2 text-base font-medium",children:d.title})
+   标题 改成：r=(0,n.jsx)("div",{className:"line-clamp-2 text-base font-medium leading-tight",children:d.title})
      - 单行 truncate 改成最多两行：16px 单行会让 19 个标题出省略号，
        改成两行以后一个标题都不丢（实测标题截断 0 个）
+     - 加 leading-tight：16px 的行高从 24px 压到 20px，
+       两行标题正好 40px = 图标高度，标题行高度就恒定了，
+       标题几行都不会把卡片顶高（见第 2 条）
 
    介绍 原文：a=(0,n.jsx)("div",{className:"line-clamp-2 text-xs text-muted",children:d.description})
    介绍 改成：a=(0,n.jsx)("div",{className:"text-sm text-muted",style:{display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden",height:"60px"},children:d.description})
@@ -1612,39 +1618,49 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
      多出来的 8px 会把第 4 行露出半行（实测过，很难看）。
      把框高钉死到 60px 以后，第 4 行就干净地只剩一个省略号。
 
-2. 卡片高度固定 146px
-   site-config.json：layout.cardHeight 由 "128px" 改成 "146px"
+2. 卡片高度固定 126px（第三轮从 146px 压下来的）
+   site-config.json：layout.cardHeight 由 "128px" 改成 "126px"
      （这个值是原样写进 grid-auto-rows 的）
-   site-layout.js：卡片容器要带 h-full 才会占满网格行
-     te=`site-compact-card-motion pointer-events-none flex h-full flex-col gap-2 p-3
+   site-layout.js：卡片容器
+     原文：te=`site-compact-card-motion pointer-events-none flex h-full flex-col gap-2 p-3
+     改成：te=`site-compact-card-motion pointer-events-none flex h-full flex-col gap-1 p-2
+     - 内边距 p-3(12px) → p-2(8px)，上下各省 4px
+     - 标题行与介绍之间 gap-2(8px) → gap-1(4px)，省 4px
 
-   146px 是这么算出来的：
-     3px 描边 + 12px 内边距 + 40px 标题行 + 8px 间距 + 60px 介绍(3行)
-     + 12px 内边距 + 3px 描边 = 138px
-     标题占两行时高 48px，再加 8px = 146px
-     实测 84 张卡片标题占两行、502 张占一行；
-     占一行的那 502 张，介绍框下面多 8px 空白
+   126px 是这么算出来的（一点额外空隙都不剩）：
+     3px 描边 + 8px 内边距 + 40px 标题行 + 4px 间距 + 60px 介绍(3行)
+     + 8px 内边距 + 3px 描边 = 126px
+     标题行恒为 40px：图标 40px，标题一行 20px / 两行 40px（leading-tight），
+     两种情况都不超过图标高度，所以标题几行都不影响卡片高度。
 
    ★ 中间试过把 cardHeight 改成 "auto"（卡片高度跟着文字走），
      那样每张卡片都严丝合缝、一点空白不留，
      但同一行里卡片高矮不齐、参差着看别扭，
      按用户要求又换回固定高度。
+   ★ 想再矮就只能动图标尺寸（40px → 32px）并且把标题改回单行，
+     但那会让 19 个标题重新出省略号，所以没动。
 
-3. 实测结果（本地 127.0.0.1:8000，586 张卡片全量量）
-   - 卡片高度：586 张全部 146px，一个不差
-   - 介绍框高度：586 张全部 60px
-   - 介绍字号 14px、行高 20px；标题字号 16px
-   - 介绍超过 3 行的只有 2 张（带省略号），其余 584 张完整显示
+3. 实测结果（本地 127.0.0.1:8000，587 张卡片全量量）
+   - 卡片高度：587 张全部 126px，一个不差
+   - 标题行高度：587 张全部 40px（540 张标题一行、47 张两行，高度一样）
+   - 介绍框高度：587 张全部 60px
+   - 介绍框下沿到卡片下边缘：全部 11px（3px 描边 + 8px 内边距），
+     也就是介绍框底下一点额外空白都没有
+   - 介绍字号 14px、行高 20px；标题字号 16px、行高 20px
+   - 介绍超过 3 行的只有 1 张（带省略号），其余 586 张完整显示
    - 标题被截断 0 个、介绍横向溢出 0 个、文字溢出卡片外 0 个
    - 站内搜索回归：输入「切图」→ ↓ → 出「九宫格切图 / 媒体工具」等结果，正常
+   - 控制台 0 报错 0 警告
    ★ 分类里的卡片是按视口懒渲染的，视口外的卡片外层 a 标签是 display:none，
      量之前要先把 a.site-card-hover-region 的 display:none 放开，
      否则只会量到当前分类那 200 张。
+   ★ 这里量到 587 而不是 586，是因为桌面那份 data/00我的收藏.json
+     多了 10 条本地测试数据。
 
 4. 这次要重新打的补丁（★ 从上游重建产物后会丢）
-   本次一共动了 site-layout.js 两处 + site-config.json 一处，
+   本次一共动了 site-layout.js 三处 + site-config.json 一处，
    原文和改后都写在上面第 1~2 条里，照着换回去就行。
-   判据：卡片高度不齐 / 介绍还是 12px = 补丁丢了。
+   判据：卡片高度不是 126px / 介绍还是 12px / 标题占两行时卡片被顶高 = 补丁丢了。
 
 十四、「显示全部 / 收起」按钮从居中移到左侧（2026-11-29 追加）
 
@@ -1672,3 +1688,27 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
 ★ main.css 也是编译产物，从上游重建产物后这条补丁会丢，
   照着上面的原文/改后换回去就行。
   判据：按钮又跑回中间去了 = 补丁丢了。
+
+十五、侧栏分类名回到「我的收藏」（用户本地手改，已同步进仓库）
+
+第十二节第 10 条那次「标题统一」，当时把三处都改成了「书签收藏」：
+  - index.html 的静态 <title>（浏览器标签页）
+  - site-layout.js 里 document.title 的兜底值
+  - data/nav.json 里置顶分类的显示名
+用户后来在桌面那份 data/nav.json 里，把分类名又手改回了「我的收藏」，
+说明他要改的其实只是顶栏（标签页标题），侧栏分类名要保留「我的收藏」。
+
+现在按他本地那份为准，把仓库里的 data/nav.json 也改成同样的内容：
+  categories[0].name: 「书签收藏」→「我的收藏」
+  ★ 只动这一个字段，children[0].name（书签收藏）和
+    description（置顶的常用站点）保持不变。
+  ★ 分类 id 仍然是 wodeshoucang / wodeshoucang-all，
+    数据文件名仍然是 00我的收藏.json —— 这俩是内部标识，没动。
+
+改完的效果：
+  - 浏览器标签页标题 = 书签收藏（顶栏，还是他要的）
+  - 左侧第一个分类显示 = 我的收藏（他手改的）
+  - 左上角品牌字 = 书签收藏（取自 site-config.json 的 name/title）
+
+★ 以后同步本地与仓库时，data/nav.json 以桌面那份为准，
+  不要用仓库那份去覆盖它 —— 他会自己改这个文件。
