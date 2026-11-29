@@ -1,189 +1,189 @@
 {
   "sites": [
     {
-      "id": "site-10-0",
+      "id": "site-12-1",
       "title": "WinNew",
       "description": " 从微软服务器获取最新原版镜像",
       "url": "https://winnew.cn/",
       "icon": "/icon/winnew.cn.png"
     },
     {
-      "id": "site-10-1",
+      "id": "site-12-2",
       "title": "UUP dump",
       "description": "轻松地从微软更新服务器下载 UUP 文件",
       "url": "https://uupdump.net/",
       "icon": "/icon/uupdump.net.svg"
     },
     {
-      "id": "site-10-2",
+      "id": "site-12-3",
       "title": "MSDN",
       "description": "Windows 原版镜像、软件",
       "url": "https://msdn.itellyou.cn/",
       "icon": "/icon/msdn.itellyou.cn.png"
     },
     {
-      "id": "site-10-3",
+      "id": "site-12-4",
       "title": "NEXT",
       "description": "Windows、Linux 原版镜像、软件",
       "url": "https://next.itellyou.cn/",
       "icon": "/icon/next.itellyou.cn.png"
     },
     {
-      "id": "site-10-4",
+      "id": "site-12-5",
       "title": "系统库",
       "description": "致力于原版Windows生态服务",
       "url": "https://www.xitongku.com/h5/",
       "icon": "/icon/www.xitongku.com.png"
     },
     {
-      "id": "site-10-5",
+      "id": "site-12-6",
       "title": "Ventoy",
       "description": "多系统多镜像启动盘",
       "url": "https://www.ventoy.net/cn/",
       "icon": "/icon/www.ventoy.net.png"
     },
     {
-      "id": "site-10-6",
+      "id": "site-12-7",
       "title": "PVE",
       "description": "Proxmox VE，在同环境同时跑任意多个系统",
       "url": "https://www.iplaysoft.com/pve.html",
       "icon": "/icon/www.iplaysoft.com.png"
     },
     {
-      "id": "site-10-7",
+      "id": "site-12-8",
       "title": "Edgeless",
       "description": "强大而优雅的半开源PE工具",
       "url": "https://home.edgeless.top/",
       "icon": "/icon/home.edgeless.top.png"
     },
     {
-      "id": "site-10-8",
+      "id": "site-12-9",
       "title": "FirPE Project",
       "description": "最适合年轻人的PE",
       "url": "https://firpe.cn/",
       "icon": "/icon/firpe.cn.png"
     },
     {
-      "id": "site-10-9",
+      "id": "site-12-10",
       "title": "HotPE",
       "description": "一个纯净、强大、优雅的PE工具箱",
       "url": "https://www.hotpe.top/",
       "icon": "/icon/www.hotpe.top.png"
     },
     {
-      "id": "site-10-10",
+      "id": "site-12-11",
       "title": "SysRi",
       "description": "一个纯净、强大、易用的系统重装工具",
       "url": "https://sysri.cn/",
       "icon": "/icon/sysri.cn.png"
     },
     {
-      "id": "site-10-11",
+      "id": "site-12-12",
       "title": "Android x86",
       "description": "Android x86 镜像",
       "url": "https://www.android-x86.org/releases.html",
       "icon": "/icon/www.android-x86.org.png"
     },
     {
-      "id": "site-10-12",
+      "id": "site-12-13",
       "title": "Bliss OS For PC",
       "description": "内置KernelSU的Android x86系统",
       "url": "https://blissos.org/",
       "icon": "/icon/blissos.org.png"
     },
     {
-      "id": "site-10-13",
+      "id": "site-12-14",
       "title": "黑苹果",
       "description": "MacOS镜像",
       "url": "https://mackext.com/category/macos/",
       "icon": "/icon/mackext.com.svg"
     },
     {
-      "id": "site-10-14",
+      "id": "site-12-15",
       "title": "阿里巴巴开源镜像站",
       "description": "阿里巴巴开源镜像站",
       "url": "https://mirrors.aliyun.com/",
       "icon": "/icon/mirrors.aliyun.com.png"
     },
     {
-      "id": "site-10-15",
+      "id": "site-12-16",
       "title": "清华大学开源镜像站",
       "description": "清华大学开源镜像站",
       "url": "https://mirrors.tuna.tsinghua.edu.cn/",
       "icon": "/icon/mirrors.tuna.tsinghua.edu.cn.png"
     },
     {
-      "id": "site-10-16",
+      "id": "site-12-17",
       "title": "中科大开源镜像站",
       "description": "中科大开源镜像站",
       "url": "https://mirrors.ustc.edu.cn/",
       "icon": "/icon/mirrors.ustc.edu.cn.png"
     },
     {
-      "id": "site-10-17",
+      "id": "site-12-18",
       "title": "镜像站汇总 ①",
       "description": "镜像站合集",
       "url": "https://i.pixcat.cn/jing-xiang-zhan-hui-zong",
       "icon": "/icon/i.pixcat.cn.png"
     },
     {
-      "id": "site-10-18",
+      "id": "site-12-19",
       "title": "镜像站汇总 ②",
       "description": "Docker、Huggingface、NPM 镜像",
       "url": "https://iui.su/3635/",
       "icon": "/icon/iui.su.png"
     },
     {
-      "id": "site-10-19",
+      "id": "site-12-20",
       "title": "雨夜回廊的系统资源整理",
       "description": "优质的操作系统相关工具整理列表",
       "url": "https://myql.eu.org/article/%E7%B3%BB%E7%BB%9F",
       "icon": "/icon/myql.eu.org.png"
     },
     {
-      "id": "site-10-20",
+      "id": "site-12-21",
       "title": "前端公共库汇总",
       "description": "前端JS、CSS静态资源公共库，含评测及推荐",
       "url": "https://51.ruyo.net/12387.html",
       "icon": "/icon/51.ruyo.net.png"
     },
     {
-      "id": "site-10-21",
+      "id": "site-12-22",
       "title": "Docker镜像加速 ①",
       "description": "Docker Hub加速",
       "url": "https://51.ruyo.net/18416.html",
       "icon": "/icon/51.ruyo.net.png"
     },
     {
-      "id": "site-10-22",
+      "id": "site-12-23",
       "title": "Docker镜像加速 ②",
       "description": "Docker Hub加速",
       "url": "https://www.wangdu.site/course/2109.html",
       "icon": "/icon/www.wangdu.site.png"
     },
     {
-      "id": "site-10-23",
+      "id": "site-12-24",
       "title": "HF-Mirror",
       "description": "Huggingface 镜像站",
       "url": "https://hf-mirror.com/",
       "icon": "/icon/hf-mirror.com.png"
     },
     {
-      "id": "site-10-24",
+      "id": "site-12-25",
       "title": "ClawHub 镜像站",
       "description": "ClawHub 中国官方镜像站，由火山引擎提供支持",
       "url": "https://cn.clawhub-mirror.com/",
       "icon": "/icon/cn.clawhub-mirror.com.png"
     },
     {
-      "id": "site-10-25",
+      "id": "site-12-26",
       "title": "FydeOS",
       "description": "基于 Chrome OS，同时支持安卓与Linux应用",
       "url": "https://fydeos.com/",
       "icon": "/icon/fydeos.com.png"
     },
     {
-      "id": "site-10-26",
+      "id": "site-12-27",
       "title": "AnduinOS",
       "description": "Win11 皮肤主题的 Ubuntu 系统",
       "url": "https://www.anduinos.com/",
