@@ -50,8 +50,17 @@
                                         no-store 响应头，浏览器不再缓存资源；
                                         多线程 + 大监听队列，能扛住 21 个 JSON 并发拉取；
                                         加 --open 参数：端口就绪后才自动开浏览器）
+- serve.mjs                             同一个本地预览服务器的 Node 版（零依赖）。
+                                        有些机器根本没装 Python，site-server.py 跑不起来，
+                                        而 build.mjs 本来就需要 Node，所以 Node 版反而更通用。
+                                        行为和 site-server.py 一致：no-store 响应头、
+                                        并发处理、--open 自动开浏览器、
+                                        端口被本站占着返回退出码 2、被别人占着返回 3、
+                                        找不到的文件返回 404.html。
 - 启动站点.bat                          一键起本地服务（等服务就绪后再自动打开浏览器；
-                                        端口被别人占着会如实说明，不会偷偷接管）
+                                        端口被别人占着会如实说明，不会偷偷接管；
+                                        自动挑解释器：有 Python 用 site-server.py，
+                                        没有就用 serve.mjs，两个都没有才报错）
 - README.md                             仓库说明（远端原有，内容就是仓库标题）
 - .gitignore                            Git 忽略规则（排除 __pycache__、.machine 等）
 - .gitattributes                        换行符与二进制声明（保证仓库＝本地＝线上字节一致）
@@ -67,8 +76,11 @@
 
 二、怎么用
 方式一：双击 启动站点.bat（自动起服务并打开浏览器，关闭黑窗口即停止）
+        脚本会自动挑解释器：有 Python 用 site-server.py，没有就用 serve.mjs，
+        两个都没有才会报错并告诉你去哪儿下载。
 方式二：在本目录执行 python -m http.server 8000 --bind 127.0.0.1
         再访问 http://127.0.0.1:8000/
+        （没装 Python 就把 python 换成 node，命令是 node serve.mjs 8000）
 
 页面读取 /data/site-config.json 与 /data/nav.json（框架），再按框架里的 file 字段
 并行去读 data/00我的收藏.json … data/19有趣收藏.json 这 20 个分类文件并合并，
@@ -77,8 +89,9 @@
 页面会一直停在加载状态。
 
 改成代码后，普通刷新（F5）就能看到最新效果，不用再按 Ctrl+F5 强刷。
-原因：启动站点.bat 现在调用的是 site-server.py，它给每个响应都加了
-Cache-Control: no-store，浏览器不会缓存 CSS / chunk / JSON。
+原因：启动站点.bat 现在调用的是 site-server.py / serve.mjs，
+它们给每个响应都加了 Cache-Control: no-store，
+浏览器不会缓存 CSS / chunk / JSON。
 （以前用 python -m http.server 时它不发这个头，浏览器会把旧文件缓存住，
 改完看起来"没生效"，实际上代码早就改了 —— 这就是常见的那个坑。）
 如果改用别的服务器预览，index.html 里 28 个资源引用都带了 ?v=42，
@@ -93,7 +106,10 @@ Cache-Control: no-store，浏览器不会缓存 CSS / chunk / JSON。
 直接编辑 data/nav.json（categories → children → sites，字段 id/title/description/url/icon）
 与 data/site-config.json（title/description/author/themeMode/search/favicon 等），
 保存后在浏览器按 Ctrl+F5 强刷即可生效。
-（site-config.json 是带时间戳请求的，改完普通刷新就生效，不用强刷。）
+（本地服务器发的是 no-store，所以普通刷新就够了。
+线上数据 JSON 现在带的是固定版本号 ?v=42，缓存 10 分钟，
+所以线上改完可能要等最多 10 分钟才生效；
+想立刻生效就把 site-layout.js 里的 t="42" 和 index.html 里的 ?v=42 一起改大一号。）
 
 「最近访问」最多显示几个，在 site-config.json 的**顶层**改：
   "recentVisitsMax": 10,     ← 现在是 10，站点默认是 20

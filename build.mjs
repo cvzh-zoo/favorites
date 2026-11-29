@@ -51,6 +51,7 @@ const DEPLOY_DATA_EXCLUDE = ["nav-merged-backup.json"];
 /* 留在仓库里、不上线的东西（供双机协作和本地预览使用） */
 const KEEP_LOCAL = [
   "site-server.py",
+  "serve.mjs",
   "启动站点.bat",
   "双机同步.cmd",
   "tools",
