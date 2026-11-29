@@ -1575,66 +1575,73 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
      改了要同步 nav.json 的 file 字段和文档多处引用，先不动。
    改完后整页再没有「我的收藏」四个字（实测 anyOldName = false）。
 
-十三、条目卡片：介绍文字铺满整张卡片 + 字号大两号（2026-11-29 追加）
+十三、条目卡片：字号大一号 + 卡片高度固定（2026-11-29 追加）
 
-用户反馈：条目卡片里的介绍文字被截断，没有往下换行，
-  下面空着一块没用上；希望介绍文字铺满整个卡片，字号再大两号。
+这个需求来回了两轮：
+  第一轮：介绍文字被截断、没有往下换行，下面空着一块没用上，
+          希望介绍铺满整张卡片，字号大两号。
+  第二轮（看过第一轮的效果后）：字号还是大一号吧，
+          条目高度固定，介绍多的就不显示了。
+  最终按第二轮来。
 
-先把现状量了一遍（本地 127.0.0.1:8000，1280 宽视口）：
-  - 网格 5 列，每张卡片 206.9 宽 × 128 高
-  - 卡片描边 3px + 内边距 12px + 标题行 40px（图标 40px 撑着）
+先量了现状（1280 宽视口，浏览器里量）：
+  - 网格 5 列，每张卡片 206.9 宽
+  - 卡片描边 3px + 内边距 12px + 标题行 40px（图标 40px 撑着）+ 间距 8px
   - 介绍文字框可用宽度 176.9px
-  - 介绍原来是 12px 字 / 16px 行高，被 line-clamp-2 钉死在 2 行
-  - 介绍下面空着 33~49px —— 这就是用户说的「下面还空着」
+  - 原介绍是 12px 字 / 16px 行高，被 line-clamp-2 钉死在 2 行
+  - 原卡片高度写死 128px，介绍下面空着 33~49px
 
-1. 介绍文字不再截断
+1. 字号：标题 14px → 16px，介绍 12px → 14px（都大一号）
+   标题比介绍大 2px 的关系保持不变，和改版前一模一样。
    位置：_next/static/chunks/app/site-layout.js，正文网格卡片（function tt）
-     原文：a=(0,n.jsx)("div",{className:"line-clamp-2 text-xs text-muted",children:d.description})
-     改成：a=(0,n.jsx)("div",{className:"flex-1 text-base text-muted",children:d.description})
-   - 去掉 line-clamp-2 → 文字可以一直往下换行
-   - 加 flex-1 → 介绍框自动占满卡片剩下的高度
-   - text-xs（12px）→ text-base（16px），大两号
 
-2. 卡片高度改成贴着文字走
-   原来卡片高度写死 128px（site-config.json 的 layout.cardHeight）。
-   光把字放大、卡片高度不动的话，下面只会空更多 ——
-   因为卡片是固定高的，字大一点留白也跟着变大，等于没改。
-   所以两条一起改：
-   a) site-config.json：layout.cardHeight 由 "128px" 改成 "auto"
-      这个值是原样写进 grid-auto-rows 的，auto = 行高跟着内容走。
-   b) site-layout.js：卡片容器去掉 h-full
-      原文：te=`site-compact-card-motion pointer-events-none flex h-full flex-col gap-2 p-3
-      改成：te=`site-compact-card-motion pointer-events-none flex flex-col gap-2 p-3
-      原来 h-full 会把卡片拉满整个网格行；去掉之后卡片高度 = 内容高度，
-      介绍文字正好贴到卡片内边缘，一行空白都不剩。
-   ★ 副作用：同一行里卡片高度不再一样（描述长的卡片高一些），
-     这是「铺满」必然带出来的结果，换来的是每张卡片下面都没有空块。
+   标题 原文：r=(0,n.jsx)("div",{className:"truncate text-sm font-medium",children:d.title})
+   标题 改成：r=(0,n.jsx)("div",{className:"line-clamp-2 text-base font-medium",children:d.title})
+     - 单行 truncate 改成最多两行：16px 单行会让 19 个标题出省略号，
+       改成两行以后一个标题都不丢（实测标题截断 0 个）
 
-3. 标题也跟着放大，并改成最多两行
-   原来标题是 14px 单行 truncate（超出显示省略号）。
-   描述放大到 16px 之后，标题再比描述小就颠倒了，所以标题也提到 16px。
-   但 16px 单行会让 19 个标题出省略号（14px 时只有 5 个），
-   所以标题改成最多两行，一个字都不丢：
-     原文：r=(0,n.jsx)("div",{className:"truncate text-sm font-medium",children:d.title})
-     改成：r=(0,n.jsx)("div",{className:"line-clamp-2 text-base font-medium",children:d.title})
-   ★ 只改正文网格这一处。搜索建议浮层里的标题也是
-     className:"truncate text-sm font-medium"，看着同名，但不是同一处，没动。
+   介绍 原文：a=(0,n.jsx)("div",{className:"line-clamp-2 text-xs text-muted",children:d.description})
+   介绍 改成：a=(0,n.jsx)("div",{className:"text-sm text-muted",style:{display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden",height:"60px"},children:d.description})
+     - 固定显示 3 行（14px × 20px 行高 = 60px），超过 3 行的用省略号收尾
+     - 不再往下换行，介绍多的就不显示了
 
-4. 实测结果（本地 127.0.0.1:8000，586 张卡片全量量）
-   - 介绍被截断：0 张（改之前被 line-clamp-2 卡死在 2 行）
-   - 介绍横向溢出：0 张
-   - 标题被截断：0 张
-   - 文字溢出卡片外：0 张
-   - 每张卡片「介绍框下沿 → 卡片内边缘」的距离：全部 15px
-     （= 3px 描边 + 12px 内边距，说明介绍框里没有额外留白）
-   - 介绍字号：全部 16px，行高 24px
-   - 卡片高度随描述行数变化：102 / 110 / 126 / 134 / 150 / 158 / 174 / 198
-   - 站内搜索回归：输入「切」→ ↓ → 出「九宫格切图 / 媒体工具」等结果，正常
+   ★ 产物 CSS 里只有 .line-clamp-1 和 .line-clamp-2，没有 .line-clamp-3，
+     所以 3 行截断用的是内联 style，写法抄的是预览卡那张卡片里现成的代码。
+   ★ 介绍框高度写死 60px（正好 3 行）是有原因的：
+     一开始让介绍框用 flex-1 填满卡片剩下的高度，结果框高 68px、比 3 行高 8px，
+     多出来的 8px 会把第 4 行露出半行（实测过，很难看）。
+     把框高钉死到 60px 以后，第 4 行就干净地只剩一个省略号。
+
+2. 卡片高度固定 146px
+   site-config.json：layout.cardHeight 由 "128px" 改成 "146px"
+     （这个值是原样写进 grid-auto-rows 的）
+   site-layout.js：卡片容器要带 h-full 才会占满网格行
+     te=`site-compact-card-motion pointer-events-none flex h-full flex-col gap-2 p-3
+
+   146px 是这么算出来的：
+     3px 描边 + 12px 内边距 + 40px 标题行 + 8px 间距 + 60px 介绍(3行)
+     + 12px 内边距 + 3px 描边 = 138px
+     标题占两行时高 48px，再加 8px = 146px
+     实测 84 张卡片标题占两行、502 张占一行；
+     占一行的那 502 张，介绍框下面多 8px 空白
+
+   ★ 中间试过把 cardHeight 改成 "auto"（卡片高度跟着文字走），
+     那样每张卡片都严丝合缝、一点空白不留，
+     但同一行里卡片高矮不齐、参差着看别扭，
+     按用户要求又换回固定高度。
+
+3. 实测结果（本地 127.0.0.1:8000，586 张卡片全量量）
+   - 卡片高度：586 张全部 146px，一个不差
+   - 介绍框高度：586 张全部 60px
+   - 介绍字号 14px、行高 20px；标题字号 16px
+   - 介绍超过 3 行的只有 2 张（带省略号），其余 584 张完整显示
+   - 标题被截断 0 个、介绍横向溢出 0 个、文字溢出卡片外 0 个
+   - 站内搜索回归：输入「切图」→ ↓ → 出「九宫格切图 / 媒体工具」等结果，正常
    ★ 分类里的卡片是按视口懒渲染的，视口外的卡片外层 a 标签是 display:none，
      量之前要先把 a.site-card-hover-region 的 display:none 放开，
      否则只会量到当前分类那 200 张。
 
-5. 这次要重新打的补丁（★ 从上游重建产物后会丢）
-   本次一共动了 site-layout.js 三处 + site-config.json 一处，
-   原文和改后都写在上面第 1~3 条里，照着换回去就行。
-   判据：介绍框下面还空着 / 介绍只有两行 = 补丁丢了。
+4. 这次要重新打的补丁（★ 从上游重建产物后会丢）
+   本次一共动了 site-layout.js 两处 + site-config.json 一处，
+   原文和改后都写在上面第 1~2 条里，照着换回去就行。
+   判据：卡片高度不齐 / 介绍还是 12px = 补丁丢了。

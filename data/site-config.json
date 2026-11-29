@@ -158,7 +158,7 @@
   "layout": {
     "maxWidth": "1400",
     "sidebarWidth": "157.5px",
-    "cardHeight": "auto",
+    "cardHeight": "146px",
     "showFooter": true,
     "showFooterQrCode": false,
     "showFloatingQrCode": false,
