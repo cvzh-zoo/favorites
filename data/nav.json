@@ -2,13 +2,13 @@
   "categories": [
     {
       "id": "wodeshoucang",
-      "name": "我的收藏",
+      "name": "书签收藏",
       "icon": "⭐",
-      "description": "一个置顶的符号，什么都没有哈！",
+      "description": "置顶的常用站点",
       "children": [
         {
           "id": "wodeshoucang-all",
-          "name": "我的收藏",
+          "name": "书签收藏",
           "file": "00我的收藏.json"
         }
       ]

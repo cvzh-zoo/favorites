@@ -31,7 +31,9 @@
 - _next/static/chunks/…                 编译压缩后的 JS 分片（文件名已改成可读名称）
 - data/nav.json                         站点数据的「框架」（20 个分类的 id/名称/图标/描述，
                                           以及指向各分类小文件的 file 字段，不含站点明细）
-- data/00我的收藏.json                   置顶的空分类（只有标题没有站点，作为顶栏符号）
+- data/00我的收藏.json                   置顶分类的站点明细（文件名是历史遗留，
+                                          分类的显示名已经改成「书签收藏」，
+                                          id 仍是 wodeshoucang / wodeshoucang-all）
 - data/01媒体工具.json … 19有趣收藏.json  19 个分类的站点明细（每个分类一个小文件，
                                           格式 { "sites": [ … ] }，共 576 个站点）
 - data/nav-merged-backup.json            拆分前那份 168KB 合并版的字节级备份（可删，
@@ -1222,7 +1224,7 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
        - 记录存在浏览器 localStorage，键名 go-nav-recent-visits（数组，最多 50 条），
          写入时同时派发 go-nav-recent-visits-update 事件；
        - 只有访问过站点才会渲染这个模块（没记录时整块不出现）；
-       - 模块渲染在页面**最顶部**，在「我的收藏」等分类区块之前；
+       - 模块渲染在页面**最顶部**，在「书签收藏」等分类区块之前；
        - 右上角有「清空」按钮（onClear），清的是 localStorage 那条记录。
 
 20. 阶段二十三：分类默认只显示 2 行 + 「显示全部」按钮
@@ -1552,3 +1554,23 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
      （本地产物里没有，线上有，是 CF Pages 加的），
      跟第四节「移除访问统计上报」的意图冲突，要去仪表盘关掉。
    - 首页 HTML 目前是 DYNAMIC（没走边缘缓存），可以配一条 Cache Rule。
+
+10. 页面顶部的「我的收藏」全改成「书签收藏」
+   用户反馈：打开时顶部显示的是「我的收藏」，要改成「书签收藏」。
+   实际有三处，一并改了：
+   a) index.html 里的静态 <title>
+      原来是 <title>我的收藏</title>，是「浏览器标签页标题」在 JS 加载前的值，
+      React 挂载后才会被 site-config.json 的 title 覆盖成「书签收藏」。
+      也就是说打开那一瞬间标签页显示的是「我的收藏」，
+      而且爬虫、社交卡片抓静态 HTML 时拿到的也一直是「我的收藏」。
+      现在静态 title 直接写成「书签收藏」。
+   b) site-layout.js 里 document.title 的兜底值
+      m.title?.trim()||m.name?.trim()||"我的收藏" → ||"书签收藏"
+      （配置没加载出来时用这个兜底）
+   c) data/nav.json 里置顶分类的显示名
+      分类 name、children[0].name：「我的收藏」→「书签收藏」
+      描述「一个置顶的符号，什么都没有哈！」→「置顶的常用站点」
+   ★ 分类的 id 没动（还是 wodeshoucang / wodeshoucang-all），
+     数据文件名还是 00我的收藏.json —— 这两个是内部标识，
+     改了要同步 nav.json 的 file 字段和文档多处引用，先不动。
+   改完后整页再没有「我的收藏」四个字（实测 anyOldName = false）。
