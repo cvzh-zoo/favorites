@@ -2013,3 +2013,95 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
 
 ★ 资源版本号同步升到 44（index.html 的 ?v= 与 site-layout.js 的 t= 必须一致），
   否则线上拿到的是缓存里的旧数据（/data/* 缓存 10 分钟）。
+
+二十二、搜索框改成「纯站内搜索」（只匹配本站卡片标题和介绍，不再调用搜索引擎）
+
+【用户需求】
+  「搜索框搜索的是本站的卡片标题和介绍，不是调用搜索引擎」。
+  之前用户反馈：输入关键字后没有建议下拉，一按回车就跳到必应搜索页。
+
+【先说结论：站内搜索其实一直是好的，问题只在「回车」上】
+  搜索框的下拉列表本来就只列本站的卡片（标题 + 所属分类 + 介绍），
+  匹配范围是：标题、介绍（顺带还匹配网址、标签、分类名）。
+  实测（本地 127.0.0.1:8000）：
+    「九宫格切图」→ 命中「九宫格切图 / 媒体工具 / 将图片分割成九张图」
+    「切图」    → 同样命中（标题片段）
+    「九张图」  → 同样命中（介绍里的字）
+    「网盘」    → 命中「天翼云盘解析 / 存储工具 / 提取文件直链」
+    「剪映」    → 未找到匹配的网站（本站确实没有这个站）
+  所以不需要重写搜索逻辑，只要把「回车跳搜索引擎」这条岔路堵掉。
+
+【根因：site-config.json 里有一条假「本地」搜索引擎】
+  data/site-config.json 的 search.engines 数组最后一条是：
+      { "id": "local", "name": "网页搜索",
+        "icon": "/images/bing.svg",
+        "url": "https://www.bing.com/search?q={query}" }
+  这条是之前为了让「回车没有站内结果时能跳必应」特意加的。
+  搜索组件里：
+    - 内置的「本站」引擎 id 也是 "local"（由 enableLocalSearch 生成）；
+    - 回车那段代码 ey(t) 是拿 **config.engines 里 id 等于当前引擎 id 的那一条**
+      去拼 URL 的；
+    - 当前引擎 id 恰好就是 "local"，
+      于是就精确命中了上面这条「网页搜索」→ 回车 = 打开 cn.bing.com。
+  实测确认过：线上输入「zzz不存在的关键词zzz」回车，
+  确实新开了一个 cn.bing.com 标签页。
+
+  另外还有两个连带隐患（这次一起堵掉）：
+    1. Tab 键在搜索框里会「循环切换搜索引擎」：按一下就从「本站」切到
+       必应，之后再回车就全是必应搜索。
+    2. 一旦引擎不是「本站」，下拉会变成百度联想建议
+       （组件里会去请求 suggestion.baidu.com）。
+
+【这次改了 3 个地方】
+
+一、data/site-config.json（配置层，改数据不用碰编译产物）
+    search.engines 整个数组清空成 []（本站不再配置任何外部搜索引擎）
+    search.enableSuggestion 改成 false（彻底不再请求百度联想接口）
+    其余保持：defaultEngine="local"、enableLocalSearch=true、
+              showEngineSelector=false、placeholder="搜点什么..."
+
+二、_next/static/chunks/app/site-layout.js（编译产物，改两处）
+    ① 回车：去掉引擎回退 ey(t)
+       原串：
+         if(e)return void eN(e.label)}ey(t),ex(!1)}
+       新串：
+         if(e)return void eN(e.label)}ex(!1)}
+       效果：站内有结果 → 打开那张卡片的网站；站内没结果 → 什么都不做，
+             不再跳必应/百度。
+
+    ② Tab：只有一个引擎时不再拦截 Tab
+       原串：
+         if(t===_.current){e.preventDefault(),e.stopImmediatePropagation();
+       新串：
+         if(t===_.current){if(b.length<2)return;e.preventDefault(),e.stopImmediatePropagation();
+       效果：engines 清空后只剩内置的「本站」一个引擎，
+             再按 Tab 不会去切搜索引擎，焦点也能正常移出搜索框。
+
+三、版本号 44 → 45（index.html 的 ?v= 与 site-layout.js 的 t= 必须一致）
+    index.html：27 处 ?v=44 → ?v=45
+    site-layout.js：t="44" → t="45"（数据 JSON 的版本）
+    （favicon-zang.svg?v=43 按惯例保持不动）
+
+★ 以后上游重新打包、site-layout.js 被覆盖时，
+  上面 ② 里的两条原串一定要重新打回去，不然回车又会跳必应。
+  data/site-config.json 里的 engines 也别再加搜索引擎条目。
+
+【改完之后的搜索行为】
+  - 输入关键字：下拉列出本站匹配的卡片（图标 + 标题 + 分类 + 介绍）
+  - ↑ ↓ 可以在结果之间选
+  - 回车 / 点击某条结果：打开这张卡片对应的网站（新标签页）
+  - 没有匹配时回车：什么都不做，下拉里显示「未找到匹配的网站」
+  - 全程不请求任何搜索引擎接口（百度联想也没了）
+
+【实测】
+  本地 127.0.0.1:8000：
+    - 搜「九宫格切图」→ 下拉出结果；回车 → 新标签页打开
+      https://v.magiconch.com/sns-image（就是「九宫格切图」那个站）
+    - 搜「zzz根本没有这个站zzz」→ 下拉显示「未找到匹配的网站」，
+      回车 → 页面不动，没有新标签页
+    - Tab 从搜索框里能正常移出去
+    - 网络面板里没有任何 baidu / bing 的请求
+  线上 https://favorites.966404.xyz/ ：同样验证通过（详见下面推送记录）。
+
+★ 资源版本号同步升到 45（index.html 的 ?v= 与 site-layout.js 的 t= 必须一致），
+  否则线上拿到的是缓存里的旧数据（/data/* 缓存 10 分钟）。
