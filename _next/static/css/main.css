@@ -55,3 +55,22 @@ body.fav-searching .recent-visits-entrance{display:none!important}
   .category-anchor .grid.gap-3,
   .recent-visits-entrance .grid.gap-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+/* ===== 阶段三十四（2026-12-04）：藏字方章右下角徽章 —— 白天黑夜统一显示小太阳 ===== */
+/* 需求：方章下面那个「白天/黑夜」标识，统一改成小太阳，
+   不管现在是白天模式还是黑夜模式，都显示同一个太阳图标。
+   原来的机制：徽章里同时放了月牙(icon-moon)和圆环(icon-sun)两个 SVG，
+   靠 CSS 按主题二选一：
+     .brand__mark-badge .icon-sun{display:none}          ← 亮色：藏起圆环，显示月牙
+     .dark .brand__mark-badge .icon-moon{display:none}   ← 暗色：藏起月牙，显示圆环
+   本段把这两条改成「太阳常显、月牙常隐」，两种主题显示同一个图标。
+   ★ 用 !important：原有两条规则的特异性和本段相同（都是两个类），
+     其中 .dark 那条还高一层，不加 !important 会被它盖掉。 */
+.brand__mark-badge .icon-moon{display:none!important}
+.brand__mark-badge .icon-sun{display:block!important}
+/* ★ 暗色模式补一档配色：
+     徽章底色 --header-badge-bg:#2b332c，而图标和描边都取 --header-edge:#141a15（近黑），
+     实测对比度只有 1.36:1 —— 太阳在暗色下几乎看不见（原来那枚圆环也一样隐形）。
+     改成：图标用黄色（跟方章、顶栏强调色同一套），描边用浅灰，
+     暗色下图标对徽章底 6.87:1，一眼能看清。 */
+.dark .brand__mark-badge{border-color:var(--header-ink)}
+.dark .brand__mark-badge svg{color:var(--header-yellow)}
