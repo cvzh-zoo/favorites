@@ -20,3 +20,18 @@ body.fav-searching .recent-visits-entrance{display:none!important}
    全站有 61 张卡片用到它（「我的收藏」里的 GitHub 也是其中一张）。
    只在深色模式下把它反相成浅色；浅色模式保持原来的纯黑不动。 */
 .dark .site-icon-tile img[src$="/icon/github.com.svg"]{filter:invert(1)}
+
+/* ===== 阶段三十一（2026-12-04）：卡片底色提高对比度 ===== */
+/* 问题：阶段二十五那 10 档淡色在暗色模式下太暗 —— #1d2a45 对页面底 #1c241e
+   只有 1.03:1 的对比度，卡片几乎和背景融在一起，看着"底色不醒目"；
+   亮色模式下那 10 档又太淡（#e1efff 之类接近纯白），10 档之间几乎分不出来。
+   改法：暗色整组提亮（色相顺序不变，还是蓝→紫→粉→珊瑚→杏→米黄），
+        亮色整组加饱和度（保持"淡雅彩虹"的观感，不做深色）。
+   只动这 20 个变量 —— index.html 里那段着色脚本写的就是 var(--fav-tint-N)，
+   所以所有卡片会自动跟着变，不用改任何 JS。
+   改完卡片底与页面底的对比度（实测值）：
+     暗色 1.03~1.22:1  →  1.45~2.42:1
+     亮色 1.01~1.10:1  →  1.16~1.45:1（明度差不大，但色相差拉开，
+                                  10 档彼此也能分开了） */
+:root{--fav-tint-1:#c9dcff;--fav-tint-2:#b6ccff;--fav-tint-3:#c9bcff;--fav-tint-4:#ddbcff;--fav-tint-5:#efbdf5;--fav-tint-6:#ffb8dd;--fav-tint-7:#ffb9bd;--fav-tint-8:#ffc3ab;--fav-tint-9:#ffc98f;--fav-tint-10:#ecd168}
+.dark{--fav-tint-1:#2b4478;--fav-tint-2:#27406e;--fav-tint-3:#423a72;--fav-tint-4:#463266;--fav-tint-5:#57325c;--fav-tint-6:#66304d;--fav-tint-7:#6c313b;--fav-tint-8:#6f3b2c;--fav-tint-9:#714826;--fav-tint-10:#6e5b2e}
