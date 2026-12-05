@@ -2921,3 +2921,94 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
   （这次补回标签后：开标签 9 个，抓到 9 段，全部语法通过。）
 
 ★ 本次只做本地改动，**没有推送**（第二十三节：先本地测、用户确认后再推）。
+三十四、阶段三十七：修 BUG —— 搜索着点左侧分类没反应（2026-12-05）
+
+【症状】
+  搜完之后点左边的目录栏（侧栏的分类），一点反应也没有：
+  页面不滚、分类区也不出现，搜索词还留在输入框里。
+
+【根因】
+  阶段二十七给搜索态加了一条 CSS（main.css）：
+      .fav-search-active > *:not(.fav-search-results){display:none!important}
+  搜索期间，20 个分类 section 全被 display:none 藏了起来。
+  而侧栏点分类是靠「滚动到对应 section」实现的
+  （section 上有 scroll-mt-20，scrollIntoView 会正好落在顶栏下面 80px）。
+  滚动目标被藏住 → scrollIntoView 什么也不做 →「点了像没反应」。
+
+  实测细节：组件其实是有响应的 —— 侧栏的选中项确实变了
+  （aria-selected 从「我的收藏」变成「媒体工具」），
+  只是滚动目标不存在，所以看上去什么都没发生。
+  顺带一提，搜索词也没被清掉，搜索态一直挂着。
+
+【修法】
+  搜索态下点侧栏分类时：
+    1) 先把搜索清掉 —— 分类 section 重新显示出来
+    2) 再滚到那个分类
+  两个细节：
+    · 清搜索必须用原生 setter 改 input.value：
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set
+          .call(input, "");
+        input.dispatchEvent(new Event("input", {bubbles:true}));
+      直接 input.value = "" 的话 React 的 onChange 不会触发
+      （它的 value tracker 会以为值没变），search 状态清不掉。
+    · 侧栏选项上的 data-key 就是分类 section 的 id，一一对应
+      （选项 data-key="meitigongju" ↔ section id="meitigongju"），
+      所以不用去猜「点的哪个分类」。
+
+【三个坑，记录一下下次别再踩】
+  1. 布局会「再塌一次」
+     分类刚显示出来的瞬间，上面的「最近访问」那栏恢复、卡片行高重算，
+     媒体工具的 absTop 从 617 变成 569 —— 塌了 48px。
+     第一次滚是准的（正好落在 80px），46ms 后被这次塌陷带偏，最终落在 32px，
+     标题会被顶栏压住。
+     → 解法：等布局稳了再滚（连续两次位置一样才算稳），滚完再复核一次。
+  2. 校准不能一直做
+     我第一版写成「位置漂了就再校」、持续 4 秒，结果用户（或测试脚本）
+     自己滚一下页面就被强行拽回分类处；侧栏都被拽出视口了，
+     下一次点选项的坐标变成负数，鼠标点下去打在顶栏上 —— 看起来像修复失效。
+     → 解法：滚完只再校一次（隔 180ms）就收工；
+       等待期间如果用户自己滚了（scrollY 变了），直接放弃、把控制权交回去。
+  3. 测试脚本自己也会骗人
+     搜索浮层本身也是个 listbox，里面的结果项 data-key 形如
+        meitigongju-all-https://github.com/tumuyan/...
+     用 [role=listbox] [role=option] 去选元素会选中它，
+     而它的 rect 是 0×0（隐藏的），点下去落在 (0,0) 的顶栏上。
+     → 测侧栏要按 aria-label="导航菜单" 那个 listbox 找选项。
+
+【改了什么】
+  1) index.html 的阶段二十七脚本里加了三段：
+       clearSearch()  清搜索（原生 setter）
+       alignTo(el)    滚到某个 section
+       scrollToCat(key) 等布局稳 → 滚 → 180ms 后复核一次
+     外加一个捕获阶段（capture=true）的 click 监听：
+       只在 body.fav-searching 时才管；点到 [role=listbox] [role=option]
+       且它的 data-key 正好是个 section 的 id 才处理。
+     ★ 捕获阶段是为了抢在组件自己的点击处理之前把搜索态退掉。
+  2) 版本号 56 → 57（index.html 28 处 ?v=，site-layout.js 1 处 t=，两处必须一致）
+     ★ 这次只改了 index.html 里的内联脚本，_next/static/css/main.css 没动
+  3) 说明.txt 补记本节
+
+【实测（本地 127.0.0.1:8000，?v=57）】
+  - 搜索「git」→ 点「媒体工具」：输入框清空、搜索结果区消失、分类恢复显示、
+    侧栏选中切到媒体工具、落点正好 80px（顶栏 70px + 10px）
+  - 搜索「json」→ 点「效率工具」：落点 80px
+  - 搜索「rpg」→ 点「游戏资源」（靠后的分类）：落点 80px
+  - 不搜索直接点「学习资源」：老行为不变，落点 80px
+  - 搜索后点输入框的 ✕ 清空：正常恢复分类页
+  - 修好后手动滚动：不会被拽回（scrollY 保持用户滚到的位置）
+  - 搜索本身不受影响：「git」出 60 个结果，卡片区、图标、「显示全部」都正常
+
+【顺带记一笔：桌面那份现在是真仓库了】
+  以前 C:\Users\Administrator\Desktop\网页源码\favorites 只是仓库文件的一份拷贝，
+  没有 .git —— 在那儿敲 git 就是
+      fatal: not a git repository (or any of the parent directories): .git
+  （Git 从当前目录逐级往上找 .git，找不到就 fatal；
+    .gitattributes、.gitignore 只是配置文件，不是仓库本体。）
+  而且 tools/sync.ps1 里的 Get-RepoRoot 找不到 .git 就会退回
+  git rev-parse --show-toplevel，同样失败 → 双机同步.cmd 在那份上跑不通。
+  2026-12-05 已在桌面那份执行
+      git init -b main / git remote add origin / git fetch / git reset --hard origin/main
+  现在桌面那份是 main 分支的正规克隆，和远端同步，双机同步.cmd 可以直接用了。
+  ★ 以后 git 操作统一在桌面那份做（路径固定、不会随会话消失）。
+
+★ 本次只做本地改动，**没有推送**（第二十三节：先本地测、用户确认后再推）。
