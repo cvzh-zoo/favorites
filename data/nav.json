@@ -14,6 +14,19 @@
       ]
     },
     {
+      "id": "daimatuoguan",
+      "name": "代码托管",
+      "icon": "⭐",
+      "description": "免费的代码托管，静态部署等",
+      "children": [
+        {
+          "id": "daimatuoguan-all",
+          "name": "代码托管",
+          "file": "02代码托管.json"
+        }
+      ]
+    },
+    {
       "id": "xiaolvgongju",
       "name": "效率工具",
       "icon": "⚡",
@@ -22,7 +35,7 @@
         {
           "id": "xiaolvgongju-all",
           "name": "效率工具",
-          "file": "02效率工具.json"
+          "file": "03效率工具.json"
         }
       ]
     },
@@ -35,7 +48,7 @@
         {
           "id": "cunchugongju-all",
           "name": "存储工具",
-          "file": "03存储工具.json"
+          "file": "04存储工具.json"
         }
       ]
     },
@@ -48,7 +61,7 @@
         {
           "id": "jiansuogongju-all",
           "name": "检索工具",
-          "file": "04检索工具.json"
+          "file": "05检索工具.json"
         }
       ]
     },
@@ -61,7 +74,7 @@
         {
           "id": "zhetenggongju-all",
           "name": "折腾工具",
-          "file": "05折腾工具.json"
+          "file": "06折腾工具.json"
         }
       ]
     },
@@ -74,7 +87,7 @@
         {
           "id": "zonghegongju-all",
           "name": "综合工具",
-          "file": "06综合工具.json"
+          "file": "07综合工具.json"
         }
       ]
     },
@@ -87,7 +100,7 @@
         {
           "id": "shijueziyuan-all",
           "name": "视觉资源",
-          "file": "07视觉资源.json"
+          "file": "08视觉资源.json"
         }
       ]
     },
@@ -100,7 +113,7 @@
         {
           "id": "ruanjianziyuan-all",
           "name": "软件资源",
-          "file": "08软件资源.json"
+          "file": "09软件资源.json"
         }
       ]
     },
@@ -113,7 +126,7 @@
         {
           "id": "youxiziyuan-all",
           "name": "游戏资源",
-          "file": "09游戏资源.json"
+          "file": "10游戏资源.json"
         }
       ]
     },
@@ -126,20 +139,20 @@
         {
           "id": "wanjiziyuan-all",
           "name": "玩机资源",
-          "file": "10玩机资源.json"
+          "file": "11玩机资源.json"
         }
       ]
     },
     {
       "id": "jingxiangziyuan",
       "name": "镜像资源",
-      "icon": "🪞",
+      "icon": "⚓",
       "description": "软件源、镜像与加速站",
       "children": [
         {
           "id": "jingxiangziyuan-all",
           "name": "镜像资源",
-          "file": "11镜像资源.json"
+          "file": "12镜像资源.json"
         }
       ]
     },
@@ -152,7 +165,7 @@
         {
           "id": "webziyuan-all",
           "name": "WEB资源",
-          "file": "12WEB资源.json"
+          "file": "13WEB资源.json"
         }
       ]
     },
@@ -165,7 +178,7 @@
         {
           "id": "dailiziyuan-all",
           "name": "代理资源",
-          "file": "13代理资源.json"
+          "file": "14代理资源.json"
         }
       ]
     },
@@ -178,7 +191,7 @@
         {
           "id": "yingshiziyuan-all",
           "name": "影视资源",
-          "file": "14影视资源.json"
+          "file": "15影视资源.json"
         }
       ]
     },
@@ -191,7 +204,7 @@
         {
           "id": "xuexiziyuan-all",
           "name": "学习资源",
-          "file": "15学习资源.json"
+          "file": "16学习资源.json"
         }
       ]
     },
@@ -204,7 +217,7 @@
         {
           "id": "haozhanshoucang-all",
           "name": "好站收藏",
-          "file": "16好站收藏.json"
+          "file": "17好站收藏.json"
         }
       ]
     },
@@ -217,7 +230,7 @@
         {
           "id": "bogeshoucang-all",
           "name": "博客收藏",
-          "file": "17博客收藏.json"
+          "file": "18博客收藏.json"
         }
       ]
     },
@@ -230,7 +243,7 @@
         {
           "id": "lieqishoucang-all",
           "name": "猎奇收藏",
-          "file": "18猎奇收藏.json"
+          "file": "19猎奇收藏.json"
         }
       ]
     },
@@ -243,20 +256,7 @@
         {
           "id": "youqushoucang-all",
           "name": "有趣收藏",
-          "file": "19有趣收藏.json"
-        }
-      ]
-    },
-    {
-      "id": "daimatuoguan",
-      "name": "代码托管",
-      "icon": "⭐",
-      "description": "免费的代码托管，静态部署等",
-      "children": [
-        {
-          "id": "daimatuoguan-all",
-          "name": "代码托管",
-          "file": "20代码托管.json"
+          "file": "20有趣收藏.json"
         }
       ]
     }

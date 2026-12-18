@@ -1,105 +1,105 @@
 {
   "sites": [
     {
-      "id": "site-20-1",
+      "id": "site-2-1",
       "title": "cloudflare",
       "description": "赛博大善人，CDN 加速 、 DDoS 防护 、 DNS 解析 、 Web 应用防火墙 、 Zero Trust & SASE 、 开发者平台 Workers & Pages；白嫖 CDN + 基础 DDoS 防护 + 免费 SSL 证书",
       "url": "https://dash.cloudflare.com/",
       "icon": "/icon/dash.cloudflare.com.ico"
     },
     {
-      "id": "site-20-2",
+      "id": "site-2-2",
       "title": "vercel",
       "description": "前端/全栈部署、Git 驱动自动部署、全球 CDN、Serverless / Edge Functions",
       "url": "https://vercel.com/",
       "icon": "/icon/vercel.com.png"
     },
     {
-      "id": "site-20-3",
+      "id": "site-2-3",
       "title": "netlify",
       "description": "Git 自动部署、拖拽部署、全球 CDN + 边缘网络、Serverless / Edge Functions",
       "url": "https://app.netlify.com/",
       "icon": "/icon/app.netlify.com.png"
     },
     {
-      "id": "site-20-4",
+      "id": "site-2-4",
       "title": "InfinityFree",
       "description": "提供永久免费虚拟主机的国外服务商，真免费、不用信用卡、不为你的网站挂广告",
       "url": "https://www.infinityfree.com/",
       "icon": "/icon/www.infinityfree.com.ico"
     },
     {
-      "id": "site-20-5",
+      "id": "site-2-5",
       "title": "Neocities",
       "description": "找回个人网页创造力的免费静态网站托管 + 个人网站社交网络",
       "url": "https://neocities.org/",
       "icon": "/icon/neocities.org.png"
     },
     {
-      "id": "site-20-6",
+      "id": "site-2-6",
       "title": "edgeone",
       "description": "腾讯边缘加速，DDoS 防护、WAF、Bot 管理、速率限制等",
       "url": "https://www.tencentcloud.com/",
       "icon": "/icon/www.tencentcloud.com.ico"
     },
     {
-      "id": "site-20-7",
+      "id": "site-2-7",
       "title": "阿里云",
       "description": "阿里云服务，云服务器 ECS、GPU 云服务器、函数计算 FC、Serverless 容器；对象存储 OSS、文件存储 NAS、日志服务 SLS 等",
       "url": "https://www.alibabacloud.com/",
       "icon": "/icon/www.alibabacloud.com.png"
     },
     {
-      "id": "site-20-8",
+      "id": "site-2-8",
       "title": "GitHub",
       "description": "开源社区，代码托管、协作开发、自动化跑测试、构建、部署、静态托管等",
       "url": "https://github.com/",
       "icon": "/icon/github.com.svg"
     },
     {
-      "id": "site-20-9",
+      "id": "site-2-9",
       "title": "GitLab",
       "description": "一体化的 DevOps 平台，代码托管等",
       "url": "https://gitlab.com/",
       "icon": "/icon/gitlab.com.png"
     },
     {
-      "id": "site-20-10",
+      "id": "site-2-10",
       "title": "GitLab 极狐",
       "description": "GitLab 国内版",
       "url": "https://jihulab.com/",
       "icon": "/icon/jihulab.com.png"
     },
     {
-      "id": "site-20-11",
+      "id": "site-2-11",
       "title": "Gitea",
       "description": "开源、轻量的自托管 Git 服务",
       "url": "https://gitea.com/",
       "icon": "/icon/gitea.com.png"
     },
     {
-      "id": "site-20-12",
+      "id": "site-2-12",
       "title": "Gitee 码云",
       "description": "国内常用的代码托管平台",
       "url": "https://gitee.com/",
       "icon": "/icon/gitee.com.png"
     },
     {
-      "id": "site-20-13",
+      "id": "site-2-13",
       "title": "AtomGit",
       "description": "一体化的代码托管与开源社区平台",
       "url": "https://gitcode.com/",
       "icon": "/icon/gitcode.com.png"
     },
     {
-      "id": "site-20-14",
+      "id": "site-2-14",
       "title": "CNB",
       "description": "代码托管 + 云原生构建（CI/CD）+ 云端开发 + 制品库 + AI 助手",
       "url": "https://cnb.cool/",
       "icon": "/icon/cnb.cool.svg"
     },
     {
-      "id": "site-20-15",
+      "id": "site-2-15",
       "title": "AcWing",
       "description": "AcWing 提供给用户用的私有 Git 仓库服务",
       "url": "https://git.acwing.com/",
