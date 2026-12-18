@@ -1,0 +1,102 @@
+{
+  "sites": [
+    {
+      "id": "site-3-1",
+      "title": "ChatGPT",
+      "description": "OpenAI​ 公司",
+      "url": "https://chatgpt.com/",
+      "icon": "/icon/chatgpt.com.svg"
+    },
+    {
+      "id": "site-3-2",
+      "title": "Claude",
+      "description": "Anthropic​ 公司",
+      "url": "https://claude.ai/",
+      "icon": "/icon/claude.ai.ico"
+    },
+    {
+      "id": "site-3-3",
+      "title": "Gemini",
+      "description": "Google​ 公司",
+      "url": "https://gemini.google.com/",
+      "icon": "/icon/gemini.google.com.png"
+    },
+    {
+      "id": "site-3-4",
+      "title": "Grok",
+      "description": "xAI​ 公司",
+      "url": "https://grok.com/",
+      "icon": "/icon/grok.com.png"
+    },
+    {
+      "id": "site-3-5",
+      "title": "Muse",
+      "description": "Meta​ 公司",
+      "url": "https://muse.ai/",
+      "icon": "/icon/muse.ai.png"
+    },
+    {
+      "id": "site-3-6",
+      "title": "deepseek",
+      "description": "杭州深度求索人工智能基础技术研究有限公司",
+      "url": "https://chat.deepseek.com/",
+      "icon": "/icon/chat.deepseek.com.png"
+    },
+    {
+      "id": "site-3-7",
+      "title": "minimax",
+      "description": "上海稀宇极智科技有限公司",
+      "url": "https://agent.minimax.cn/",
+      "icon": "/icon/agent.minimax.cn.png"
+    },
+    {
+      "id": "site-3-8",
+      "title": "kimi",
+      "description": "北京月之暗面科技有限公司",
+      "url": "https://www.kimi.com/",
+      "icon": "/icon/www.kimi.com.ico"
+    },
+    {
+      "id": "site-3-9",
+      "title": "trae",
+      "description": "字节跳动",
+      "url": "https://work.trae.cn/",
+      "icon": "/icon/work.trae.cn.png"
+    },
+    {
+      "id": "site-3-10",
+      "title": "智谱清言",
+      "description": "北京智谱华章科技股份有限公司",
+      "url": "https://chatglm.cn/",
+      "icon": "/icon/chatglm.cn.ico"
+    },
+    {
+      "id": "site-3-11",
+      "title": "阿里千问",
+      "description": "阿里巴巴通义千问团队",
+      "url": "https://www.qianwen.com/",
+      "icon": "/icon/www.qianwen.com.png"
+    },
+    {
+      "id": "site-3-12",
+      "title": "百度搭子",
+      "description": "百度智能云的智能体",
+      "url": "https://dumate.baidu.com/app/",
+      "icon": "/icon/dumate.baidu.com.png"
+    },
+    {
+      "id": "site-3-13",
+      "title": "腾讯元宝",
+      "description": "腾讯混元大模型",
+      "url": "https://yuanbao.tencent.com/chat/",
+      "icon": "/icon/yuanbao.tencent.com.png"
+    },
+    {
+      "id": "site-3-14",
+      "title": "字节豆包",
+      "description": "字节跳动豆包大模型",
+      "url": "https://www.doubao.com/chat/",
+      "icon": "/icon/www.doubao.com.png"
+    }
+  ]
+}

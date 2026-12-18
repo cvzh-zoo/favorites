@@ -16,7 +16,7 @@
     {
       "id": "daimatuoguan",
       "name": "代码托管",
-      "icon": "⭐",
+      "icon": "💯",
       "description": "免费的代码托管，静态部署等",
       "children": [
         {
@@ -27,28 +27,28 @@
       ]
     },
     {
-      "id": "xiaolvgongju",
-      "name": "效率工具",
-      "icon": "⚡",
-      "description": "提升日常效率的实用工具",
+      "id": "rengongzhineng",
+      "name": "人工智能",
+      "icon": "⚓",
+      "description": "人工智能体，日常聊天好伙伴",
       "children": [
         {
-          "id": "xiaolvgongju-all",
-          "name": "效率工具",
-          "file": "03效率工具.json"
+          "id": "rengongzhineng-all",
+          "name": "人工智能",
+          "file": "03人工智能.json"
         }
       ]
     },
     {
-      "id": "cunchugongju",
-      "name": "存储工具",
-      "icon": "💾",
-      "description": "网盘、对象存储与文件传输",
+      "id": "xiaolvbangong",
+      "name": "效率办公",
+      "icon": "⚡",
+      "description": "办公工具，提升效率",
       "children": [
         {
           "id": "cunchugongju-all",
-          "name": "存储工具",
-          "file": "04存储工具.json"
+          "name": "效率办公",
+          "file": "04效率办公.json"
         }
       ]
     },
@@ -146,7 +146,7 @@
     {
       "id": "jingxiangziyuan",
       "name": "镜像资源",
-      "icon": "⚓",
+      "icon": "✨",
       "description": "软件源、镜像与加速站",
       "children": [
         {

@@ -65,45 +65,45 @@
     },
     {
       "id": "site-2-10",
-      "title": "GitLab 极狐",
-      "description": "GitLab 国内版",
-      "url": "https://jihulab.com/",
-      "icon": "/icon/jihulab.com.png"
-    },
-    {
-      "id": "site-2-11",
       "title": "Gitea",
       "description": "开源、轻量的自托管 Git 服务",
       "url": "https://gitea.com/",
       "icon": "/icon/gitea.com.png"
     },
     {
+      "id": "site-2-11",
+      "title": "AcWing",
+      "description": "AcWing 提供给用户用的私有 Git 仓库服务",
+      "url": "https://git.acwing.com/",
+      "icon": "/icon/git.acwing.com.png"
+    },
+    {
       "id": "site-2-12",
+      "title": "GitLab 极狐",
+      "description": "GitLab 国内版",
+      "url": "https://jihulab.com/",
+      "icon": "/icon/jihulab.com.png"
+    },
+    {
+      "id": "site-2-13",
       "title": "Gitee 码云",
       "description": "国内常用的代码托管平台",
       "url": "https://gitee.com/",
       "icon": "/icon/gitee.com.png"
     },
     {
-      "id": "site-2-13",
+      "id": "site-2-14",
       "title": "AtomGit",
       "description": "一体化的代码托管与开源社区平台",
       "url": "https://gitcode.com/",
       "icon": "/icon/gitcode.com.png"
     },
     {
-      "id": "site-2-14",
+      "id": "site-2-15",
       "title": "CNB",
       "description": "代码托管 + 云原生构建（CI/CD）+ 云端开发 + 制品库 + AI 助手",
       "url": "https://cnb.cool/",
       "icon": "/icon/cnb.cool.svg"
-    },
-    {
-      "id": "site-2-15",
-      "title": "AcWing",
-      "description": "AcWing 提供给用户用的私有 Git 仓库服务",
-      "url": "https://git.acwing.com/",
-      "icon": "/icon/git.acwing.com.png"
     }
   ]
 }

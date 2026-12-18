@@ -1,6 +1,11 @@
 书签收藏 站点说明
 ================================
 
+最近调整：2026-12-18 —— 新增「人工智能」分类 + 重新编号 + 补 14 个 AI 图标（详见第三十七节）：
+          分类变成 20 个 562 条站点，「效率工具」改名「效率办公」，「存储工具」挪走；
+          14 个 AI 图标全部补齐（9 个抓页面 link icon，5 个大站走 CDN / Yandex 兜底）；
+          顺手修掉新分类文件里的尾随逗号；版本号升到 60
+
 最近调整：2026-12-18 —— 按 nav.json 的新顺序重排分类（详见第三十六节）：
           「代码托管」提到第 2 位，其余分类整体后移一位；
           18 个分类文件改名 + 573 条里 565 条 id 重编号；
@@ -3225,5 +3230,111 @@ _next/static/css/main.css 末尾的「像素风」那段自定义覆盖规则里
     卡片配色（阶段三十六）照旧生效
   - node build.mjs 通过（版本号一致 59 ✓，dist/ 536 文件 3.13MB）
   - index.html 里 <script> 开标签 32 个 / 闭标签 32 个
+
+★ 本次只做本地改动，**没有推送**（第二十三节：先本地测、用户确认后再推）。
+
+三十七、阶段四十：新增「人工智能」分类 + 重新编号 + 补 14 个 AI 图标（2026-12-18）
+
+【需求】
+  用户又整理了一遍 data/：
+    - 新增「03人工智能.json」（14 个 AI 站点）
+    - 「效率工具」改名「效率办公」，文件改成 04效率办公.json
+    - 「存储工具」整个挪走（进了 收藏夹/04存储工具-.json）
+    - 02代码托管.json 里把 AcWing 从第 15 位挪到第 11 位
+      （这条是用户自己改的，id 也跟着改了，没动它）
+  要求：排序序号要改，icon 空的地方要下载并填入。
+
+【新的分类顺序（nav.json 声明）】
+   1 我的收藏   01我的收藏.json      8 条
+   2 代码托管   02代码托管.json     15 条
+   3 人工智能   03人工智能.json     14 条
+   4 效率办公   04效率办公.json     46 条
+   5 检索工具   05检索工具.json     21 条
+   …（一直到 20 有趣收藏）共 20 个分类、562 条站点
+
+【改了哪些 id】
+  - 03人工智能.json：14 条原本全是 site-3-1（重复号），改成 site-3-1 .. site-3-14
+  - 04效率办公.json：46 条前缀 3 → 4（site-3-x → site-4-x）
+  - 02代码托管.json：用户自己已经改好了（AcWing 插到第 11 位），没动
+  - 其余 16 个文件一个字节没动
+
+【★ 这次踩了自己的坑：把 20 个文件的换行符写坏了】
+  第一版重编号脚本有两个 bug：
+    1) 它在内存里改了 id，却把改之前的字符串写了回去 —— 等于没改；
+    2) 写回时用 body.replace(/\n/g, '\r\n')，
+       而 body 本来就是 CRLF，
+       于是每个 \n 前面又多加了一个 \r，变成 \r\r\n（CRCRLF）。
+  ★ 好在 JSON 解析不挑换行符（\r 在 JSON 里算空白），
+    所以文件「看起来还能用」，只是 20 个文件的换行符全被叠了一层。
+    这次是「逐字节比对」把它揪出来的，
+    光看「JSON 能解析、id 对得上」是发现不了的。
+  ★ 修法：先统一成 LF，再按原样转回 CRLF：
+      text.replace(/\r*\n/g, '\n')  →  再 .replace(/\n/g, '\r\n')
+  ★ 修完拿 git HEAD 逐字节比：16 个文件完全一致，
+    剩下 2 个是有意改动（代码托管是用户自己挪的 AcWing，
+    效率办公是改名 + 重编号）。
+  ★ 教训：改数据文件之后一定要拿 git HEAD 逐字节比一遍，
+    别只看「JSON 能解析」。
+
+【★ 03人工智能.json 又是尾随逗号】
+  新建的分类文件，数组最后一项后面多了一个逗号，
+  浏览器会直接报「/data/03人工智能.json 不是有效的 JSON」。
+  （第二十五节那次是 nav.json，同一个毛病、同一个解法：
+    只删那个逗号，不重新序列化整个文件。）
+
+【14 个图标：抓取过程】
+  沿用既有约定：文件名 = hostname + 真实格式扩展名，
+  字段写法 "/icon/<hostname>.<ext>"，格式靠 magic bytes 判定。
+  抓取顺序：HTML link icon → /favicon.ico → favicon 服务。
+  第一轮抓到 9 个（都是页面 link icon）：
+    chat.deepseek.com.png    fe-static.deepseek.com 的 icon-180.png
+    agent.minimax.cn.png     页面 link icon
+    www.kimi.com.ico         页面 link icon
+    work.trae.cn.png         页面 link icon
+    chatglm.cn.ico           页面 link icon
+    www.qianwen.com.png      页面 link icon（阿里 CDN 的 80×80 图）
+    dumate.baidu.com.png     页面 link icon
+    yuanbao.tencent.com.png  页面 link icon
+    www.doubao.com.png       页面 link icon
+  剩下 5 个大站一个都没抓到：
+    chatgpt.com / claude.ai / gemini.google.com / grok.com / muse.ai
+  ★ 原因分两种：
+    - grok.com / muse.ai：整站连不上 —— Node 的 fetch 直接失败，
+      换真实浏览器打开 grok.com 也超时，是这台机器到这两个域名不通。
+    - chatgpt.com / gemini.google.com：同一个问题（fetch failed）。
+    - claude.ai：页面能打开（320KB 的 SPA 壳），
+      但 /icon.png、/icon.svg、/favicon.ico 全返回那份 HTML 壳（SPA 回落）。
+  ★ 顺带查明了「这台机器上哪些 favicon 服务是通的」：
+    - Google s2（google.com/s2/favicons）→ 一律 404，连 github.com 都取不到，废
+    - DuckDuckGo（icons.duckduckgo.com）→ 整个域名连不上，废
+    - Bing → 404
+    - Yandex（favicon.yandex.net）→ ✅ 通，grok / muse 是它给的
+  ★ 补齐办法：
+    chatgpt.com       → cdn.oaistatic.com 的官方 favicon SVG
+    claude.ai         → www.anthropic.com/favicon.ico（同一个品牌）
+    gemini.google.com → www.gstatic.com 的官方品牌图 gemini_32dp.png
+    grok.com          → Yandex
+    muse.ai           → Yandex
+  ★ Yandex 给的两张都打开看过：grok 是那个 Ø 字形，muse 是蓝色的 M，
+    都是真 logo，不是通用占位图。
+
+【改了什么文件】
+  - data/03人工智能.json：删尾随逗号 + id 改成 site-3-1..14 + 填 14 个 icon
+  - data/04效率办公.json：id 前缀 3 → 4
+  - data/nav.json：用户改的（新增人工智能、效率工具改名效率办公、移除存储工具）
+  - data/02代码托管.json：用户改的（AcWing 挪到第 11 位）
+  - icon/：新增 14 个图标文件
+  - 版本号 59 → 60（index.html / site-layout.js / site-config.json 三处同步）
+
+【实测（本地 127.0.0.1:8000）】
+  - 三方对照全绿：nav 第 N 个分类 == 文件名序号 N == id 前缀 N，
+    20 个全对，不一致 0 个
+  - 20 个分类文件格式全部合规（CRLF + 2 空格缩进 + 无 BOM + 末尾 CRLF）
+  - 562 条站点，全局唯一 id 562 个，
+    icon 空 0 个、icon 文件缺失 0 个
+  - 浏览器实测：侧边栏变成 我的收藏 8 → 代码托管 15 → 人工智能 14 → 效率办公 46 → …，
+    人工智能 14 张卡全部带真品牌图标（ChatGPT / Claude / Gemini / Grok / Muse /
+    deepseek / minimax / kimi / trae / 智谱清言 …），0 张破图
+  - node build.mjs 通过（版本号一致 60 ✓，dist/ 550 文件 3.21MB）
 
 ★ 本次只做本地改动，**没有推送**（第二十三节：先本地测、用户确认后再推）。
