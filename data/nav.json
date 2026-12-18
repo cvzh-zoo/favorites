@@ -9,20 +9,7 @@
         {
           "id": "wodeshoucang-all",
           "name": "书签收藏",
-          "file": "00我的收藏.json"
-        }
-      ]
-    },
-    {
-      "id": "meitigongju",
-      "name": "媒体工具",
-      "icon": "🎬",
-      "description": "音视频处理、剪辑与格式转换",
-      "children": [
-        {
-          "id": "meitigongju-all",
-          "name": "媒体工具",
-          "file": "01媒体工具.json"
+          "file": "01我的收藏.json"
         }
       ]
     },
@@ -257,6 +244,19 @@
           "id": "youqushoucang-all",
           "name": "有趣收藏",
           "file": "19有趣收藏.json"
+        }
+      ]
+    },
+    {
+      "id": "daimatuoguan",
+      "name": "代码托管",
+      "icon": "⭐",
+      "description": "免费的代码托管，静态部署等",
+      "children": [
+        {
+          "id": "daimatuoguan-all",
+          "name": "代码托管",
+          "file": "20代码托管.json"
         }
       ]
     }

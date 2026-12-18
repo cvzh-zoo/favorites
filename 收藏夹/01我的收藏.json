@@ -1,0 +1,60 @@
+{
+  "sites": [
+    {
+      "id": "site-1-1",
+      "title": "书签收藏",
+      "description": "书签收藏，自用书签收藏页",
+      "url": "https://favorites.966404.xyz/",
+      "icon": ""
+    },
+    {
+      "id": "site-1-2",
+      "title": "哆哆农场",
+      "description": "哆哆农场，实用软件的收集分享",
+      "url": "https://duoo.966404.xyz/",
+      "icon": ""
+    },
+    {
+      "id": "site-1-3",
+      "title": "拾光图书",
+      "description": "拾光图书，公开的正版数字书籍入口",
+      "url": "https://book.966404.xyz/",
+      "icon": ""
+    },
+    {
+      "id": "site-1-4",
+      "title": "小小工具",
+      "description": "小小工具，日常能用的工具合集",
+      "url": "https://tools.966404.xyz/",
+      "icon": ""
+    },
+    {
+      "id": "site-1-5",
+      "title": "自用图床",
+      "description": "自用图床，简单开源的小飞机图床搭建",
+      "url": "https://pic404.966404.xyz/",
+      "icon": ""
+    },
+    {
+      "id": "site-1-6",
+      "title": "記憶日志",
+      "description": "記憶日志，不知道写啥的日记本",
+      "url": "https://boek.966404.xyz/",
+      "icon": ""
+    },
+    {
+      "id": "site-1-7",
+      "title": "哆哆牧场",
+      "description": "哆哆牧场，影视壳子源类分享",
+      "url": "https://zofeel.us.ci/tvbox",
+      "icon": ""
+    },
+    {
+      "id": "site-1-8",
+      "title": "软件小栈",
+      "description": "软件小栈，乱七八糟的软件分享",
+      "url": "https://eoss.ccwu.cc/app",
+      "icon": ""
+    }
+  ]
+}

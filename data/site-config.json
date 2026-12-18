@@ -1,14 +1,14 @@
 {
   "title": "书签收藏",
   "name": "书签收藏",
-  "description": "汇总收集实用或好玩的工具、资源与网站，随缘更新",
+  "description": "自用的收藏夹，持续更新",
   "keywords": [
     "导航",
     "书签",
     "收藏"
   ],
   "logo": "/images/favicon.svg",
-  "favicon": "/images/favicon-zang.svg?v=56",
+  "favicon": "/images/favicon-zang.svg?v=58",
   "author": "pixcat",
   "copyright": "书签收藏",
   "icp": "",
@@ -18,7 +18,7 @@
   "footerLinks": [],
   "themeMode": "system",
   "contact": {
-    "label": "联系建议",
+    "label": "GitHub",
     "href": "https://github.com/cvzh-zoo/favorites",
     "icon": "/images/github.svg"
   },

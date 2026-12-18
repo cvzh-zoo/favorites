@@ -1,0 +1,11 @@
+{
+  "sites": [
+    {
+      "id": "site-3-1",
+      "title": "国家法律法规数据库",
+      "description": "国家法律法规浏览下载",
+      "url": "https://flk.npc.gov.cn/",
+      "icon": ""
+    },
+  ]
+}
